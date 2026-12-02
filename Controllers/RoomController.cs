@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IkawBahala.Controllers;
 
-// TASK: fill in every action below so a room works from create all the way to the result
-// FLOW: create -> lobby -> start -> swipe (vote ... finish) -> result (-> revote or end voting)
-// NOTE: lobby, swipe and result need ViewBag.Code and ViewBag.State = $"{room.Status}-{room.Round}"
+// TASK: punan lahat ng action sa baba para gumana yung room mula create hanggang result
+// FLOW: create -> lobby -> start -> swipe (vote ... finish) -> result (-> revote o end voting)
+// NOTE: kailangan ng lobby, swipe tsaka result yung ViewBag.Code at ViewBag.State = $"{room.Status}-{room.Round}"
 [Authorize]
 public class RoomController : Controller
 {
@@ -34,125 +34,125 @@ public class RoomController : Controller
     public async Task<IActionResult> Create(CreateRoomViewModel f)
     {
         // TODO
-        // check ModelState, make a unique code with NewCode(), save the room (with MaxMembers)
-        // add the host as a member too, then go to the lobby
+        // i-check ModelState, gawa ng unique code gamit NewCode(), i-save yung room (kasama MaxMembers)
+        // isama na rin yung host as member, tapos punta sa lobby
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // JOIN
     [HttpGet]
     public IActionResult Join(string? code) { ViewBag.Code = code; return View(); }
 
-    // c# won't allow two Join(string) methods, so this one has a different name
-    // [ActionName] keeps the url as POST /Room/Join
+    // bawal sa c# yung dalawang Join(string), kaya iba yung pangalan nito
+    // pero dahil sa [ActionName], POST /Room/Join pa rin yung url
     [HttpPost, ValidateAntiForgeryToken, ActionName("Join")]
     public async Task<IActionResult> JoinPost(string code)
     {
         // TODO
-        // find the room, then handle "not found", "already started" and "room is full"
-        // add the member, send "MemberJoined", go to the lobby
+        // hanapin yung room, tapos i-handle yung "not found", "already started" tsaka "room is full"
+        // i-add yung member, i-send "MemberJoined", punta sa lobby
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // LOBBY
     public async Task<IActionResult> Lobby(string code)
     {
         // TODO
-        // load the room with Members + User, redirect if it already started
-        // set ViewBag.IsHost, then return View(room)
+        // i-load yung room kasama Members + User, i-redirect kung nag-start na
+        // i-set ViewBag.IsHost, tapos return View(room)
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
-    // START (host only)
+    // START (host lang)
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Start(string code)
     {
         // TODO
-        // only the host, needs at least 2 members, set Status = Swiping, send "SwipingStarted"
+        // host lang pwede, dapat at least 2 members, gawing Swiping yung Status, i-send "SwipingStarted"
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // SWIPE PAGE
     public async Task<IActionResult> Swipe(string code)
     {
         // TODO
-        // round 1 = the normal deck from DeckService (seed = room.Id)
-        // revote = only the tied places
-        // skip anything this person already swiped this round
+        // round 1 = yung normal na deck galing DeckService (seed = room.Id)
+        // revote = yung mga tied place lang
+        // laktawan yung na-swipe na ng taong 'to ngayong round
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
-    // VOTE (called by fetch)
+    // VOTE (tinatawag ng fetch)
     [HttpPost]
     public async Task<IActionResult> Vote([FromBody] SwipeDto dto)
     {
         // TODO
-        // members only, call RecordSwipeAsync, send "ResultReady" if it's a match
+        // members lang, tawagin RecordSwipeAsync, i-send "ResultReady" kung match
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
-    // FINISH (called by fetch when someone hits the end of the deck)
+    // FINISH (tinatawag ng fetch pag naubos na yung deck ng isang tao)
     [HttpPost]
     public async Task<IActionResult> Finish(string code)
     {
         // TODO
-        // members only, call FinishAsync, send "ResultReady" once the room isn't Swiping anymore
+        // members lang, tawagin FinishAsync, i-send "ResultReady" pag hindi na Swiping yung room
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
-    // STATUS (room.js checks this every few seconds as a backup)
+    // STATUS (chine-check 'to ng room.js every few seconds bilang backup)
     [HttpGet]
     public async Task<IActionResult> Status(string code)
     {
         // TODO
-        // return { status, state = "Status-Round" }
+        // i-return { status, state = "Status-Round" }
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // RESULT
     public async Task<IActionResult> Result(string code)
     {
         // TODO
-        // build a ResultViewModel, and if it's a tie, fill Tied with each place + its distance
+        // gawa ng ResultViewModel, tapos kung tie, punan yung Tied ng bawat place + layo nito
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
-    // TIE: VOTE AGAIN (host only)
+    // TIE: VOTE AGAIN (host lang)
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Revote(string code)
     {
         // TODO
-        // Round++, Status = Swiping, reset everyone's Finished, send "SwipingStarted"
+        // Round++, Status = Swiping, i-reset yung Finished ng lahat, i-send "SwipingStarted"
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
-    // TIE: NO MORE VOTING (host only)
+    // TIE: NO MORE VOTING (host lang)
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> EndVoting(string code)
     {
         // TODO
-        // Status = TieEnded, send "ResultReady"
+        // Status = TieEnded, i-send "ResultReady"
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // HELPERS
 
-    // is this person in the room?
+    // member ba 'tong tao sa room?
     private Task<bool> IsMemberAsync(int roomId, string userId) =>
         _db.RoomMembers.AnyAsync(m => m.RoomId == roomId && m.UserId == userId);
 
-    // shows the join page again with an error message
+    // ibabalik sa join page na may error message
     private IActionResult JoinError(string code, string message)
     {
         ModelState.AddModelError("", message);
@@ -160,13 +160,13 @@ public class RoomController : Controller
         return View("Join");
     }
 
-    // makes a 6-character room code
-    // no 0/O or 1/I so people don't mix them up
+    // gumagawa ng 6-character na room code
+    // walang 0/O tsaka 1/I para hindi malito yung mga tao
     private static string NewCode()
     {
         const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         // TODO
-        // pick 6 random characters from chars using Random.Shared
-        throw new NotImplementedException("not built yet, see the TODO above");
+        // pumili ng 6 random characters galing sa chars gamit Random.Shared
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 }

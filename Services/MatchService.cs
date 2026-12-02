@@ -3,46 +3,46 @@ using IkawBahala.Models;
 
 namespace IkawBahala.Services;
 
-// TASK: save the votes and decide each room's result (match, tie or no match)
+// TASK: i-save yung mga vote tapos i-decide yung result ng room (match, tie o no match)
 // RULES
-// everyone likes the same place = instant match
-// once everyone's done: one top place = match, a few tied = tie (host decides), zero likes = no match
+// pag pare-pareho ni-like ng lahat yung isang place = match agad
+// pag tapos na lahat: isang top place = match, may tie = tie (host bahala), walang like = no match
 public class MatchService
 {
     private readonly ApplicationDbContext _db;
     public MatchService(ApplicationDbContext db) => _db = db;
 
     // RECORD SWIPE
-    // saves one swipe for the current round
-    // gives back the venue id if this swipe made everyone agree, otherwise null
+    // sine-save yung isang swipe para sa current round
+    // ibabalik yung venue id kung dahil sa swipe na 'to nagkasundo lahat, kung hindi null
     public async Task<int?> RecordSwipeAsync(Room room, string userId, int venueId, bool liked)
     {
         // TODO
-        // save the swipe once (with room.Round)
-        // if it's a like and likes == number of members, set Matched and save
+        // i-save yung swipe isang beses lang (kasama room.Round)
+        // kung like 'to tapos likes == dami ng members, gawing Matched tapos save
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // FINISH
-    // marks someone as done with the deck
-    // when everyone's done, decide: Matched, Tie or NoMatch
+    // mina-mark na tapos na yung tao sa deck
+    // pag tapos na lahat, i-decide kung Matched, Tie o NoMatch
     public async Task FinishAsync(Room room, string userId)
     {
         // TODO
-        // set Finished = true, and if all members are finished use GetTiedVenueIdsAsync to pick the status
+        // gawing Finished = true, tapos kung tapos na lahat ng members, gamitin GetTiedVenueIdsAsync para sa status
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // TIED VENUES
-    // the place ids with the most likes this round
-    // if nobody liked anything in a revote, the last round's tie stays
+    // yung mga place id na pinakamaraming like ngayong round
+    // kung walang nag-like sa revote, yung tie nung nakaraang round pa rin
     public async Task<List<int>> GetTiedVenueIdsAsync(int roomId, int round)
     {
         // TODO
-        // group the liked swipes by VenueId, keep the top count, fall back to earlier rounds if empty
+        // i-group yung liked swipes by VenueId, kunin yung top count, balik sa previous rounds kung wala
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 }

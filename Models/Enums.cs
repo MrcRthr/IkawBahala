@@ -1,10 +1,10 @@
 namespace IkawBahala.Models;
 
 // CATEGORY
-// the csv has to use these exact spellings
+// dapat eksaktong ganito yung spelling sa csv
 public enum Category { Cafe, FastFood, Restaurant, MilkTea, Hangout }
 
 // ROOM STATUS
 // lobby -> swiping -> matched / nomatch / tie
-// a tie goes back to swiping (vote again) or ends as tieended (no more voting)
+// pag tie, balik sa swiping (vote ulit) o tapos na as tieended (wala nang botohan)
 public enum RoomStatus { Lobby, Swiping, Matched, NoMatch, Tie, TieEnded }

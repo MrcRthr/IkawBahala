@@ -1,10 +1,10 @@
 // SWIPE
-// TASK: make the cards swipeable with the buttons and by dragging
-// shows one .swipe-card at a time, with like/pass buttons and drag to swipe
-// solo mode and rooms both use this
-// HOOKS the page can set:
-// window.onVote(venueId, liked) -> rooms only, runs after every swipe
-// window.onDeckEnd(likedCards) -> runs when the last card is gone
+// TASK: gawing swipeable yung mga card, gamit yung buttons tsaka pag-drag
+// isa-isang pinapakita yung .swipe-card, may like/pass buttons tsaka drag to swipe
+// gamit 'to ng solo mode tsaka rooms
+// HOOKS na pwedeng i-set ng page:
+// window.onVote(venueId, liked) -> rooms lang, tumatakbo pagkatapos ng bawat swipe
+// window.onDeckEnd(likedCards) -> tumatakbo pag ubos na yung huling card
 
 document.addEventListener('DOMContentLoaded', () => {
     const cards = [...document.querySelectorAll('.swipe-card')];
@@ -14,15 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // SHOW CURRENT CARD
     function showCurrent() {
         // TODO
-        // only show cards[index]
-        // once index >= cards.length, hide #like and #pass and call window.onDeckEnd?.(liked)
+        // cards[index] lang ang ipakita
+        // pag index >= cards.length na, itago #like tsaka #pass tapos tawagin window.onDeckEnd?.(liked)
     }
 
     // VOTE
     function vote(like) {
         // TODO
-        // add the 'swipe-right' or 'swipe-left' class, remember the likes, index++
-        // call window.onVote?.(card.dataset.id, like), then setTimeout(showCurrent, 300)
+        // idagdag yung 'swipe-right' o 'swipe-left' class, tandaan yung likes, index++
+        // tawagin window.onVote?.(card.dataset.id, like), tapos setTimeout(showCurrent, 300)
     }
 
     // BUTTONS
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // DRAG
     // TODO
-    // pointerdown / pointermove / pointerup on each card, dragging past 100px counts as a vote
+    // pointerdown / pointermove / pointerup sa bawat card, pag lumagpas ng 100px yung drag, vote na 'yon
 
     showCurrent();
 });

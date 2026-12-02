@@ -1,10 +1,10 @@
 // LIVE ROOM UPDATES
-// TASK: connect to the room and react to the live messages
-// used by the lobby, swipe and result pages
-// the page has to set ROOM_CODE and ROOM_STATE (like "Swiping-1") before loading this file
+// TASK: i-connect sa room tapos mag-react sa mga live message
+// gamit 'to ng lobby, swipe tsaka result pages
+// kailangan i-set muna ng page yung ROOM_CODE tsaka ROOM_STATE (parang "Swiping-1") bago i-load 'tong file
 
 // GO TO PAGE
-// sends you to the right page for the room's status
+// dadalhin ka sa tamang page base sa status ng room
 const go = status => location.href =
     status === 'Lobby'   ? `/Room/Lobby?code=${ROOM_CODE}` :
     status === 'Swiping' ? `/Room/Swipe?code=${ROOM_CODE}` :
@@ -18,15 +18,15 @@ const connection = new signalR.HubConnectionBuilder()
 
 // MESSAGES
 // TODO
-// 'MemberJoined' -> add an <li> to #members (use textContent) and update #member-count
+// 'MemberJoined' -> magdagdag ng <li> sa #members (textContent gamitin) tapos i-update #member-count
 // 'SwipingStarted' -> go('Swiping')
 // 'ResultReady' -> go('Result')
 
 // START
 // TODO
-// start the connection, then invoke 'JoinRoomGroup' with ROOM_CODE
-// do it again on reconnect, since groups get lost when you reconnect
+// i-start yung connection, tapos i-invoke 'JoinRoomGroup' gamit ROOM_CODE
+// ulitin pag nag-reconnect, kasi nawawala yung groups pag nag-reconnect
 
 // BACKUP CHECK
 // TODO
-// every 4 seconds fetch /Room/Status, and if state !== ROOM_STATE then go(status)
+// every 4 seconds i-fetch /Room/Status, tapos kung state !== ROOM_STATE, go(status)

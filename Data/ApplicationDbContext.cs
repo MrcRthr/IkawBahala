@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 namespace IkawBahala.Data;
 
 // CODE-FIRST
-// these classes + the setup below basically ARE our database design
-// wanna change a table? edit it here or in Models/, then make a new migration: dotnet ef migrations add <Name>
-// never change tables by hand in ssms
+// itong mga class tsaka yung setup sa baba, ito na mismo yung database design natin
+// gusto mo baguhin yung table? dito o sa Models/ mo i-edit, tapos gawa ng bagong migration: dotnet ef migrations add <Name>
+// wag na wag mag-edit ng tables mano-mano sa ssms
 public class ApplicationDbContext : IdentityDbContext<AppUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
@@ -20,24 +20,24 @@ public class ApplicationDbContext : IdentityDbContext<AppUser>
 
     protected override void OnModelCreating(ModelBuilder b)
     {
-        // this one makes the login tables (AspNetUsers and friends)
+        // ito yung gumagawa ng login tables (AspNetUsers at iba pa)
         base.OnModelCreating(b);
 
         // VENUES
         b.Entity<Venue>(e =>
         {
-            // saves "Cafe" instead of 0 so it's readable in ssms
+            // "Cafe" yung nase-save imbes na 0, para readable sa ssms
             e.Property(v => v.Category).HasConversion<string>().HasMaxLength(20);
         });
 
         // ROOMS
         b.Entity<Room>(e =>
         {
-            // no two rooms with the same code
+            // bawal magkapareho yung code ng dalawang room
             e.HasIndex(r => r.Code).IsUnique();
             e.Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
             e.Property(r => r.Category).HasConversion<string>().HasMaxLength(20);
-            // restrict = can't delete a user or venue that a room still points to
+            // restrict = di pwede i-delete yung user o venue kung may room pang naka-turo dito
             e.HasOne(r => r.Host).WithMany()
              .HasForeignKey(r => r.HostId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(r => r.MatchedVenue).WithMany()
@@ -47,9 +47,9 @@ public class ApplicationDbContext : IdentityDbContext<AppUser>
         // ROOM MEMBERS
         b.Entity<RoomMember>(e =>
         {
-            // you can't join the same room twice
+            // di ka pwedeng mag-join ng dalawang beses sa iisang room
             e.HasIndex(m => new { m.RoomId, m.UserId }).IsUnique();
-            // delete a room and its members go with it
+            // pag na-delete yung room, kasama nang mabubura yung members nito
             e.HasOne(m => m.Room).WithMany(r => r.Members)
              .HasForeignKey(m => m.RoomId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(m => m.User).WithMany()
@@ -59,9 +59,9 @@ public class ApplicationDbContext : IdentityDbContext<AppUser>
         // SWIPES
         b.Entity<Swipe>(e =>
         {
-            // one vote per person, per place, per round
+            // isang vote lang bawat tao, bawat place, bawat round
             e.HasIndex(s => new { s.RoomId, s.UserId, s.VenueId, s.Round }).IsUnique();
-            // delete a room and its swipes go with it
+            // pag na-delete yung room, kasama nang mabubura yung swipes nito
             e.HasOne(s => s.Room).WithMany(r => r.Swipes)
              .HasForeignKey(s => s.RoomId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(s => s.User).WithMany()
@@ -70,6 +70,6 @@ public class ApplicationDbContext : IdentityDbContext<AppUser>
              .HasForeignKey(s => s.VenueId).OnDelete(DeleteBehavior.Restrict);
         });
 
-        // heads up: if everything was cascade, sql server would reject it ("multiple cascade paths")
+        // heads up: pag cascade lahat, ire-reject ng sql server ("multiple cascade paths")
     }
 }

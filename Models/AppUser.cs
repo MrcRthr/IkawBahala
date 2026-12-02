@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Identity;
 namespace IkawBahala.Models;
 
 // USER
-// the built-in login user, plus a display name so the lobby shows "Marc" instead of an email
+// yung built-in na login user, may dagdag lang na display name
+// para "Marc" yung lalabas sa lobby imbes na email
 public class AppUser : IdentityUser
 {
     public string DisplayName { get; set; } = "";

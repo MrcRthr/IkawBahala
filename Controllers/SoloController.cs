@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace IkawBahala.Controllers;
 
-// TASK: build the deck from the filters and show the swipe page
-// solo mode, anyone can use it (no login), and nothing gets saved to the db
+// TASK: gawin yung deck galing sa filters tapos ipakita yung swipe page
+// solo mode, kahit sino pwede (no login), tsaka walang sine-save sa db
 // FLOW: filters -> swipe -> shortlist -> "ikaw bahala" random pick
 public class SoloController : Controller
 {
@@ -18,18 +18,18 @@ public class SoloController : Controller
     public IActionResult Index() => View(new FilterViewModel());
 
     // DECK (refresh / back button)
-    // GET /Solo/Deck just sends you back to the filters
+    // GET /Solo/Deck, ibabalik ka lang sa filters
     [HttpGet]
     public IActionResult Deck() => RedirectToAction(nameof(Index));
 
     // DECK
-    // POST /Solo/Deck builds the deck and shows the swipe page
+    // POST /Solo/Deck, gagawin yung deck tapos ipapakita yung swipe page
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Deck(FilterViewModel f)
     {
         // TODO
-        // var venues = await _deck.GetDeckAsync(f, Environment.TickCount); then return View(venues)
+        // var venues = await _deck.GetDeckAsync(f, Environment.TickCount); tapos return View(venues)
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 }

@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IkawBahala.Data;
 
-// TASK: load Data/venues.csv into the Venues table (finish the TODO at the bottom)
-// fills the Venues table from Data/venues.csv the first time the app runs
+// TASK: i-load yung Data/venues.csv papunta sa Venues table (tapusin yung TODO sa baba)
+// pinupuno nito yung Venues table galing sa Data/venues.csv sa unang takbo ng app
 public static class DbSeeder
 {
     public static async Task SeedAsync(IServiceProvider services)
@@ -12,17 +12,17 @@ public static class DbSeeder
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var env = scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
 
-        // applies any new migrations so everyone's db is up to date
+        // ina-apply yung mga bagong migration para updated db ng lahat
         await db.Database.MigrateAsync();
 
-        // already has venues? then we're done
+        // may laman na yung venues? edi tapos na
         if (await db.Venues.AnyAsync()) return;
 
         var path = Path.Combine(env.ContentRootPath, "Data", "venues.csv");
 
         // TODO
-        // read the csv at `path` with CsvHelper (use CultureInfo.InvariantCulture,
-        // HeaderValidated = null and MissingFieldFound = null since the csv has no Id column),
-        // add the venues to db.Venues, then SaveChangesAsync()
+        // basahin yung csv sa `path` gamit CsvHelper (CultureInfo.InvariantCulture,
+        // HeaderValidated = null tsaka MissingFieldFound = null kasi walang Id column yung csv),
+        // i-add yung venues sa db.Venues, tapos SaveChangesAsync()
     }
 }

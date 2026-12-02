@@ -3,9 +3,9 @@ using IkawBahala.Models;
 
 namespace IkawBahala.Services;
 
-// TASK: filter the places, drop the ones that are too far, then shuffle them
-// turns the filters into a shuffled list of places (the "deck")
-// solo mode and rooms both use this
+// TASK: i-filter yung mga place, tanggalin yung masyadong malayo, tapos i-shuffle
+// ginagawa nitong shuffled list ng mga place (yung "deck") base sa filters
+// gamit 'to ng solo mode tsaka ng rooms
 public class DeckService
 {
     private readonly ApplicationDbContext _db;
@@ -15,29 +15,29 @@ public class DeckService
     public async Task<List<Venue>> GetDeckAsync(FilterViewModel f, int seed)
     {
         // TODO
-        // 1. filter by MaxPriceTier and Category with linq on _db.Venues, then ToListAsync()
-        // 2. keep only the ones within f.RadiusKm using DistanceKm(...)
-        // 3. Shuffle(venues, seed) and return it
+        // 1. i-filter by MaxPriceTier tsaka Category gamit linq sa _db.Venues, tapos ToListAsync()
+        // 2. yung pasok lang sa f.RadiusKm ang itira, gamit DistanceKm(...)
+        // 3. Shuffle(venues, seed) tapos i-return
         await Task.CompletedTask;
-        throw new NotImplementedException("not built yet, see the TODO above");
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // SHUFFLE
-    // same seed = same order, so everyone in a room gets the same deck
+    // parehong seed = parehong order, kaya iisa yung deck ng lahat sa isang room
     public static void Shuffle<T>(List<T> list, int seed)
     {
         // TODO
-        // fisher-yates shuffle using new Random(seed)
-        throw new NotImplementedException("not built yet, see the TODO above");
+        // fisher-yates shuffle gamit new Random(seed)
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 
     // DISTANCE
-    // haversine formula, gives the straight-line distance in km between two points
+    // haversine formula, binibigay yung straight-line na layo (km) ng dalawang point
     public static double DistanceKm(double lat1, double lng1, double lat2, double lng2)
     {
         // TODO
         // a = sin²(dLat/2) + cos(lat1) · cos(lat2) · sin²(dLng/2)
-        // distance = 6371 · 2 · atan2(√a, √(1 − a))   (angles in radians, 6371 = earth radius in km)
-        throw new NotImplementedException("not built yet, see the TODO above");
+        // distance = 6371 · 2 · atan2(√a, √(1 − a))   (radians dapat yung angles, 6371 = radius ng earth in km)
+        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
     }
 }

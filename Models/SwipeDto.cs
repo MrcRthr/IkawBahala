@@ -1,5 +1,5 @@
 namespace IkawBahala.Models;
 
 // SWIPE DTO
-// what the browser sends (via fetch) for one swipe in a room
+// yung sine-send ng browser (gamit fetch) para sa isang swipe sa room
 public record SwipeDto(string Code, int VenueId, bool Liked);

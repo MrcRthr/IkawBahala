@@ -3,12 +3,12 @@ using System.ComponentModel.DataAnnotations;
 namespace IkawBahala.Models;
 
 // ROOM
-// one group session: a host, their filters, the people who joined, and the votes
+// isang group session: yung host, yung filters niya, yung mga nag-join, tsaka yung mga vote
 public class Room
 {
     public int Id { get; set; }
 
-    // 6 letters/numbers like K7PQ2M
+    // 6 na letters/numbers, parang K7PQ2M
     [Required, StringLength(6)] public string Code { get; set; } = "";
 
     [Required] public string HostId { get; set; } = "";
@@ -16,14 +16,14 @@ public class Room
 
     public RoomStatus Status { get; set; } = RoomStatus.Lobby;
 
-    // round 1 is the first swipe, 2+ means it's a tie revote
+    // round 1 yung unang swipe, 2 pataas pag tie revote na
     public int Round { get; set; } = 1;
 
-    // how many people the host lets in (host included)
+    // ilang tao ang pwedeng pumasok (kasama na yung host)
     [Range(2, 10)] public int MaxMembers { get; set; } = 4;
 
     // FILTERS
-    // null category means any category
+    // pag null yung category, kahit anong category pwede
     public Category? Category { get; set; }
     [Range(1, 3)] public int MaxPriceTier { get; set; } = 3;
     public double RadiusKm { get; set; } = 5;

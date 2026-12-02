@@ -1,7 +1,7 @@
 namespace IkawBahala.Models;
 
 // ROOM MEMBER
-// someone who joined a room (the host counts too)
+// yung taong nag-join sa room (kasama dito yung host)
 public class RoomMember
 {
     public int Id { get; set; }
@@ -10,6 +10,6 @@ public class RoomMember
     public string UserId { get; set; } = "";
     public AppUser User { get; set; } = null!;
 
-    // true once they swiped through the whole deck this round
+    // magiging true pag naubos na niya yung deck ngayong round
     public bool Finished { get; set; }
 }

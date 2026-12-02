@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.SignalR;
 namespace IkawBahala.Hubs;
 
 // LIVE UPDATES
-// the server sends these to everyone in a room:
-// "MemberJoined" (with the display name), "SwipingStarted", "ResultReady"
+// ito yung sine-send ng server sa lahat ng nasa room:
+// "MemberJoined" (kasama display name), "SwipingStarted", "ResultReady"
 public class RoomHub : Hub
 {
     // JOIN GROUP
-    // each browser joins a group named after the room code (room.js calls this)
+    // bawat browser sumasali sa group na pangalan ay room code (tinatawag 'to ng room.js)
     public Task JoinRoomGroup(string code) => Groups.AddToGroupAsync(Context.ConnectionId, code);
 }

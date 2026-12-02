@@ -1,2 +1,2 @@
 // SHARED JS
-// stuff every page needs goes here (page-specific code goes in its own file)
+// dito yung mga kailangan ng lahat ng page (yung pang-isang page lang, sa sarili niyang file)

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace IkawBahala.Models;
 
 // VENUE
-// one place you can swipe on, loaded from Data/venues.csv
+// isang lugar na pwede i-swipe, galing sa Data/venues.csv
 public class Venue
 {
     public int Id { get; set; }

@@ -29,13 +29,13 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
-/* TASK: put in the colors and fonts from the design */
-/* css only allows this comment style, // would break the styles below it */
+/* TASK: ilagay yung colors tsaka fonts galing sa design */
+/* ganitong comment lang ang pwede sa css, masisira yung styles sa baba pag // */
 
 /* DESIGN COLORS AND FONTS */
-/* copy these from the design file (inspect / dev mode) */
+/* kopyahin 'to sa design file (inspect / dev mode) */
 :root {
-    --primary: #000000;   /* TODO from the design */
+    --primary: #000000;   /* TODO galing sa design */
     --bg: #ffffff;        /* TODO */
     --text: #111111;      /* TODO */
     --radius: 16px;
@@ -43,7 +43,7 @@ body {
 }
 
 /* SWIPE CARD */
-/* the slide-away animation */
+/* yung animation pag sini-swipe palayo */
 .swipe-card { transition: transform .3s ease, opacity .3s ease; touch-action: pan-y; user-select: none; }
 .swipe-card[hidden] { display: none !important; }
 .swipe-card img { pointer-events: none; }

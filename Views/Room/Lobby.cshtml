@@ -1,8 +1,8 @@
 @model Room
 @{
     // LOBBY
-    // TASK: add the invite link button and the host-only start button
-    // KEEP these ids: members, member-count (room.js updates them live)
+    // TASK: ilagay yung invite link button tsaka yung start button (host lang)
+    // KEEP itong mga id: members, member-count (live 'tong ina-update ng room.js)
     ViewData["Title"] = "Lobby";
 }
 
@@ -10,7 +10,7 @@
 @{
     // TODO
     // "copy invite link" button
-    // the link is Url.Action("Join", "Room", new { code = Model.Code }, Context.Request.Scheme)
+    // yung link ay Url.Action("Join", "Room", new { code = Model.Code }, Context.Request.Scheme)
 }
 
 <p><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</p>
@@ -22,8 +22,8 @@
 
 @{
     // TODO
-    // host only (ViewBag.IsHost): a form that posts to Start
-    // everyone else: "Waiting for the host to start…"
+    // host lang (ViewBag.IsHost): form na nagpo-post sa Start
+    // yung iba: "Waiting for the host to start…"
 }
 
 @section Scripts {

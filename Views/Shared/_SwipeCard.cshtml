@@ -1,10 +1,10 @@
 @model Venue
 @{
     // SWIPE CARD
-    // TASK: style the card from the design
-    // one place card, used by solo and rooms
-    // KEEP: class "swipe-card", data-id, data-name, hidden, and draggable="false" on the img
-    // swipe.js needs those, everything else you can restyle
+    // TASK: i-style yung card base sa design
+    // isang card ng place, gamit ng solo tsaka rooms
+    // KEEP: class "swipe-card", data-id, data-name, hidden, tsaka draggable="false" sa img
+    // kailangan 'yan ng swipe.js, yung iba pwede mo i-restyle
     var img = string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.jpg" : Model.ImageUrl;
 }
 <div class="swipe-card" data-id="@Model.Id" data-name="@Model.Name" hidden>

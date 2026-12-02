@@ -1,16 +1,16 @@
 namespace IkawBahala.Models;
 
 // TIED VENUE
-// a tied place plus how far it is from the room's location
+// yung place na tie, plus kung gaano kalayo siya sa location ng room
 public record TiedVenue(Venue Venue, double DistanceKm);
 
 // RESULT PAGE
-// everything the result page needs
+// lahat ng kailangan ng result page
 public class ResultViewModel
 {
     public Room Room { get; set; } = null!;
 
-    // only filled when it's a tie (Tie or TieEnded)
+    // may laman lang 'to pag tie (Tie o TieEnded)
     public List<TiedVenue> Tied { get; set; } = new();
 
     public bool IsHost { get; set; }

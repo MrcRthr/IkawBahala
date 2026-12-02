@@ -1,8 +1,8 @@
 @model ResultViewModel
 @{
     // RESULT
-    // TASK: show the match, the tie comparison, or no match
-    // KEEP: id "compare" and class "badge-best"
+    // TASK: ipakita yung match, yung tie comparison, o no match
+    // KEEP: id "compare" tsaka class "badge-best"
     ViewData["Title"] = "Result";
     var room = Model.Room;
 }
@@ -12,16 +12,16 @@
     <h1>It's a match!</h1>
     <h2>@room.MatchedVenue.Name</h2>
     // TODO
-    // the address and an "open in google maps" link
+    // yung address tsaka "open in google maps" link
 }
 else if (room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded)
 {
     <h1>It's a tie!</h1>
     // TODO
-    // a <table id="compare"> of Model.Tied: distance, price, nearest/cheapest badges, map link
-    // TieEnded: show "Kayo na bahala!"
-    // host: the Revote and EndVoting forms
-    // everyone else: "Waiting for the host…"
+    // <table id="compare"> ng Model.Tied: distance, price, nearest/cheapest badges, map link
+    // TieEnded: ipakita "Kayo na bahala!"
+    // host: yung Revote tsaka EndVoting forms
+    // yung iba: "Waiting for the host…"
 }
 else
 {

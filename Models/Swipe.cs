@@ -1,7 +1,7 @@
 namespace IkawBahala.Models;
 
 // SWIPE
-// one vote: this person liked (or passed on) this place, in this room, in this round
+// isang vote: ni-like (o ni-pass) ng taong 'to yung place na 'to, sa room na 'to, sa round na 'to
 public class Swipe
 {
     public int Id { get; set; }
