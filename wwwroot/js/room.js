@@ -1,5 +1,5 @@
-// OWNER: member 2 (step 8.7, fixes 13)
 // LIVE ROOM UPDATES
+// TASK: connect to the room and react to the live messages
 // used by the lobby, swipe and result pages
 // the page has to set ROOM_CODE and ROOM_STATE (like "Swiping-1") before loading this file
 

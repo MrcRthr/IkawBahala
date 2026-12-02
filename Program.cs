@@ -8,13 +8,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // DATABASE
 // windows uses the localdb string in appsettings.json
-// mac (lead) overrides it with dotnet user-secrets, see docs/GUIDE-FIXES.md #3
+// on mac it's overridden with dotnet user-secrets (see the README)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-// ACCOUNTS (step 4.1)
+// ACCOUNTS
 // no email confirmation since we don't send emails, and simpler passwords for testing
 builder.Services.AddDefaultIdentity<AppUser>(options =>
 {
@@ -33,7 +33,7 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// SEEDING (step 3)
+// SEEDING
 // runs the migrations and loads Data/venues.csv every time the app starts
 await DbSeeder.SeedAsync(app.Services);
 
@@ -63,7 +63,7 @@ app.MapControllerRoute(
 app.MapRazorPages()
    .WithStaticAssets();
 
-// LIVE ROOM UPDATES (step 8)
+// LIVE ROOM UPDATES
 app.MapHub<RoomHub>("/roomHub");
 
 app.Run();

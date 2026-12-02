@@ -6,7 +6,7 @@ namespace IkawBahala.Data;
 
 // CODE-FIRST
 // these classes + the setup below basically ARE our database design
-// wanna change a table? edit it here or in Models/, then the lead runs: dotnet ef migrations add <Name>
+// wanna change a table? edit it here or in Models/, then make a new migration: dotnet ef migrations add <Name>
 // never change tables by hand in ssms
 public class ApplicationDbContext : IdentityDbContext<AppUser>
 {

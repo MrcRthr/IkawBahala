@@ -1,14 +1,14 @@
 @model List<Venue>
 @{
-    // OWNER: member 3 (step 8.8, fixes 14 and 17.5)
     // GROUP SWIPE
+    // TASK: add the revote banner and hook up the votes and the end-of-deck wait
     // KEEP these ids: deck, like, pass, waiting, revote-banner
     ViewData["Title"] = "Swipe";
 }
 
 @{
     // TODO
-    // if ViewBag.Round > 1, show <p id="revote-banner">Tie-breaker round …</p> (fixes 17.5)
+    // if ViewBag.Round > 1, show <p id="revote-banner">Tie-breaker round …</p>
 }
 
 <div id="deck">
@@ -28,6 +28,6 @@
         // POST /Room/Vote as json, go to the result page if it matched
         // window.onDeckEnd = async () => { ... }
         // show #waiting, POST /Room/Finish, go to the result page if it's ready
-        // and check res.ok before res.json() (fixes 14)
+        // and check res.ok before res.json()
     </script>
 }

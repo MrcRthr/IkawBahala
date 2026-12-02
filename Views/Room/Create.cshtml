@@ -1,7 +1,7 @@
 @model CreateRoomViewModel
 @{
-    // OWNER: member 3 (step 7.2, fixes 19.3)
     // CREATE ROOM
+    // TASK: add the filter fields and the location script
     // same filters as solo, plus the group size
     ViewData["Title"] = "Create a room";
 }
@@ -29,6 +29,6 @@
     <partial name="_ValidationScriptsPartial" />
     <script>
         // TODO
-        // use navigator.geolocation.getCurrentPosition to fill #lat and #lng (step 5.4)
+        // use navigator.geolocation.getCurrentPosition to fill #lat and #lng
     </script>
 }

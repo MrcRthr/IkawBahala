@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IkawBahala.Data;
 
-// OWNER: lead (step 3.3)
+// TASK: load Data/venues.csv into the Venues table (finish the TODO at the bottom)
 // fills the Venues table from Data/venues.csv the first time the app runs
 public static class DbSeeder
 {

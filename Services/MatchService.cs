@@ -3,7 +3,7 @@ using IkawBahala.Models;
 
 namespace IkawBahala.Services;
 
-// OWNER: lead (fixes 17.3, replaces step 8.4)
+// TASK: save the votes and decide each room's result (match, tie or no match)
 // RULES
 // everyone likes the same place = instant match
 // once everyone's done: one top place = match, a few tied = tie (host decides), zero likes = no match
@@ -21,7 +21,7 @@ public class MatchService
         // save the swipe once (with room.Round)
         // if it's a like and likes == number of members, set Matched and save
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.3");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // FINISH
@@ -32,7 +32,7 @@ public class MatchService
         // TODO
         // set Finished = true, and if all members are finished use GetTiedVenueIdsAsync to pick the status
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.3");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // TIED VENUES
@@ -43,6 +43,6 @@ public class MatchService
         // TODO
         // group the liked swipes by VenueId, keep the top count, fall back to earlier rounds if empty
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.3");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 }

@@ -3,7 +3,7 @@ using IkawBahala.Models;
 
 namespace IkawBahala.Services;
 
-// OWNER: member 2 (step 5.2, fixes 17.2)
+// TASK: filter the places, drop the ones that are too far, then shuffle them
 // turns the filters into a shuffled list of places (the "deck")
 // solo mode and rooms both use this
 public class DeckService
@@ -19,7 +19,7 @@ public class DeckService
         // 2. keep only the ones within f.RadiusKm using DistanceKm(...)
         // 3. Shuffle(venues, seed) and return it
         await Task.CompletedTask;
-        throw new NotImplementedException("step 5.2");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // SHUFFLE
@@ -28,7 +28,7 @@ public class DeckService
     {
         // TODO
         // fisher-yates shuffle using new Random(seed)
-        throw new NotImplementedException("fixes 17.2");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // DISTANCE
@@ -36,7 +36,8 @@ public class DeckService
     public static double DistanceKm(double lat1, double lng1, double lat2, double lng2)
     {
         // TODO
-        // formula is in step 5.2
-        throw new NotImplementedException("step 5.2");
+        // a = sin²(dLat/2) + cos(lat1) · cos(lat2) · sin²(dLng/2)
+        // distance = 6371 · 2 · atan2(√a, √(1 − a))   (angles in radians, 6371 = earth radius in km)
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 }

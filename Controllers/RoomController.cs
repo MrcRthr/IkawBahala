@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IkawBahala.Controllers;
 
-// OWNER: lead (steps 7 & 8, fixes 11, 13, 17.4, 19.2)
+// TASK: fill in every action below so a room works from create all the way to the result
 // FLOW: create -> lobby -> start -> swipe (vote ... finish) -> result (-> revote or end voting)
-// NOTE: lobby, swipe and result need ViewBag.Code and ViewBag.State = $"{room.Status}-{room.Round}" (fixes 13)
+// NOTE: lobby, swipe and result need ViewBag.Code and ViewBag.State = $"{room.Status}-{room.Round}"
 [Authorize]
 public class RoomController : Controller
 {
@@ -37,7 +37,7 @@ public class RoomController : Controller
         // check ModelState, make a unique code with NewCode(), save the room (with MaxMembers)
         // add the host as a member too, then go to the lobby
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 19.2");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // JOIN
@@ -45,7 +45,7 @@ public class RoomController : Controller
     public IActionResult Join(string? code) { ViewBag.Code = code; return View(); }
 
     // c# won't allow two Join(string) methods, so this one has a different name
-    // [ActionName] keeps the url as POST /Room/Join (fixes #20)
+    // [ActionName] keeps the url as POST /Room/Join
     [HttpPost, ValidateAntiForgeryToken, ActionName("Join")]
     public async Task<IActionResult> JoinPost(string code)
     {
@@ -53,7 +53,7 @@ public class RoomController : Controller
         // find the room, then handle "not found", "already started" and "room is full"
         // add the member, send "MemberJoined", go to the lobby
         await Task.CompletedTask;
-        throw new NotImplementedException("step 7.1");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // LOBBY
@@ -63,7 +63,7 @@ public class RoomController : Controller
         // load the room with Members + User, redirect if it already started
         // set ViewBag.IsHost, then return View(room)
         await Task.CompletedTask;
-        throw new NotImplementedException("step 7.1");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // START (host only)
@@ -73,7 +73,7 @@ public class RoomController : Controller
         // TODO
         // only the host, needs at least 2 members, set Status = Swiping, send "SwipingStarted"
         await Task.CompletedTask;
-        throw new NotImplementedException("step 7.1");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // SWIPE PAGE
@@ -84,7 +84,7 @@ public class RoomController : Controller
         // revote = only the tied places
         // skip anything this person already swiped this round
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.4");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // VOTE (called by fetch)
@@ -94,7 +94,7 @@ public class RoomController : Controller
         // TODO
         // members only, call RecordSwipeAsync, send "ResultReady" if it's a match
         await Task.CompletedTask;
-        throw new NotImplementedException("step 8.6");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // FINISH (called by fetch when someone hits the end of the deck)
@@ -104,7 +104,7 @@ public class RoomController : Controller
         // TODO
         // members only, call FinishAsync, send "ResultReady" once the room isn't Swiping anymore
         await Task.CompletedTask;
-        throw new NotImplementedException("step 8.6");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // STATUS (room.js checks this every few seconds as a backup)
@@ -114,7 +114,7 @@ public class RoomController : Controller
         // TODO
         // return { status, state = "Status-Round" }
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 13");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // RESULT
@@ -123,7 +123,7 @@ public class RoomController : Controller
         // TODO
         // build a ResultViewModel, and if it's a tie, fill Tied with each place + its distance
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.4");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // TIE: VOTE AGAIN (host only)
@@ -133,7 +133,7 @@ public class RoomController : Controller
         // TODO
         // Round++, Status = Swiping, reset everyone's Finished, send "SwipingStarted"
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.4");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // TIE: NO MORE VOTING (host only)
@@ -143,7 +143,7 @@ public class RoomController : Controller
         // TODO
         // Status = TieEnded, send "ResultReady"
         await Task.CompletedTask;
-        throw new NotImplementedException("fixes 17.4");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 
     // HELPERS
@@ -167,6 +167,6 @@ public class RoomController : Controller
         const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         // TODO
         // pick 6 random characters from chars using Random.Shared
-        throw new NotImplementedException("step 7.1");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 }

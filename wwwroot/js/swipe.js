@@ -1,5 +1,5 @@
-// OWNER: member 3 (step 9.4)
 // SWIPE
+// TASK: make the cards swipeable with the buttons and by dragging
 // shows one .swipe-card at a time, with like/pass buttons and drag to swipe
 // solo mode and rooms both use this
 // HOOKS the page can set:

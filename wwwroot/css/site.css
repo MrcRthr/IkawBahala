@@ -29,7 +29,7 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
-/* OWNER: member 3 (step 9.2 and 9.5) */
+/* TASK: put in the colors and fonts from the design */
 /* css only allows this comment style, // would break the styles below it */
 
 /* DESIGN COLORS AND FONTS */
@@ -43,7 +43,7 @@ body {
 }
 
 /* SWIPE CARD */
-/* the slide-away animation (step 9.5, fixes 16) */
+/* the slide-away animation */
 .swipe-card { transition: transform .3s ease, opacity .3s ease; touch-action: pan-y; user-select: none; }
 .swipe-card[hidden] { display: none !important; }
 .swipe-card img { pointer-events: none; }

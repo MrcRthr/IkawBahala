@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace IkawBahala.Hubs;
 
-// OWNER: lead (step 8.2)
 // LIVE UPDATES
 // the server sends these to everyone in a room:
 // "MemberJoined" (with the display name), "SwipingStarted", "ResultReady"

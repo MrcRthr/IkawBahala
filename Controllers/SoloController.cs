@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace IkawBahala.Controllers;
 
-// OWNER: member 2 (step 6)
+// TASK: build the deck from the filters and show the swipe page
 // solo mode, anyone can use it (no login), and nothing gets saved to the db
 // FLOW: filters -> swipe -> shortlist -> "ikaw bahala" random pick
 public class SoloController : Controller
@@ -18,7 +18,7 @@ public class SoloController : Controller
     public IActionResult Index() => View(new FilterViewModel());
 
     // DECK (refresh / back button)
-    // GET /Solo/Deck just sends you back to the filters (fixes #7)
+    // GET /Solo/Deck just sends you back to the filters
     [HttpGet]
     public IActionResult Deck() => RedirectToAction(nameof(Index));
 
@@ -30,6 +30,6 @@ public class SoloController : Controller
         // TODO
         // var venues = await _deck.GetDeckAsync(f, Environment.TickCount); then return View(venues)
         await Task.CompletedTask;
-        throw new NotImplementedException("step 6.1");
+        throw new NotImplementedException("not built yet, see the TODO above");
     }
 }
