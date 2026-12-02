@@ -1,0 +1,33 @@
+@model Room
+@{
+    // OWNER: member 3 (step 7.2, fixes 19.3)
+    // LOBBY
+    // KEEP these ids: members, member-count (room.js updates them live)
+    ViewData["Title"] = "Lobby";
+}
+
+<h1>@Model.Code</h1>
+@{
+    // TODO
+    // "copy invite link" button
+    // the link is Url.Action("Join", "Room", new { code = Model.Code }, Context.Request.Scheme)
+}
+
+<p><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</p>
+@if (TempData["Error"] != null) { <p class="error">@TempData["Error"]</p> }
+
+<ul id="members">
+    @foreach (var m in Model.Members) { <li>@m.User.DisplayName</li> }
+</ul>
+
+@{
+    // TODO
+    // host only (ViewBag.IsHost): a form that posts to Start
+    // everyone else: "Waiting for the host to start…"
+}
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
+    <script src="~/js/room.js"></script>
+}

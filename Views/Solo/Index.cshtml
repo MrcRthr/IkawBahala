@@ -1,0 +1,26 @@
+@model FilterViewModel
+@{
+    // OWNER: member 2 (logic) + member 3 (style), step 6.2 and 5.4
+    // SOLO FILTERS
+    ViewData["Title"] = "Solo mode";
+}
+
+<h1>Solo mode</h1>
+
+<form asp-action="Deck" method="post">
+    @{
+        // TODO
+        // category dropdown (with "Any"), price (₱ / ₱₱ / ₱₱₱), distance (1 / 3 / 5 / 10 km)
+    }
+
+    <input type="hidden" asp-for="Lat" id="lat" />
+    <input type="hidden" asp-for="Lng" id="lng" />
+    <button type="submit">Start swiping</button>
+</form>
+
+@section Scripts {
+    <script>
+        // TODO
+        // use navigator.geolocation.getCurrentPosition to fill #lat and #lng (step 5.4)
+    </script>
+}

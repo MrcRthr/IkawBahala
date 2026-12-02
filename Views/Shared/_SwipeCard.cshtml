@@ -1,0 +1,15 @@
+@model Venue
+@{
+    // OWNER: member 3 (step 9.3, fixes 16)
+    // SWIPE CARD
+    // one place card, used by solo and rooms
+    // KEEP: class "swipe-card", data-id, data-name, hidden, and draggable="false" on the img
+    // swipe.js needs those, everything else you can restyle
+    var img = string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.jpg" : Model.ImageUrl;
+}
+<div class="swipe-card" data-id="@Model.Id" data-name="@Model.Name" hidden>
+    <img src="@img" alt="@Model.Name" draggable="false" />
+    <h2>@Model.Name</h2>
+    <p>@Model.Category · @(new string('₱', Model.PriceTier))</p>
+    <p>@Model.Address</p>
+</div>

@@ -1,0 +1,38 @@
+@model List<Venue>
+@{
+    // OWNER: member 2 (fixes 8-10, replaces step 6.3)
+    // SOLO DECK + SHORTLIST
+    // KEEP these ids: deck, like, pass, shortlist, liked-list, empty-shortlist, pick, picked
+    ViewData["Title"] = "Swipe";
+}
+
+@if (!Model.Any())
+{
+    <p>No places match your filters. Try a bigger distance or a higher price.</p>
+    <a asp-action="Index">Change filters</a>
+}
+else
+{
+    <div id="deck">
+        @foreach (var v in Model) { <partial name="_SwipeCard" model="v" /> }
+    </div>
+    <button id="pass">Pass</button> <button id="like">Like</button>
+
+    <div id="shortlist" hidden>
+        <h2>Your shortlist</h2>
+        <ul id="liked-list"></ul>
+        <p id="empty-shortlist" hidden>You didn't like any place.</p>
+        <button id="pick">Ikaw Bahala!</button>
+        <p id="picked"></p>
+        <a asp-action="Index">Try again</a>
+    </div>
+
+    @section Scripts {
+        <script src="~/js/swipe.js"></script>
+        <script>
+            // TODO
+            // window.onDeckEnd = (likedCards) => { ... }
+            // show the shortlist (use textContent, not innerHTML), then the random pick button
+        </script>
+    }
+}

@@ -1,0 +1,34 @@
+@model CreateRoomViewModel
+@{
+    // OWNER: member 3 (step 7.2, fixes 19.3)
+    // CREATE ROOM
+    // same filters as solo, plus the group size
+    ViewData["Title"] = "Create a room";
+}
+
+<h1>Create a room</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    @{
+        // TODO
+        // category, price and distance, same as Views/Solo/Index.cshtml
+    }
+
+    <label asp-for="MaxMembers"></label>
+    <select asp-for="MaxMembers" asp-items="@(new SelectList(Enumerable.Range(2, 9)))"></select>
+    <span asp-validation-for="MaxMembers"></span>
+
+    <input type="hidden" asp-for="Lat" id="lat" />
+    <input type="hidden" asp-for="Lng" id="lng" />
+    <button type="submit">Create room</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // TODO
+        // use navigator.geolocation.getCurrentPosition to fill #lat and #lng (step 5.4)
+    </script>
+}

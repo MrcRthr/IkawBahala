@@ -1,0 +1,14 @@
+@{
+    // OWNER: member 3 (step 7.2)
+    // JOIN ROOM
+    // the code box gets pre-filled when someone opens an invite link
+    ViewData["Title"] = "Join a room";
+}
+
+<h1>Join a room</h1>
+
+<form asp-action="Join" method="post">
+    <div asp-validation-summary="All"></div>
+    <input name="code" value="@ViewBag.Code" maxlength="6" placeholder="K7PQ2M" autocomplete="off" />
+    <button type="submit">Join</button>
+</form>

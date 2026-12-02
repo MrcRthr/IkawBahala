@@ -1,0 +1,33 @@
+@model List<Venue>
+@{
+    // OWNER: member 3 (step 8.8, fixes 14 and 17.5)
+    // GROUP SWIPE
+    // KEEP these ids: deck, like, pass, waiting, revote-banner
+    ViewData["Title"] = "Swipe";
+}
+
+@{
+    // TODO
+    // if ViewBag.Round > 1, show <p id="revote-banner">Tie-breaker round …</p> (fixes 17.5)
+}
+
+<div id="deck">
+    @foreach (var v in Model) { <partial name="_SwipeCard" model="v" /> }
+</div>
+<button id="pass">Pass</button> <button id="like">Like</button>
+<p id="waiting" hidden>Tapos ka na! Waiting for the others…</p>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
+    <script src="~/js/room.js"></script>
+    <script src="~/js/swipe.js"></script>
+    <script>
+        // TODO
+        // window.onVote = async (venueId, liked) => { ... }
+        // POST /Room/Vote as json, go to the result page if it matched
+        // window.onDeckEnd = async () => { ... }
+        // show #waiting, POST /Room/Finish, go to the result page if it's ready
+        // and check res.ok before res.json() (fixes 14)
+    </script>
+}

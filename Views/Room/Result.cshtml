@@ -1,0 +1,38 @@
+@model ResultViewModel
+@{
+    // OWNER: member 3 (fixes 17.6, replaces step 8.9)
+    // RESULT
+    // KEEP: id "compare" and class "badge-best"
+    ViewData["Title"] = "Result";
+    var room = Model.Room;
+}
+
+@if (room.Status == RoomStatus.Matched && room.MatchedVenue != null)
+{
+    <h1>It's a match!</h1>
+    <h2>@room.MatchedVenue.Name</h2>
+    // TODO
+    // the address and an "open in google maps" link
+}
+else if (room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded)
+{
+    <h1>It's a tie!</h1>
+    // TODO
+    // a <table id="compare"> of Model.Tied: distance, price, nearest/cheapest badges, map link
+    // TieEnded: show "Kayo na bahala!"
+    // host: the Revote and EndVoting forms
+    // everyone else: "Waiting for the host…"
+}
+else
+{
+    <h1>No match</h1>
+    <p>Walang nagkasundo. Try a new room with wider filters.</p>
+}
+
+<a asp-action="Create">New room</a>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
+    <script src="~/js/room.js"></script>
+}
