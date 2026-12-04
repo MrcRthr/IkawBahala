@@ -1,26 +1,58 @@
 @model FilterViewModel
 @{
     // SOLO FILTERS
-    // TASK: ilagay yung filter fields tsaka yung location script
+    // category, price, distance, tsaka yung location mo (hidden)
     ViewData["Title"] = "Solo mode";
 }
 
 <h1>Solo mode</h1>
 
 <form asp-action="Deck" method="post">
-    @{
-        // TODO
-        // category dropdown (may "Any"), price (₱ / ₱₱ / ₱₱₱), distance (1 / 3 / 5 / 10 km)
-    }
+    <div>
+        <label asp-for="Category">Category</label>
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()">
+            <option value="">Any</option>
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="MaxPriceTier">Budget</label>
+        <select asp-for="MaxPriceTier">
+            <option value="1">₱ (under ₱150)</option>
+            <option value="2">₱₱ (up to ₱350)</option>
+            <option value="3">₱₱₱ (any price)</option>
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="RadiusKm">Distance</label>
+        <select asp-for="RadiusKm">
+            <option value="1">Within 1 km</option>
+            <option value="3">Within 3 km</option>
+            <option value="5">Within 5 km</option>
+            <option value="10">Within 10 km</option>
+        </select>
+    </div>
 
     <input type="hidden" asp-for="Lat" id="lat" />
     <input type="hidden" asp-for="Lng" id="lng" />
+    <p id="location-status">Using PUP Sta. Mesa as your location.</p>
+
     <button type="submit">Start swiping</button>
 </form>
 
 @section Scripts {
     <script>
-        // TODO
-        // gamitin navigator.geolocation.getCurrentPosition para punan yung #lat tsaka #lng
+        // LOCATION
+        // kunin yung totoong location ng user, pag na-block, PUP pa rin (default sa model)
+        const status = document.getElementById('location-status');
+        navigator.geolocation?.getCurrentPosition(
+            pos => {
+                document.getElementById('lat').value = pos.coords.latitude;
+                document.getElementById('lng').value = pos.coords.longitude;
+                status.textContent = 'Using your current location.';
+            },
+            () => status.textContent = 'Location blocked, using PUP Sta. Mesa instead.'
+        );
     </script>
 }

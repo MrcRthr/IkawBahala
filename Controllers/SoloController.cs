@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace IkawBahala.Controllers;
 
-// TASK: gawin yung deck galing sa filters tapos ipakita yung swipe page
-// solo mode, kahit sino pwede (no login), tsaka walang sine-save sa db
+// SOLO MODE
+// kahit sino pwede (no login), tsaka walang sine-save sa db
 // FLOW: filters -> swipe -> shortlist -> "ikaw bahala" random pick
 public class SoloController : Controller
 {
@@ -27,9 +27,8 @@ public class SoloController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Deck(FilterViewModel f)
     {
-        // TODO
-        // var venues = await _deck.GetDeckAsync(f, Environment.TickCount); tapos return View(venues)
-        await Task.CompletedTask;
-        throw new NotImplementedException("di pa tapos, tingnan yung TODO sa taas");
+        // TickCount yung seed para iba-iba yung order tuwing magsi-solo ka
+        var venues = await _deck.GetDeckAsync(f, Environment.TickCount);
+        return View(venues);
     }
 }
