@@ -656,7 +656,7 @@ Keep the ids `compare` and `revote-banner` and the class `badge-best` when resty
 ```csharp
 namespace IkawBahala.Models;
 
-public enum Category { Cafe, FastFood, Restaurant, MilkTea, Hangout }
+public enum Category { FastFood, StudyHub, Cafe, Activity }
 public enum RoomStatus { Lobby, Swiping, Matched, NoMatch, Tie, TieEnded }
 ```
 
@@ -958,7 +958,9 @@ What changed:
 - `Views/Solo/_PlaceCard.cshtml` is the solo card; `_SwipeCard` is rooms only.
 - Hidden `Lat`/`Lng` are written with `CultureInfo.InvariantCulture`, because query strings are parsed invariant (a comma-decimal Windows locale would break otherwise).
 
-**If your database was seeded before this change**, the seeder skips it (it only fills an empty table), so descriptions stay blank. Reset it once: `dotnet ef database drop`, then `dotnet watch` (it migrates and seeds again).
+**Categories** are now `FastFood`, `StudyHub`, `Cafe`, `Activity` (shown as Fast Food, Study Hub, Cafe, Activities). The real data goes in `docs/venues-template.xlsx` (see its Guide sheet), exported as CSV UTF-8 to `Data/venues.csv`.
+
+**If your database was seeded before this change**, the seeder skips it (it only fills an empty table), so descriptions stay blank and old categories (Restaurant, MilkTea, Hangout) crash the app. Reset it once: `dotnet ef database drop`, then `dotnet watch` (it migrates and seeds again).
 
 ---
 

@@ -8,11 +8,10 @@ namespace IkawBahala.Models;
 // yung [Display] ay para lang sa pinapakita (dropdown, cards), di nito binabago yung nase-save sa db
 public enum Category
 {
-    Cafe,
     [Display(Name = "Fast Food")] FastFood,
-    Restaurant,
-    [Display(Name = "Milk Tea")] MilkTea,
-    Hangout
+    [Display(Name = "Study Hub")] StudyHub,
+    Cafe,
+    [Display(Name = "Activities")] Activity
 }
 
 public static class CategoryExtensions

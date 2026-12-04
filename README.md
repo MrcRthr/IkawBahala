@@ -72,7 +72,7 @@ Then open a pull request on GitHub. Someone reviews it, then it gets merged.
 | "Invalid object name 'Venues'" | The Lead hasn't pushed the first migration yet. Pull again later |
 | Browser says the site isn't secure | `dotnet dev-certs https --trust`, then restart `dotnet watch` |
 | Every file shows as changed | Run `git config --global core.autocrlf false`, then reclone |
-| Places have no description | Your database was seeded before descriptions existed: `dotnet ef database drop`, then `dotnet watch` |
+| Places have no description, or an error like "Requested value 'Restaurant' was not found" | Your database has old test data: `dotnet ef database drop`, then `dotnet watch` (it rebuilds and reseeds) |
 
 **Mac (Lead):** SQL Server runs in Docker, with the connection string in user-secrets (see `docs/GUIDE-FIXES.md` #2–3).
 
