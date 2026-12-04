@@ -26,6 +26,7 @@ These fixes go with *Ikaw Bahala – Step-by-Step Build Guide.pdf*. Wherever a f
 | 18 | 2, 3 | **EF Core code-first** made explicit: real foreign keys, relationships, delete rules, readable enum columns, no manual SQL edits | Project requirement |
 | 19 | 7 | **New feature:** the host sets the group size (2–10); the room refuses joins once it's full | Feature change |
 | 20 | 7.1 | `Join(string? code)` (GET) and `Join(string code)` (POST) have the same C# signature, so the guide's code doesn't compile (CS0111) | Build error |
+| 21 | 6 | **Change:** solo mode is a nearest-first list of places (no swiping); replaces #7–10 | Feature change |
 | 14 | 8.8 | Failed `fetch` (403/404) throws an error in the browser | JS error |
 | 15 | 9.3 | `/images/placeholder.jpg` is used but never created | Broken image |
 | 16 | 9.3 | Dragging a card on desktop drags the image instead | Swipe broken on desktop |
@@ -122,6 +123,8 @@ public double Lng { get; set; } = 121.0108;
 
 ## 7. GET /Solo/Deck (Step 6.1)
 
+> **Replaced by #21.** Solo mode no longer has a deck page.
+
 Add this to `SoloController`:
 ```csharp
 [HttpGet]
@@ -129,6 +132,8 @@ public IActionResult Deck() => RedirectToAction(nameof(Index));
 ```
 
 ## 8–10. Solo deck page (Step 6.3): replaces the guide's `Views/Solo/Deck.cshtml`
+
+> **Replaced by #21.** Solo mode no longer swipes. Rooms still use `swipe.js`.
 
 ```cshtml
 @model List<Venue>
@@ -277,7 +282,7 @@ In `Views/Room/Swipe.cshtml`, add `if (!res.ok) return;` right after each `await
 
 ## 15. Placeholder image (Step 9.3)
 
-Add `wwwroot/images/placeholder.jpg`, exported from the design by Member 3. Also create the `wwwroot/images/venues/` folder for venue photos (Step 3.1).
+Done: `wwwroot/images/placeholder.svg` ("No photo yet"), used by both card partials. Replace it with a designed one later if you want. Also create the `wwwroot/images/venues/` folder for venue photos (Step 3.1).
 
 ## 16. Desktop drag (Step 9.3 / 9.5)
 
@@ -938,6 +943,22 @@ public async Task<IActionResult> JoinPost(string code)
 }
 ```
 The form (`<form asp-action="Join" method="post">`) and the URL `/Room/Join` don't change.
+
+## 21. Solo mode is a list, not a swipe deck (Step 6)
+
+Solo mode no longer swipes. `/Solo` is one page:
+- **Filters:** category and budget only. Solo has no distance limit; rooms still use `RadiusKm`.
+- **List:** every matching place, **nearest first** (from the user's location, or PUP Sta. Mesa if blocked). Each card shows the photo, name, category, price range, distance, description, address, a **Location** button (opens Google Maps) and a **See Menu** button (placeholder, no action yet).
+- **Ikaw Bahala!** randomly picks one place from the list and highlights it.
+
+What changed:
+- `Venue.Description` (max 500) added with migration `AddVenueDescription`, plus a `Description` column in `Data/venues.csv` and `docs/venues-test.xlsx`.
+- `DeckService.GetNearestAsync(f)` for solo; `GetDeckAsync` stays for rooms.
+- `SoloController.Index(SoloViewModel)` is a GET form, so refresh and back work. `/Solo/Deck` and `Views/Solo/Deck.cshtml` are gone.
+- `Views/Solo/_PlaceCard.cshtml` is the solo card; `_SwipeCard` is rooms only.
+- Hidden `Lat`/`Lng` are written with `CultureInfo.InvariantCulture`, because query strings are parsed invariant (a comma-decimal Windows locale would break otherwise).
+
+**If your database was seeded before this change**, the seeder skips it (it only fills an empty table), so descriptions stay blank. Reset it once: `dotnet ef database drop`, then `dotnet watch` (it migrates and seeds again).
 
 ---
 

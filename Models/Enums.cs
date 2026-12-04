@@ -1,10 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using System.Reflection;
 
 namespace IkawBahala.Models;
 
 // CATEGORY
 // dapat eksaktong ganito yung spelling sa csv
-// yung [Display] ay para lang sa dropdown, di nito binabago yung nase-save sa db
+// yung [Display] ay para lang sa pinapakita (dropdown, cards), di nito binabago yung nase-save sa db
 public enum Category
 {
     Cafe,
@@ -12,6 +13,14 @@ public enum Category
     Restaurant,
     [Display(Name = "Milk Tea")] MilkTea,
     Hangout
+}
+
+public static class CategoryExtensions
+{
+    // DISPLAY NAME
+    // FastFood -> "Fast Food", kung walang [Display] yung pangalan mismo
+    public static string DisplayName(this Category c) =>
+        typeof(Category).GetField(c.ToString())?.GetCustomAttribute<DisplayAttribute>()?.Name ?? c.ToString();
 }
 
 // ROOM STATUS

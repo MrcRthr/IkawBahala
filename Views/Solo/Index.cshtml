@@ -1,13 +1,15 @@
-@model FilterViewModel
+@using System.Globalization
+@model SoloViewModel
 @{
-    // SOLO FILTERS
-    // category, price, distance, tsaka yung location mo (hidden)
+    // SOLO LIST
+    // filters sa taas, tapos lahat ng pasok na place, pinakamalapit una
+    // KEEP itong mga id: filters, lat, lng, location-status, pick, picked
     ViewData["Title"] = "Solo mode";
 }
 
 <h1>Solo mode</h1>
 
-<form asp-action="Deck" method="post">
+<form id="filters" asp-action="Index" method="get">
     <div>
         <label asp-for="Category">Category</label>
         <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()">
@@ -24,35 +26,70 @@
         </select>
     </div>
 
+    @{
+        // invariant culture para tuldok lagi yung decimal, ganun kasi binabasa ng query string
+    }
+    <input type="hidden" name="Lat" id="lat" value="@Model.Lat.ToString(CultureInfo.InvariantCulture)" />
+    <input type="hidden" name="Lng" id="lng" value="@Model.Lng.ToString(CultureInfo.InvariantCulture)" />
+
+    <button type="submit">Filter</button>
+</form>
+<p id="location-status">
+    @(Model.Lat == FilterViewModel.DefaultLat && Model.Lng == FilterViewModel.DefaultLng
+        ? "Using PUP Sta. Mesa as your location."
+        : "Using your current location.")
+</p>
+
+@if (!Model.Places.Any())
+{
+    <p>No places match your filters. Try a higher budget or another category.</p>
+}
+else
+{
     <div>
-        <label asp-for="RadiusKm">Distance</label>
-        <select asp-for="RadiusKm">
-            <option value="1">Within 1 km</option>
-            <option value="3">Within 3 km</option>
-            <option value="5">Within 5 km</option>
-            <option value="10">Within 10 km</option>
-        </select>
+        <button id="pick" type="button">Ikaw Bahala!</button>
+        <p id="picked"></p>
     </div>
 
-    <input type="hidden" asp-for="Lat" id="lat" />
-    <input type="hidden" asp-for="Lng" id="lng" />
-    <p id="location-status">Using PUP Sta. Mesa as your location.</p>
-
-    <button type="submit">Start swiping</button>
-</form>
+    <div class="place-list">
+        @foreach (var p in Model.Places) { <partial name="_PlaceCard" model="p" /> }
+    </div>
+}
 
 @section Scripts {
     <script>
-        // LOCATION
-        // kunin yung totoong location ng user, pag na-block, PUP pa rin (default sa model)
+        const form = document.getElementById('filters');
         const status = document.getElementById('location-status');
-        navigator.geolocation?.getCurrentPosition(
-            pos => {
-                document.getElementById('lat').value = pos.coords.latitude;
-                document.getElementById('lng').value = pos.coords.longitude;
-                status.textContent = 'Using your current location.';
-            },
-            () => status.textContent = 'Location blocked, using PUP Sta. Mesa instead.'
-        );
+        const params = new URLSearchParams(location.search);
+
+        // FILTERS
+        // pag pinalitan yung dropdown, i-reload agad yung list
+        form.querySelectorAll('select').forEach(s => s.addEventListener('change', () => form.submit()));
+
+        // LOCATION
+        // unang bukas lang (wala pang Lat sa url) hihingin yung location, tapos i-reload para ma-sort by layo
+        // pag na-block, PUP pa rin (default sa model)
+        if (!params.has('Lat')) {
+            navigator.geolocation?.getCurrentPosition(
+                pos => {
+                    document.getElementById('lat').value = pos.coords.latitude;
+                    document.getElementById('lng').value = pos.coords.longitude;
+                    form.submit();
+                },
+                () => status.textContent = 'Location blocked, using PUP Sta. Mesa instead.'
+            );
+        }
+
+        // IKAW BAHALA
+        // random na pipili sa mga place na nasa list ngayon, tapos i-scroll papunta doon
+        document.getElementById('pick')?.addEventListener('click', () => {
+            const cards = [...document.querySelectorAll('.place-card')];
+            cards.forEach(c => c.classList.remove('picked'));
+            const c = cards[Math.floor(Math.random() * cards.length)];
+            c.classList.add('picked');
+            c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
+            document.getElementById('picked').textContent = `Punta tayo sa ${c.dataset.name}!`;
+        });
     </script>
 }

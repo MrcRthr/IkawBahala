@@ -11,7 +11,7 @@ The foundation is complete; every feature file is a **stub**. Search the project
 
 | Complete | Stub (you write it) |
 |---|---|
-| Entity classes (`Models/`), `ApplicationDbContext` (Fluent API), `Program.cs`, Identity settings, `RoomHub`, `.gitattributes`, `global.json`, `libman.json`, `_LoginPartial` (AppUser), nav links | `DbSeeder` CSV loading, `DeckService`, `MatchService`, `SoloController` deck, every `RoomController` action, every view's content, `swipe.js`, `room.js`, CSS design values, real `Data/venues.csv` data |
+| Entity classes (`Models/`), `ApplicationDbContext` (Fluent API), `Program.cs`, Identity settings, `RoomHub`, `.gitattributes`, `global.json`, `libman.json`, `_LoginPartial` (AppUser), nav links | `DbSeeder` CSV loading, `DeckService`, `MatchService`, `SoloController` list, every `RoomController` action, every view's content, `swipe.js`, `room.js`, CSS design values, real `Data/venues.csv` data |
 
 Not done yet (Lead): the first migration and the Register page display name (Step 4.2–4.3).
 
@@ -72,6 +72,7 @@ Then open a pull request on GitHub. Someone reviews it, then it gets merged.
 | "Invalid object name 'Venues'" | The Lead hasn't pushed the first migration yet. Pull again later |
 | Browser says the site isn't secure | `dotnet dev-certs https --trust`, then restart `dotnet watch` |
 | Every file shows as changed | Run `git config --global core.autocrlf false`, then reclone |
+| Places have no description | Your database was seeded before descriptions existed: `dotnet ef database drop`, then `dotnet watch` |
 
 **Mac (Lead):** SQL Server runs in Docker, with the connection string in user-secrets (see `docs/GUIDE-FIXES.md` #2–3).
 

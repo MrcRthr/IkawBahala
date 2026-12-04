@@ -1,6 +1,6 @@
 // SWIPE
 // isa-isang pinapakita yung .swipe-card, may like/pass buttons tsaka drag to swipe
-// gamit 'to ng solo mode tsaka rooms
+// gamit 'to ng rooms (wala nang swiping sa solo)
 // HOOKS na pwedeng i-set ng page:
 // window.onVote(venueId, liked) -> rooms lang, tumatakbo pagkatapos ng bawat swipe
 // window.onDeckEnd(likedCards) -> tumatakbo pag ubos na yung huling card

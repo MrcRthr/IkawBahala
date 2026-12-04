@@ -1,0 +1,47 @@
+@using System.Globalization
+@model SoloPlace
+@{
+    // PLACE CARD
+    // TASK: i-style yung card base sa design
+    // isang place sa solo list: pic, name, description, price range, location tsaka menu
+    // KEEP: class "place-card" tsaka data-name, kailangan 'yan ng random pick
+    var v = Model.Venue;
+    var img = string.IsNullOrEmpty(v.ImageUrl) ? "/images/placeholder.svg" : v.ImageUrl;
+
+    // PRICE RANGE
+    // pareho sa labels ng budget filter
+    var priceRange = v.PriceTier switch
+    {
+        1 => "under ₱150",
+        2 => "₱150 – ₱350",
+        _ => "₱350 and up"
+    };
+
+    // GOOGLE MAPS
+    // invariant culture para tuldok lagi yung decimal (may windows na comma ang gamit)
+    var lat = v.Lat.ToString(CultureInfo.InvariantCulture);
+    var lng = v.Lng.ToString(CultureInfo.InvariantCulture);
+    var mapsUrl = $"https://www.google.com/maps/search/?api=1&query={lat},{lng}";
+}
+<article class="place-card" data-name="@v.Name">
+    <img src="@img" alt="@v.Name" loading="lazy" />
+    <div class="place-body">
+        <h2>@v.Name</h2>
+        <p class="place-meta">
+            @v.Category.DisplayName() · @(new string('₱', v.PriceTier)) (@priceRange) · @Model.DistanceKm.ToString("0.0") km away
+        </p>
+        @if (!string.IsNullOrWhiteSpace(v.Description))
+        {
+            <p>@v.Description</p>
+        }
+        <p class="place-address">@v.Address</p>
+        <div class="place-actions">
+            <a class="btn btn-outline-primary" href="@mapsUrl" target="_blank" rel="noopener">Location</a>
+
+            @{
+                // TASK: gawing totoong menu (link o modal), button lang muna for now
+            }
+            <button type="button" class="btn btn-outline-secondary">See Menu</button>
+        </div>
+    </div>
+</article>

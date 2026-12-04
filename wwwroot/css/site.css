@@ -49,3 +49,13 @@ body {
 .swipe-card img { pointer-events: none; }
 .swipe-right { transform: translateX(120%) rotate(15deg) !important; opacity: 0; }
 .swipe-left  { transform: translateX(-120%) rotate(-15deg) !important; opacity: 0; }
+
+/* SOLO LIST */
+/* TASK: i-style base sa design, basic layout lang 'to */
+.place-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 1rem; }
+.place-card { border: 1px solid #ddd; border-radius: 12px; overflow: hidden; background: #fff; }
+.place-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.place-body { padding: .75rem 1rem 1rem; }
+.place-meta, .place-address { color: #666; font-size: .9rem; }
+.place-actions { display: flex; gap: .5rem; }
+.place-card.picked { outline: 3px solid #f5a623; }

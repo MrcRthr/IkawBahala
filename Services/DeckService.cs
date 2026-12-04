@@ -5,28 +5,20 @@ using Microsoft.EntityFrameworkCore;
 namespace IkawBahala.Services;
 
 // DECK SERVICE
-// ginagawa nitong shuffled list ng mga place (yung "deck") base sa filters
-// gamit 'to ng solo mode tsaka ng rooms
+// kumukuha ng places base sa filters
+// rooms: GetDeckAsync (shuffled deck na may distance limit)
+// solo: GetNearestAsync (list, nearest first, walang distance limit)
 public class DeckService
 {
     private readonly ApplicationDbContext _db;
     public DeckService(ApplicationDbContext db) => _db = db;
 
-    // GET DECK
+    // GET DECK (rooms)
     // price + category -> distance -> shuffle
     public async Task<List<Venue>> GetDeckAsync(FilterViewModel f, int seed)
     {
-        // FILTER SA DATABASE
-        // price tsaka category, sql server na ang gagawa nito (mas mabilis)
-        var query = _db.Venues.Where(v => v.PriceTier <= f.MaxPriceTier);
-        if (f.Category.HasValue)
-        {
-            var category = f.Category.Value;
-            query = query.Where(v => v.Category == category);
-        }
-
         // naka-OrderBy by Id para pare-pareho yung simula bago i-shuffle
-        var venues = await query.OrderBy(v => v.Id).ToListAsync();
+        var venues = await ByPriceAndCategory(f).OrderBy(v => v.Id).ToListAsync();
 
         // FILTER SA DISTANCE
         // dito na sa c# kasi di kaya i-translate ng ef yung formula papuntang sql
@@ -37,6 +29,33 @@ public class DeckService
         // SHUFFLE
         Shuffle(venues, seed);
         return venues;
+    }
+
+    // GET NEAREST (solo)
+    // price + category lang, tapos sort by layo (pinakamalapit sa taas)
+    public async Task<List<SoloPlace>> GetNearestAsync(FilterViewModel f)
+    {
+        var venues = await ByPriceAndCategory(f).ToListAsync();
+
+        // pag pareho yung layo, by name na lang para di gumagalaw yung order
+        return venues
+            .Select(v => new SoloPlace(v, DistanceKm(f.Lat, f.Lng, v.Lat, v.Lng)))
+            .OrderBy(p => p.DistanceKm)
+            .ThenBy(p => p.Venue.Name)
+            .ToList();
+    }
+
+    // FILTER SA DATABASE
+    // price tsaka category, sql server na ang gagawa nito (mas mabilis)
+    private IQueryable<Venue> ByPriceAndCategory(FilterViewModel f)
+    {
+        var query = _db.Venues.Where(v => v.PriceTier <= f.MaxPriceTier);
+        if (f.Category.HasValue)
+        {
+            var category = f.Category.Value;
+            query = query.Where(v => v.Category == category);
+        }
+        return query;
     }
 
     // SHUFFLE

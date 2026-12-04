@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace IkawBahala.Models;
 
 // VENUE
-// isang lugar na pwede i-swipe, galing sa Data/venues.csv
+// isang place (kainan, tambayan), galing sa Data/venues.csv
 public class Venue
 {
     public int Id { get; set; }
@@ -16,5 +16,8 @@ public class Venue
     public double Lat { get; set; }
     public double Lng { get; set; }
     [StringLength(200)] public string Address { get; set; } = "";
+
+    // maikling kwento tungkol sa place, lumalabas sa solo list
+    [StringLength(500)] public string Description { get; set; } = "";
     [StringLength(300)] public string? ImageUrl { get; set; }
 }

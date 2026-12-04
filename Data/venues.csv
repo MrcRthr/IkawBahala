@@ -1,7 +1,7 @@
-﻿Name,Category,PriceTier,Lat,Lng,Address,ImageUrl
-Test Cafe A,Cafe,1,14.5992,121.0115,"Teresa St, Sta. Mesa, Manila",
-Test Cafe B,Cafe,2,14.6005,121.0168,"V. Mapa St, Sta. Mesa, Manila",
-Test Burger Spot,FastFood,1,14.6011,121.005,"Pureza St, Sta. Mesa, Manila",
-Test Milk Tea Bar,MilkTea,1,14.5968,121.009,"Anonas St, Sta. Mesa, Manila",
-Test Grill House,Restaurant,3,14.605,121.02,"Ramon Magsaysay Blvd, Sta. Mesa, Manila",
-Test Far Hangout,Hangout,2,14.5547,121.0244,"Ayala Ave, Makati",
+﻿Name,Category,PriceTier,Lat,Lng,Address,Description,ImageUrl
+Test Cafe A,Cafe,1,14.5992,121.0115,"Teresa St, Sta. Mesa, Manila","Chill na cafe malapit sa PUP, sulit yung iced coffee tsaka may saksakan.",
+Test Cafe B,Cafe,2,14.6005,121.0168,"V. Mapa St, Sta. Mesa, Manila","Maaliwalas na cafe na pang-aral, may pastries tsaka mabilis na wifi.",
+Test Burger Spot,FastFood,1,14.6011,121.005,"Pureza St, Sta. Mesa, Manila","Murang burger tsaka fries, pang-tipid na tanghalian.",
+Test Milk Tea Bar,MilkTea,1,14.5968,121.009,"Anonas St, Sta. Mesa, Manila","Milk tea na pwedeng i-adjust yung sugar, maraming add-ons.",
+Test Grill House,Restaurant,3,14.605,121.02,"Ramon Magsaysay Blvd, Sta. Mesa, Manila","Inihaw na liempo tsaka seafood, pang-celebrate o pang-barkada.",
+Test Far Hangout,Hangout,2,14.5547,121.0244,"Ayala Ave, Makati","Tambayan sa Makati na may board games, malayo pero sulit.",
