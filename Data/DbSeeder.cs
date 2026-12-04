@@ -1,8 +1,12 @@
+using System.Globalization;
+using CsvHelper;
+using CsvHelper.Configuration;
+using IkawBahala.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace IkawBahala.Data;
 
-// TASK: i-load yung Data/venues.csv papunta sa Venues table (tapusin yung TODO sa baba)
+// SEEDER
 // pinupuno nito yung Venues table galing sa Data/venues.csv sa unang takbo ng app
 public static class DbSeeder
 {
@@ -20,9 +24,23 @@ public static class DbSeeder
 
         var path = Path.Combine(env.ContentRootPath, "Data", "venues.csv");
 
-        // TODO
-        // basahin yung csv sa `path` gamit CsvHelper (CultureInfo.InvariantCulture,
-        // HeaderValidated = null tsaka MissingFieldFound = null kasi walang Id column yung csv),
-        // i-add yung venues sa db.Venues, tapos SaveChangesAsync()
+        // SETTINGS
+        // dot lagi yung decimal (14.5986), tsaka okay lang na walang Id column sa csv
+        var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+        {
+            HeaderValidated = null,
+            MissingFieldFound = null
+        };
+
+        // READ
+        // buksan yung file tapos gawing Venue objects bawat row
+        using var reader = new StreamReader(path);
+        using var csv = new CsvReader(reader, config);
+        var venues = csv.GetRecords<Venue>().ToList();
+
+        // SAVE
+        // i-add lahat sa Venues table tapos i-save sa database
+        db.Venues.AddRange(venues);
+        await db.SaveChangesAsync();
     }
 }

@@ -1,2 +1,7 @@
-Name,Category,PriceTier,Lat,Lng,Address,ImageUrl
-Sample Cafe,Cafe,1,14.5986,121.0108,"Anonas St, Sta. Mesa, Manila",
+﻿Name,Category,PriceTier,Lat,Lng,Address,ImageUrl
+Test Cafe A,Cafe,1,14.5992,121.0115,"Teresa St, Sta. Mesa, Manila",
+Test Cafe B,Cafe,2,14.6005,121.0168,"V. Mapa St, Sta. Mesa, Manila",
+Test Burger Spot,FastFood,1,14.6011,121.005,"Pureza St, Sta. Mesa, Manila",
+Test Milk Tea Bar,MilkTea,1,14.5968,121.009,"Anonas St, Sta. Mesa, Manila",
+Test Grill House,Restaurant,3,14.605,121.02,"Ramon Magsaysay Blvd, Sta. Mesa, Manila",
+Test Far Hangout,Hangout,2,14.5547,121.0244,"Ayala Ave, Makati",
