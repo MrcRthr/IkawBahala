@@ -5,19 +5,18 @@ ASP.NET Core MVC (.NET 10) · EF Core code-first · SQL Server · SignalR · Raz
 
 - **Build guide:** `docs/Ikaw Bahala – Step-by-Step Build Guide.pdf`
 - **Fixes & changes to the guide (these win when the two disagree):** `docs/GUIDE-FIXES.md`
+- **Team guide (who owns which files, code style, git routine): `docs/TEAM.md`. Read this first.**
 
 ## This is a starter skeleton
-The foundation is complete; every feature file is a **stub**. Search the project for `TODO`. Each one names the guide step or GUIDE-FIXES section that explains it, and each file's header names its owner.
+The foundation is complete; the rest are **stubs**. Search the project for `TASK` and `TODO`. Who owns which file is in `docs/TEAM.md`.
 
 | Complete | Stub (you write it) |
 |---|---|
-| Entity classes (`Models/`), `ApplicationDbContext` (Fluent API), `Program.cs`, Identity settings, `RoomHub`, `.gitattributes`, `global.json`, `libman.json`, `_LoginPartial` (AppUser), nav links | `DbSeeder` CSV loading, `DeckService`, `MatchService`, `SoloController` list, every `RoomController` action, every view's content, `swipe.js`, `room.js`, CSS design values, real `Data/venues.csv` data |
-
-Not done yet (Lead): the first migration and the Register page display name (Step 4.2–4.3).
+| Entity classes (`Models/`), `ApplicationDbContext` (Fluent API), migrations, `Program.cs`, Identity settings, `RoomHub`, `DbSeeder`, `DeckService`, solo mode (working, needs design), real `Data/venues.csv` (30 places) | Register display name, `MatchService`, every `RoomController` action, room views, `room.js`, CSS design values, venue photos |
 
 ## Setup
 
-### Windows (Members 2 & 3)
+### Windows (Members 2–4)
 
 **1. Install these once**
 | Tool | Where | Check it worked |
@@ -92,6 +91,7 @@ docs/          build guide + GUIDE-FIXES
 
 ## Team rules (short version)
 - Never push to `main`. Use one branch per task and merge through a pull request.
+- Only edit files you own (see `docs/TEAM.md`). Never rename a `KEEP` id.
 - **Only the Lead creates migrations.** Run `dotnet ef database update` after pulling one.
 - Code-first: never create or change tables in SSMS.
 - Never commit passwords, `bin/` or `obj/`.

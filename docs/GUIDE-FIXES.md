@@ -966,6 +966,8 @@ What changed:
 
 ## Team: 3 members (replaces the guide's 4-member table)
 
+> **Outdated: the team now has 4 members.** Roles, file ownership and code style are in `docs/TEAM.md`, which replaces this section.
+
 | Member | Machine | Role | Owns | Steps |
 |---|---|---|---|---|
 | Member 1 | Mac | Lead / Backend | Repo, `global.json`, `.gitattributes`, code-first entity classes + `ApplicationDbContext` (section 18), **all migrations**, seeder, account setup, RoomController (create/join/lobby/start/vote/finish/status/revote/end voting), MatchService with tie rounds, RoomHub, reviewing pull requests | 1, 2, 3 (seeder), 4 (setup), 7 (controller), 8 (backend) |
