@@ -61,8 +61,9 @@ body {
   --outline: #000000; /* black na border ng cards, inputs */
   --muted: #8a5a5a; /* secondary text sa peach na background */
   --surface: #f59797; /* chips (member pills) */
-  --like: #1e9e4a;
-  --nope: #e0413b;
+  /* -color sa dulo: yung --like tsaka --nope (walang -color) ay para sa stamp fade ng swipe.js */
+  --like-color: #1e9e4a;
+  --nope-color: #e0413b;
   --accent: #ffde59; /* highlight ng picked card */
 }
 
@@ -226,13 +227,13 @@ body:has(.swipe-area) {
 }
 .stamp-like {
   left: 1rem;
-  color: var(--like);
+  color: var(--like-color);
   transform: rotate(-15deg);
   opacity: var(--like, 0);
 }
 .stamp-nope {
   right: 1rem;
-  color: var(--nope);
+  color: var(--nope-color);
   transform: rotate(15deg);
   opacity: var(--nope, 0);
 }
@@ -270,10 +271,10 @@ body:has(.swipe-area) {
   transform: scale(0.9);
 }
 .swipe-btn-pass {
-  color: var(--nope);
+  color: var(--nope-color);
 }
 .swipe-btn-like {
-  color: var(--like);
+  color: var(--like-color);
 }
 .swipe-waiting {
   text-align: center;
@@ -356,6 +357,23 @@ body:has(.swipe-area) {
 }
 .place-actions .btn {
   flex: 1;
+}
+/* SA LOOB NG MAROON NA CARD */
+/* light na text tsaka --card-btn na buttons, kung hindi maroon sa maroon (di mabasa) */
+.place-card .place-meta,
+.place-card .place-address {
+  color: var(--card-muted);
+}
+.place-card .btn-outline-primary,
+.place-card .btn-outline-secondary {
+  color: var(--card-text);
+  background: var(--card-btn);
+  border-color: var(--outline);
+}
+.place-card .btn-outline-primary:hover,
+.place-card .btn-outline-secondary:hover {
+  color: var(--card-text);
+  background: var(--primary);
 }
 .place-card.picked {
   outline: 4px solid var(--accent);
