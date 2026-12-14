@@ -12,7 +12,7 @@
 <p class="text-muted mb-1">Room code</p>
 <h1 class="room-code">@Model.Code</h1>
 
-<div class="mb-3">
+<div class="mb-3 room-form">
     <input id="invite-link" class="form-control" value="@inviteUrl" readonly />
     <button id="copy-invite" type="button" class="btn btn-outline-primary mt-2">Copy invite link</button>
 </div>
@@ -20,7 +20,7 @@
 <p><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</p>
 @if (TempData["Error"] != null) { <p class="text-danger">@TempData["Error"]</p> }
 
-<ul id="members">
+<ul id="members" class="member-list">
     @foreach (var m in Model.Members)
     {
         <li>@m.User.DisplayName@(m.UserId == Model.HostId ? " (host)" : "")</li>
@@ -29,7 +29,7 @@
 
 @if (isHost)
 {
-    <form asp-action="Start" method="post">
+    <form asp-action="Start" method="post" class="lobby-start">
         <input type="hidden" name="code" value="@Model.Code" />
         <button type="submit" class="btn btn-primary">Start swiping</button>
     </form>

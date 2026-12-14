@@ -1,8 +1,9 @@
 // SWIPE
-// isa-isang pinapakita yung .swipe-card, may like/pass buttons tsaka drag to swipe
-// gamit 'to ng rooms (wala nang swiping sa solo)
+// naka-stack yung cards: yung nasa taas yung binobotohan, tapos sumisilip yung susunod na 2 sa likod
+// may like/pass buttons tsaka drag to swipe (mouse o daliri)
+// gamit 'to ng rooms
 // HOOKS na pwedeng i-set ng page:
-// window.onVote(venueId, liked) -> rooms lang, tumatakbo pagkatapos ng bawat swipe
+// window.onVote(venueId, liked) -> tumatakbo pagkatapos ng bawat swipe
 // window.onDeckEnd(likedCards) -> tumatakbo pag ubos na yung huling card
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,19 +11,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const liked = [];
     let index = 0;
 
+    // ilan yung kita sa stack (yung taas + 2 sa likod)
+    const STACK = 3;
+
     // habang umaandar yung animation, bawal muna mag-vote ulit (iwas double vote)
     let busy = false;
 
-    // SHOW CURRENT CARD
-    function showCurrent() {
-        cards.forEach((c, i) => c.hidden = i !== index);
+    // STACK LAYOUT
+    // data-depth: 0 = nasa taas, 1 tsaka 2 = nasa likod
+    // yung lumilipad pa palayo (data-leaving), hayaan munang kita hanggang matapos yung animation
+    function layout() {
+        cards.forEach((c, i) => {
+            const depth = i - index;
+            if (depth < 0) {
+                // tapos na 'to, wala na sa stack
+                delete c.dataset.depth;
+                if (!c.dataset.leaving) c.hidden = true;
+                return;
+            }
+            c.hidden = depth >= STACK;
+            c.dataset.depth = depth;
+            c.style.zIndex = cards.length - i;
+        });
+    }
 
-        // ubos na? itago yung buttons tapos sabihan yung page
-        if (index >= cards.length) {
-            document.getElementById('like')?.setAttribute('hidden', '');
-            document.getElementById('pass')?.setAttribute('hidden', '');
-            window.onDeckEnd?.(liked);
-        }
+    // END OF DECK
+    // ubos na? itago yung buttons tapos sabihan yung page
+    function checkEnd() {
+        if (index < cards.length) return;
+        document.getElementById('like')?.setAttribute('hidden', '');
+        document.getElementById('pass')?.setAttribute('hidden', '');
+        window.onDeckEnd?.(liked);
+    }
+
+    // STAMP
+    // "LIKE" / "NOPE" na unti-unting lumalabas habang hinihila (0 hanggang 1)
+    function stamp(card, dx) {
+        card.style.setProperty('--like', Math.max(0, Math.min(1, dx / 100)));
+        card.style.setProperty('--nope', Math.max(0, Math.min(1, -dx / 100)));
     }
 
     // VOTE
@@ -31,13 +57,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!card || busy) return;
         busy = true;
 
+        stamp(card, like ? 100 : -100);
         card.classList.add(like ? 'swipe-right' : 'swipe-left');
+        card.dataset.leaving = '1';
         if (like) liked.push(card);
         index++;
         window.onVote?.(card.dataset.id, like);
 
-        // hintayin matapos yung animation bago ipakita yung susunod
-        setTimeout(() => { busy = false; showCurrent(); }, 300);
+        // aakyat na agad yung susunod na card habang lumilipad palayo yung luma
+        layout();
+        setTimeout(() => {
+            card.hidden = true;
+            delete card.dataset.leaving;
+            busy = false;
+            checkEnd();
+        }, 300);
     }
 
     // BUTTONS
@@ -46,11 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // DRAG
     // gumagana sa mouse tsaka touch, pag lumagpas ng 100px yung drag, vote na 'yon
+    // yung nasa taas lang ang pwedeng hilahin
     cards.forEach(card => {
         let dragging = false, startX = 0, dx = 0;
 
         card.addEventListener('pointerdown', e => {
-            if (busy) return;
+            if (busy || card !== cards[index]) return;
             dragging = true;
             startX = e.clientX;
             dx = 0;
@@ -63,15 +98,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!dragging) return;
             dx = e.clientX - startX;
             card.style.transform = `translateX(${dx}px) rotate(${dx / 15}deg)`;
+            stamp(card, dx);
         });
 
         card.addEventListener('pointerup', () => {
             if (!dragging) return;
             dragging = false;
             card.style.transition = '';
-            // lagpas 100px = vote, kung hindi, balik sa gitna
-            if (Math.abs(dx) > 100) vote(dx > 0);
-            else card.style.transform = '';
+            // lagpas 100px = vote (lilipad mula kung nasaan na yung card), kung hindi, balik sa gitna
+            if (Math.abs(dx) > 100) {
+                vote(dx > 0);
+            } else {
+                card.style.transform = '';
+                stamp(card, 0);
+            }
             dx = 0;
         });
 
@@ -81,8 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
             dx = 0;
             card.style.transition = '';
             card.style.transform = '';
+            stamp(card, 0);
         });
     });
 
-    showCurrent();
+    layout();
+    checkEnd();
 });

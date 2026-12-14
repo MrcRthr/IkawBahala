@@ -18,14 +18,16 @@
 }
 @Html.AntiForgeryToken()
 
-<div id="deck">
-    @foreach (var v in Model) { <partial name="_SwipeCard" model="v" /> }
+<div class="swipe-area">
+    <div id="deck">
+        @foreach (var v in Model) { <partial name="_SwipeCard" model="v" /> }
+    </div>
+    <div class="swipe-actions">
+        <button id="pass" type="button" class="swipe-btn swipe-btn-pass" aria-label="Pass">✕</button>
+        <button id="like" type="button" class="swipe-btn swipe-btn-like" aria-label="Like">♥</button>
+    </div>
+    <p id="waiting" class="swipe-waiting" hidden>Tapos ka na! Waiting for the others…</p>
 </div>
-<div class="mt-3">
-    <button id="pass" class="btn btn-outline-secondary">Pass</button>
-    <button id="like" class="btn btn-primary">Like</button>
-</div>
-<p id="waiting" hidden>Tapos ka na! Waiting for the others…</p>
 
 @section Scripts {
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>

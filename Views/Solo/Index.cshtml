@@ -9,17 +9,17 @@
 
 <h1>Solo mode</h1>
 
-<form id="filters" asp-action="Index" method="get">
+<form id="filters" class="filters" asp-action="Index" method="get">
     <div>
-        <label asp-for="Category">Category</label>
-        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()">
+        <label asp-for="Category" class="form-label">Category</label>
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select">
             <option value="">Any</option>
         </select>
     </div>
 
     <div>
-        <label asp-for="MaxPriceTier">Budget</label>
-        <select asp-for="MaxPriceTier">
+        <label asp-for="MaxPriceTier" class="form-label">Budget</label>
+        <select asp-for="MaxPriceTier" class="form-select">
             <option value="1">₱ (under ₱150)</option>
             <option value="2">₱₱ (up to ₱350)</option>
             <option value="3">₱₱₱ (any price)</option>
@@ -32,9 +32,9 @@
     <input type="hidden" name="Lat" id="lat" value="@Model.Lat.ToString(CultureInfo.InvariantCulture)" />
     <input type="hidden" name="Lng" id="lng" value="@Model.Lng.ToString(CultureInfo.InvariantCulture)" />
 
-    <button type="submit">Filter</button>
+    <button type="submit" class="btn btn-outline-primary">Filter</button>
 </form>
-<p id="location-status">
+<p id="location-status" class="text-muted small">
     @(Model.Lat == FilterViewModel.DefaultLat && Model.Lng == FilterViewModel.DefaultLng
         ? "Using PUP Sta. Mesa as your location."
         : "Using your current location.")
@@ -47,7 +47,7 @@
 else
 {
     <div>
-        <button id="pick" type="button">Ikaw Bahala!</button>
+        <button id="pick" type="button" class="btn btn-primary pick-btn">Ikaw Bahala!</button>
         <p id="picked"></p>
     </div>
 

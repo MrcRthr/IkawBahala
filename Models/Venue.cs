@@ -22,7 +22,7 @@ public class Venue
     [StringLength(500)] public string Description { get; set; } = "";
     [StringLength(300)] public string? ImageUrl { get; set; }
 
-    // website o facebook page, ito yung binubuksan ng "See Menu"
+    // website o facebook page, ito yung binubuksan ng "Webpage" button
     [StringLength(300)] public string? Webpage { get; set; }
 
     // PHOTO
@@ -32,22 +32,22 @@ public class Venue
         ImageUrl is { } u && (u.StartsWith('/') || u.StartsWith("http://") || u.StartsWith("https://"))
             ? u : "/images/placeholder.svg";
 
-    // MENU LINK
-    // totoong link lang, hal. "kfc.com.ph" -> https://kfc.com.ph
-    // null pag pangalan lang ng page (hal. "Facebook"), kasi walang mabubuksan
+    // WEBPAGE LINK
+    // totoong link kung meron (hal. "kfc.com.ph" -> https://kfc.com.ph)
+    // kung pangalan lang ng page yung nasa csv (hal. "Facebook"), google search na lang ng place
+    // para laging may mabubuksan yung "Webpage" button
     [NotMapped]
-    public string? MenuUrl
+    public string WebpageUrl => RealWebpage() ?? "https://www.google.com/search?q=" + Uri.EscapeDataString($"{Name} {Address}");
+
+    private string? RealWebpage()
     {
-        get
+        var w = Webpage?.Trim();
+        if (string.IsNullOrEmpty(w) || w.Contains(' ')) return null;
+        if (!w.StartsWith("http://") && !w.StartsWith("https://"))
         {
-            var w = Webpage?.Trim();
-            if (string.IsNullOrEmpty(w) || w.Contains(' ')) return null;
-            if (!w.StartsWith("http://") && !w.StartsWith("https://"))
-            {
-                if (!w.Contains('.')) return null;
-                w = "https://" + w;
-            }
-            return Uri.TryCreate(w, UriKind.Absolute, out var uri) ? uri.ToString() : null;
+            if (!w.Contains('.')) return null;
+            w = "https://" + w;
         }
+        return Uri.TryCreate(w, UriKind.Absolute, out var uri) ? uri.ToString() : null;
     }
 }

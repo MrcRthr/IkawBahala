@@ -22,10 +22,7 @@
             @if (!string.IsNullOrWhiteSpace(v.Description)) { <p>@v.Description</p> }
             <p class="place-address">@v.Address</p>
             <a class="btn btn-primary" href="@MapsUrl(v)" target="_blank" rel="noopener">Open in Google Maps</a>
-            @if (v.MenuUrl != null)
-            {
-                <a class="btn btn-outline-secondary" href="@v.MenuUrl" target="_blank" rel="noopener">See Menu</a>
-            }
+            <a class="btn btn-outline-secondary" href="@v.WebpageUrl" target="_blank" rel="noopener">Webpage</a>
         </div>
     </div>
 }
@@ -37,6 +34,7 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     <h1>It's a tie!</h1>
     <p>Pare-pareho ang dami ng likes nito. Compare them:</p>
 
+    <div class="table-responsive">
     <table id="compare" class="table">
         <thead><tr><th>Place</th><th>Distance</th><th>Price</th><th></th></tr></thead>
         <tbody>
@@ -57,6 +55,7 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
         }
         </tbody>
     </table>
+    </div>
 
     @if (room.Status == RoomStatus.TieEnded)
     {
@@ -65,7 +64,7 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     }
     else if (Model.IsHost)
     {
-        <div class="d-flex gap-2 flex-wrap">
+        <div class="result-actions">
             <form asp-action="Revote" method="post">
                 <input type="hidden" name="code" value="@room.Code" />
                 <button type="submit" class="btn btn-primary">Vote again (only these places)</button>

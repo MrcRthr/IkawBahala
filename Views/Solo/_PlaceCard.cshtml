@@ -3,7 +3,7 @@
 @{
     // PLACE CARD
     // TASK: i-style yung card base sa design
-    // isang place sa solo list: pic, name, description, price range, location tsaka menu
+    // isang place sa solo list: pic, name, description, price range, location tsaka webpage
     // KEEP: class "place-card" tsaka data-name, kailangan 'yan ng random pick
     var v = Model.Venue;
 
@@ -37,18 +37,7 @@
         <div class="place-actions">
             <a class="btn btn-outline-primary" href="@mapsUrl" target="_blank" rel="noopener">Location</a>
 
-            @{
-                // SEE MENU
-                // binubuksan yung website o facebook page, naka-disable pag wala pang totoong link
-            }
-            @if (v.MenuUrl != null)
-            {
-                <a class="btn btn-outline-secondary" href="@v.MenuUrl" target="_blank" rel="noopener">See Menu</a>
-            }
-            else
-            {
-                <button type="button" class="btn btn-outline-secondary" disabled title="Wala pang menu link">See Menu</button>
-            }
+            <a class="btn btn-outline-secondary" href="@v.WebpageUrl" target="_blank" rel="noopener">Webpage</a>
         </div>
     </div>
 </article>

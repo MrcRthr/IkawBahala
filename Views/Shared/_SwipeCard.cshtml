@@ -3,12 +3,25 @@
     // SWIPE CARD
     // TASK: i-style yung card base sa design
     // isang card ng place, gamit ng rooms (yung solo may sariling _PlaceCard)
-    // KEEP: class "swipe-card", data-id, data-name, hidden, tsaka draggable="false" sa img
+    // KEEP: class "swipe-card", data-id, data-name, hidden, draggable="false" sa img,
+    // tsaka yung "stamp-like" / "stamp-nope" (lumalabas habang hinihila)
     // kailangan 'yan ng swipe.js, yung iba pwede mo i-restyle
 }
 <div class="swipe-card" data-id="@Model.Id" data-name="@Model.Name" hidden>
-    <img src="@Model.PhotoUrl" alt="@Model.Name" draggable="false" />
-    <h2>@Model.Name</h2>
-    <p>@Model.Category · @(new string('₱', Model.PriceTier))</p>
-    <p>@Model.Address</p>
+    <div class="swipe-photo">
+        <img src="@Model.PhotoUrl" alt="@Model.Name" draggable="false" />
+        <span class="stamp stamp-like">LIKE</span>
+        <span class="stamp stamp-nope">NOPE</span>
+        <div class="swipe-title">
+            <h2>@Model.Name</h2>
+            <p>@Model.Category.DisplayName() · @(new string('₱', Model.PriceTier))</p>
+        </div>
+    </div>
+    <div class="swipe-body">
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="swipe-desc">@Model.Description</p>
+        }
+        <p class="swipe-address">@Model.Address</p>
+    </div>
 </div>
