@@ -15,7 +15,7 @@ html {
 .form-check-input:focus {
   box-shadow:
     0 0 0 0.1rem white,
-    0 0 0 0.25rem #258cfb;
+    0 0 0 0.25rem #b23948;
 }
 
 html {
@@ -37,17 +37,90 @@ body {
 .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
-/* TASK: ilagay yung colors tsaka fonts galing sa design */
+/* DONE: colors tsaka fonts galing sa Figma, nasa :root sa baba */
 /* ganitong comment lang ang pwede sa css, masisira yung styles sa baba pag // */
 
 /* DESIGN COLORS AND FONTS */
-/* kopyahin 'to sa design file (inspect / dev mode) */
+/* galing sa Figma "Ikaw Bahala UI" (Group 114, cafe list) */
 :root {
-  --primary: #000000; /* TODO galing sa design */
-  --bg: #ffffff; /* TODO */
-  --text: #111111; /* TODO */
-  --radius: 16px;
-  --font: system-ui, sans-serif; /* TODO */
+  --primary: #b23948; /* brand red (Sign in link, accents) */
+  --bg: #fcd9c4; /* peach na background (Figma #e2c0aa, plus-lighter blend, kaya mas maliwanag sa screen) */
+  --text: #691515; /* maroon na text (cafe / price filters) */
+  --radius: 32px; /* Figma 47px sa 391px na card, binawasan para kasya sa phone */
+  --font: "Atma", system-ui, sans-serif; /* body at card titles */
+  --font-title: "Aubrey", "Atma", system-ui, sans-serif; /* IKAW BAHALA title lang */
+
+  --header: #f59797; /* salmon na header bar */
+  --header-shadow: 0 15px 4px rgba(0, 0, 0, 0.13); /* #00000021 */
+  --title: #ffde59; /* dilaw na IKAW BAHALA */
+  --title-shadow: #c95d5b;
+  --card-bg: #742020; /* maroon na place card */
+  --card-text: #ffffff;
+  --card-muted: rgba(255, 255, 255, 0.8);
+  --card-btn: #9c494a; /* maliit na buttons sa loob ng card */
+  --outline: #000000; /* black na border ng cards, inputs */
+  --muted: #8a5a5a; /* secondary text sa peach na background */
+  --surface: #f59797; /* chips (member pills) */
+  --like: #1e9e4a;
+  --nope: #e0413b;
+  --accent: #ffde59; /* highlight ng picked card */
+}
+
+/* isang font sa buong app: Atma (Aubrey sa title lang) */
+body,
+h1, h2, h3, h4, h5, h6,
+.btn,
+.form-control,
+.form-select,
+.form-label,
+.nav-link {
+  font-family: var(--font);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+a {
+  color: var(--primary);
+}
+
+/* BUTTONS */
+/* pill na button galing sa Log In: #ff9191 at inset shadow */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  color: #fff;
+  background-color: #ff9191;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.75rem;
+  font-weight: 700;
+  box-shadow: inset -6px -6px 14px rgba(78, 1, 0, 0.59);
+}
+.btn-outline-primary,
+.btn-outline-secondary {
+  color: var(--text);
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: transparent;
+}
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  color: #fff;
+  background: var(--card-bg);
+  border-color: var(--outline);
+}
+
+/* INPUTS */
+/* black 2px border, bilog na gilid (login fields) */
+.form-control,
+.form-select {
+  border: 2px solid var(--outline);
+  border-radius: 25px;
+  padding: 0.6rem 1rem;
+  color: var(--text);
+  background-color: #fff;
 }
 
 /* SWIPE CARD */
@@ -68,8 +141,9 @@ body:has(.swipe-area) {
 .swipe-card {
   grid-area: 1 / 1;
   position: relative;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--card-bg);
+  color: var(--card-text);
+  border: 4px solid var(--outline);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
@@ -132,7 +206,7 @@ body:has(.swipe-area) {
   overflow: hidden;
 }
 .swipe-address {
-  color: #666;
+  color: var(--card-muted);
   font-size: 0.85rem;
   margin: 0;
 }
@@ -152,13 +226,13 @@ body:has(.swipe-area) {
 }
 .stamp-like {
   left: 1rem;
-  color: #1e9e4a;
+  color: var(--like);
   transform: rotate(-15deg);
   opacity: var(--like, 0);
 }
 .stamp-nope {
   right: 1rem;
-  color: #e0413b;
+  color: var(--nope);
   transform: rotate(15deg);
   opacity: var(--nope, 0);
 }
@@ -188,6 +262,7 @@ body:has(.swipe-area) {
   font-size: 1.8rem;
   line-height: 1;
   background: #fff;
+  border: 2px solid var(--outline);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: transform 0.1s ease;
 }
@@ -195,10 +270,10 @@ body:has(.swipe-area) {
   transform: scale(0.9);
 }
 .swipe-btn-pass {
-  color: #e0413b;
+  color: var(--nope);
 }
 .swipe-btn-like {
-  color: #1e9e4a;
+  color: var(--like);
 }
 .swipe-waiting {
   text-align: center;
@@ -216,6 +291,23 @@ body:has(.swipe-area) {
 .filters .btn {
   grid-column: 1 / -1;
 }
+.filters {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--text);
+}
+.filters .form-label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.filters .form-select {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 1.5rem;
+  color: var(--text);
+  padding-left: 0;
+}
 .place-list {
   display: grid;
   gap: 1rem;
@@ -225,16 +317,21 @@ body:has(.swipe-area) {
 .place-card {
   display: flex;
   flex-direction: column;
+  padding: 0.75rem;
+  border: 4px solid var(--outline);
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--bg);
+  background: var(--card-bg);
+  color: var(--card-text);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 .place-card img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 11;
   object-fit: cover;
   display: block;
+  border: 3px solid var(--outline);
+  border-radius: calc(var(--radius) * 0.6);
 }
 .place-body {
   flex: 1;
@@ -248,7 +345,7 @@ body:has(.swipe-area) {
 }
 .place-meta,
 .place-address {
-  color: #666;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 /* laging nasa baba ng card yung buttons, kahit iba-iba haba ng description */
@@ -261,7 +358,7 @@ body:has(.swipe-area) {
   flex: 1;
 }
 .place-card.picked {
-  outline: 3px solid #f5a623;
+  outline: 4px solid var(--accent);
 }
 
 /* ROOM */
@@ -288,7 +385,9 @@ body:has(.swipe-area) {
   gap: 0.5rem;
 }
 .member-list li {
-  background: #f1f1f4;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--outline);
   border-radius: 999px;
   padding: 0.3rem 0.9rem;
 }
@@ -337,4 +436,73 @@ body:has(.swipe-area) {
   .filters .btn {
     grid-column: auto;
   }
+}
+
+/* HEADER */
+/* salmon bar, yellow Aubrey title, tiles sa nav (Figma Rectangle 91 + Group 201) */
+.ikb-nav {
+  margin: 0.75rem 0 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--header);
+  border-radius: 40px;
+  box-shadow: var(--header-shadow);
+}
+.ikb-nav .navbar-brand {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  color: var(--title);
+  text-shadow: 6px 0 10px var(--title-shadow);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ikb-nav .nav-link {
+  color: var(--text);
+  background: rgba(116, 32, 32, 0.15);
+  border-radius: 20px;
+  margin: 0.15rem 0.25rem;
+  padding: 0.4rem 1rem;
+  font-size: 1.15rem;
+}
+.ikb-nav .nav-link:hover,
+.ikb-nav .nav-link:focus {
+  color: #fff;
+  background: var(--card-bg);
+}
+.ikb-nav .navbar-toggler {
+  border: 2px solid var(--outline);
+}
+
+/* HOME */
+.home-hero h1 {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  color: var(--title);
+  text-shadow: 8px 0 14px var(--title-shadow);
+  text-transform: uppercase;
+}
+.home-tagline {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.25rem;
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.home-btn {
+  min-width: 220px;
+  padding: 1rem 1.5rem;
+  color: var(--card-text);
+  background: var(--card-bg);
+  border: 4px solid var(--outline);
+  border-radius: var(--radius);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-btn:hover {
+  color: var(--card-text);
+  background: var(--card-btn);
 }
