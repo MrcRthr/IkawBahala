@@ -14,7 +14,7 @@ Everything runs end to end: accounts (register with display name, profile page t
 |---|---|
 | Models, migrations, seeder, `DeckService`, `MatchService`, `RoomController`, `RoomHub`, `room.js`, `swipe.js`, every page (working, basic look), 58 real places | Design/styling of every page (search `TASK:`), venue photos, real Webpage links in the data |
 
-**After pulling new code:** run `dotnet ef database update`. If places look wrong or old, `dotnet ef database drop`, then `dotnet watch` (it rebuilds and reseeds).
+**After pulling new code:** just run `dotnet watch`. On every start the app applies new migrations and syncs the Venues table with `Data/venues.csv` (adds new places, updates changed ones, removes ones no longer in the file). No database drop needed.
 
 ## Setup
 
@@ -74,7 +74,7 @@ Then open a pull request on GitHub. Someone reviews it, then it gets merged.
 | Browser says the site isn't secure | `dotnet dev-certs https --trust`, then restart `dotnet watch` |
 | Every file shows as changed | Run `git config --global core.autocrlf false`, then reclone |
 | Build suddenly shows lots of Razor errors (RZ1021, "Markup in a code block…") in views that worked before | The background compiler got stuck: `dotnet build-server shutdown`, then build again |
-| Places have no description, or an error like "Requested value 'Restaurant' was not found" | Your database has old test data: `dotnet ef database drop`, then `dotnet watch` (it rebuilds and reseeds) |
+| Places look old or missing after pulling | Make sure you pulled `main` and restarted the app: the venues sync from `Data/venues.csv` on every start (look for "Venues synced" in the terminal) |
 
 **Mac (Lead):** SQL Server runs in Docker, with the connection string in user-secrets (see `docs/GUIDE-FIXES.md` #2–3).
 
