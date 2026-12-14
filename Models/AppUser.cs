@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
 namespace IkawBahala.Models;
@@ -7,5 +8,6 @@ namespace IkawBahala.Models;
 // para "Marc" yung lalabas sa lobby imbes na email
 public class AppUser : IdentityUser
 {
-    public string DisplayName { get; set; } = "";
+    // nilalagay sa register page, max 50 para kasya sa lobby tsaka navbar
+    [StringLength(50)] public string DisplayName { get; set; } = "";
 }
