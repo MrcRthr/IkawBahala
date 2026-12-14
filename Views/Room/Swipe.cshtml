@@ -1,33 +1,82 @@
 @model List<Venue>
 @{
     // GROUP SWIPE
-    // TASK: ilagay yung revote banner tapos ikabit yung votes tsaka yung paghihintay pag ubos na yung deck
+    // TASK: i-style base sa design
+    // bawat swipe sine-send sa server, pag ubos na yung deck maghihintay sa iba
     // KEEP itong mga id: deck, like, pass, waiting, revote-banner
     ViewData["Title"] = "Swipe";
+    var round = (int)ViewBag.Round;
+}
+
+@if (round > 1)
+{
+    <p id="revote-banner" class="alert alert-warning">Tie-breaker round @round: swipe again on the tied places.</p>
 }
 
 @{
-    // TODO
-    // kung ViewBag.Round > 1, ipakita <p id="revote-banner">Tie-breaker round …</p>
+    // token para sa fetch, kailangan 'to ng Vote tsaka Finish
 }
+@Html.AntiForgeryToken()
 
 <div id="deck">
     @foreach (var v in Model) { <partial name="_SwipeCard" model="v" /> }
 </div>
-<button id="pass">Pass</button> <button id="like">Like</button>
+<div class="mt-3">
+    <button id="pass" class="btn btn-outline-secondary">Pass</button>
+    <button id="like" class="btn btn-primary">Like</button>
+</div>
 <p id="waiting" hidden>Tapos ka na! Waiting for the others…</p>
 
 @section Scripts {
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
     <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
     <script src="~/js/room.js"></script>
-    <script src="~/js/swipe.js"></script>
+    <script src="~/js/swipe.js" asp-append-version="true"></script>
     <script>
-        // TODO
-        // window.onVote = async (venueId, liked) => { ... }
-        // POST /Room/Vote as json, punta sa result page kung nag-match
-        // window.onDeckEnd = async () => { ... }
-        // ipakita #waiting, POST /Room/Finish, punta sa result page kung ready na
-        // tsaka i-check muna res.ok bago res.json()
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // POST HELPER
+        // laging kasama yung token, susubok ng 3 beses pag pumalya (hal. mahina signal), null pag ayaw talaga
+        async function post(url, body) {
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token },
+                        body: body ? JSON.stringify(body) : undefined
+                    });
+                    if (res.ok) return await res.json();
+                    if (res.status < 500) return null;
+                } catch {
+                    // walang internet saglit, subukan ulit
+                }
+                await new Promise(r => setTimeout(r, 1000));
+            }
+            return null;
+        }
+
+        // ISA-ISA LANG
+        // pinipila yung requests para laging nauuna yung huling vote bago yung finish
+        // kung hindi, baka mabilang yung result nang kulang ng isang vote
+        let queue = Promise.resolve();
+        const send = task => queue = queue.then(task);
+
+        // VOTE
+        // bawat swipe, sine-send agad, pag may match na punta sa result
+        window.onVote = (venueId, liked) => send(async () => {
+            const data = await post('/Room/Vote', { code: ROOM_CODE, venueId: Number(venueId), liked });
+            if (data?.ready) go('Result');
+        });
+
+        // END OF DECK
+        // tapos na 'tong tao, hintayin yung iba (room.js na ang maglilipat pag ready na)
+        window.onDeckEnd = () => {
+            document.getElementById('deck').hidden = true;
+            document.getElementById('waiting').hidden = false;
+            send(async () => {
+                const data = await post(`/Room/Finish?code=${encodeURIComponent(ROOM_CODE)}`);
+                if (data?.ready) go('Result');
+            });
+        };
     </script>
 }

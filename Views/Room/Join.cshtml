@@ -2,13 +2,19 @@
     // JOIN ROOM
     // TASK: i-style yung join form base sa design
     // automatic na may laman yung code box pag galing sa invite link
+    // KEEP: name="code" sa input
     ViewData["Title"] = "Join a room";
 }
 
 <h1>Join a room</h1>
 
 <form asp-action="Join" method="post">
-    <div asp-validation-summary="All"></div>
-    <input name="code" value="@ViewBag.Code" maxlength="6" placeholder="K7PQ2M" autocomplete="off" />
-    <button type="submit">Join</button>
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label for="code" class="form-label">Room code</label>
+        <input id="code" name="code" value="@ViewBag.Code" maxlength="6" placeholder="K7PQ2M"
+               autocomplete="off" autocapitalize="characters" class="form-control room-code-input" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Join</button>
 </form>

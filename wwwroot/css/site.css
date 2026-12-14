@@ -59,3 +59,13 @@ body {
 .place-meta, .place-address { color: #666; font-size: .9rem; }
 .place-actions { display: flex; gap: .5rem; }
 .place-card.picked { outline: 3px solid #f5a623; }
+
+/* ROOM */
+/* TASK: i-style base sa design, basic layout lang 'to */
+.room-code { letter-spacing: .3em; font-family: monospace; }
+.room-code-input { text-transform: uppercase; letter-spacing: .3em; font-family: monospace; max-width: 12rem; }
+#deck .swipe-card { max-width: 360px; border: 1px solid #ddd; border-radius: 12px; overflow: hidden; background: #fff; }
+#deck .swipe-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+#deck .swipe-card h2, #deck .swipe-card p { padding: 0 1rem; }
+.match-card { max-width: 420px; }
+.badge-best { background: #e6f4ea; color: #1e7b34; border-radius: 999px; padding: .1rem .5rem; font-size: .8rem; margin-left: .25rem; }

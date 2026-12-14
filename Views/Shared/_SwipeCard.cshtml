@@ -5,10 +5,9 @@
     // isang card ng place, gamit ng rooms (yung solo may sariling _PlaceCard)
     // KEEP: class "swipe-card", data-id, data-name, hidden, tsaka draggable="false" sa img
     // kailangan 'yan ng swipe.js, yung iba pwede mo i-restyle
-    var img = string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.svg" : Model.ImageUrl;
 }
 <div class="swipe-card" data-id="@Model.Id" data-name="@Model.Name" hidden>
-    <img src="@img" alt="@Model.Name" draggable="false" />
+    <img src="@Model.PhotoUrl" alt="@Model.Name" draggable="false" />
     <h2>@Model.Name</h2>
     <p>@Model.Category · @(new string('₱', Model.PriceTier))</p>
     <p>@Model.Address</p>

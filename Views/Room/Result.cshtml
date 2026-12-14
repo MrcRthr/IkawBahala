@@ -1,27 +1,85 @@
 @model ResultViewModel
 @{
     // RESULT
-    // TASK: ipakita yung match, yung tie comparison, o no match
+    // TASK: i-style base sa design
+    // match, tie comparison (host: vote again o tama na), o no match
     // KEEP: id "compare" tsaka class "badge-best"
     ViewData["Title"] = "Result";
     var room = Model.Room;
+    string MapsUrl(Venue v) => $"https://www.google.com/maps/search/?api=1&query={v.Lat},{v.Lng}";
 }
 
 @if (room.Status == RoomStatus.Matched && room.MatchedVenue != null)
 {
+    var v = room.MatchedVenue;
+
     <h1>It's a match!</h1>
-    <h2>@room.MatchedVenue.Name</h2>
-    // TODO
-    // yung address tsaka "open in google maps" link
+    <div class="place-card match-card">
+        <img src="@v.PhotoUrl" alt="@v.Name" />
+        <div class="place-body">
+            <h2>@v.Name</h2>
+            <p class="place-meta">@v.Category.DisplayName() · @(new string('₱', v.PriceTier))</p>
+            @if (!string.IsNullOrWhiteSpace(v.Description)) { <p>@v.Description</p> }
+            <p class="place-address">@v.Address</p>
+            <a class="btn btn-primary" href="@MapsUrl(v)" target="_blank" rel="noopener">Open in Google Maps</a>
+            @if (v.MenuUrl != null)
+            {
+                <a class="btn btn-outline-secondary" href="@v.MenuUrl" target="_blank" rel="noopener">See Menu</a>
+            }
+        </div>
+    </div>
 }
-else if (room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded)
+else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) && Model.Tied.Any())
 {
+    var minKm = Model.Tied.Min(t => t.DistanceKm);
+    var minPrice = Model.Tied.Min(t => t.Venue.PriceTier);
+
     <h1>It's a tie!</h1>
-    // TODO
-    // <table id="compare"> ng Model.Tied: distance, price, nearest/cheapest badges, map link
-    // TieEnded: ipakita "Kayo na bahala!"
-    // host: yung Revote tsaka EndVoting forms
-    // yung iba: "Waiting for the host…"
+    <p>Pare-pareho ang dami ng likes nito. Compare them:</p>
+
+    <table id="compare" class="table">
+        <thead><tr><th>Place</th><th>Distance</th><th>Price</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var t in Model.Tied)
+        {
+            <tr>
+                <td>@t.Venue.Name<br /><small class="text-muted">@t.Venue.Address</small></td>
+                <td>
+                    @t.DistanceKm.ToString("0.0") km
+                    @if (t.DistanceKm == minKm) { <span class="badge-best">Nearest</span> }
+                </td>
+                <td>
+                    @(new string('₱', t.Venue.PriceTier))
+                    @if (t.Venue.PriceTier == minPrice) { <span class="badge-best">Cheapest</span> }
+                </td>
+                <td><a href="@MapsUrl(t.Venue)" target="_blank" rel="noopener">Map</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @if (room.Status == RoomStatus.TieEnded)
+    {
+        <h2>Kayo na bahala!</h2>
+        <p>Tapos na ang botohan. Kayo na pumili sa mga 'to.</p>
+    }
+    else if (Model.IsHost)
+    {
+        <div class="d-flex gap-2 flex-wrap">
+            <form asp-action="Revote" method="post">
+                <input type="hidden" name="code" value="@room.Code" />
+                <button type="submit" class="btn btn-primary">Vote again (only these places)</button>
+            </form>
+            <form asp-action="EndVoting" method="post">
+                <input type="hidden" name="code" value="@room.Code" />
+                <button type="submit" class="btn btn-outline-secondary">No more voting, we'll decide</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <p>Waiting for the host to choose: vote again or stop here…</p>
+    }
 }
 else
 {
@@ -29,7 +87,7 @@ else
     <p>Walang nagkasundo. Try a new room with wider filters.</p>
 }
 
-<a asp-action="Create">New room</a>
+<p class="mt-4"><a asp-action="Create">New room</a> · <a asp-controller="Home" asp-action="Index">Home</a></p>
 
 @section Scripts {
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>

@@ -1,3 +1,4 @@
+using System.Globalization;
 using IkawBahala.Data;
 using IkawBahala.Hubs;
 using IkawBahala.Models;
@@ -5,6 +6,12 @@ using IkawBahala.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// NUMBER FORMAT
+// laging tuldok yung decimal (14.5986), kahit naka-comma yung settings ng windows
+// kung hindi, masisira yung lat/lng na galing sa forms
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en-US");
 
 // DATABASE
 // sa windows, yung localdb string sa appsettings.json ang gamit

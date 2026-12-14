@@ -26,10 +26,13 @@ public static class DbSeeder
 
         // SETTINGS
         // dot lagi yung decimal (14.5986), tsaka okay lang na walang Id column sa csv
+        // pwede ring may dagdag na column na wala sa Venue, hindi papansinin
         var config = new CsvConfiguration(CultureInfo.InvariantCulture)
         {
             HeaderValidated = null,
-            MissingFieldFound = null
+            MissingFieldFound = null,
+            // tanggalin yung sobrang space sa simula at dulo (hal. "Zagu ")
+            TrimOptions = TrimOptions.Trim
         };
 
         // READ

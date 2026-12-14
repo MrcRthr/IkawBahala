@@ -1,5 +1,5 @@
 // LIVE ROOM UPDATES
-// TASK: i-connect sa room tapos mag-react sa mga live message
+// kumokonekta sa room tapos nagre-react sa mga live message
 // gamit 'to ng lobby, swipe tsaka result pages
 // kailangan i-set muna ng page yung ROOM_CODE tsaka ROOM_STATE (parang "Swiping-1") bago i-load 'tong file
 
@@ -17,16 +17,41 @@ const connection = new signalR.HubConnectionBuilder()
     .build();
 
 // MESSAGES
-// TODO
-// 'MemberJoined' -> magdagdag ng <li> sa #members (textContent gamitin) tapos i-update #member-count
-// 'SwipingStarted' -> go('Swiping')
-// 'ResultReady' -> go('Result')
+// may bagong pumasok sa lobby, idagdag sa list tapos i-update yung "3 / 5 joined"
+connection.on('MemberJoined', name => {
+    const list = document.getElementById('members');
+    if (!list) return;
+    const li = document.createElement('li');
+    // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
+    li.textContent = name;
+    list.append(li);
+    const count = document.getElementById('member-count');
+    if (count) count.textContent = list.children.length;
+});
+
+// nag-start yung swiping (o nag-revote yung host)
+connection.on('SwipingStarted', () => go('Swiping'));
+
+// may result na: match, no match, tie, o tapos na yung tie
+connection.on('ResultReady', () => go('Result'));
 
 // START
-// TODO
-// i-start yung connection, tapos i-invoke 'JoinRoomGroup' gamit ROOM_CODE
-// ulitin pag nag-reconnect, kasi nawawala yung groups pag nag-reconnect
+// sumali sa group ng room, ulitin pag nag-reconnect kasi nawawala yung groups
+const joinGroup = () => connection.invoke('JoinRoomGroup', ROOM_CODE);
+connection.onreconnected(joinGroup);
+connection.start().then(joinGroup).catch(() => {
+    // di makakonekta (hal. mahina signal), yung backup check sa baba na lang ang bahala
+});
 
 // BACKUP CHECK
-// TODO
-// every 4 seconds i-fetch /Room/Status, tapos kung state !== ROOM_STATE, go(status)
+// pag may na-miss na live message, iba na yung state ng room kaysa sa page na 'to
+setInterval(async () => {
+    try {
+        const res = await fetch(`/Room/Status?code=${encodeURIComponent(ROOM_CODE)}`);
+        if (!res.ok) return;
+        const { status, state } = await res.json();
+        if (state !== ROOM_STATE) go(status);
+    } catch {
+        // walang internet saglit, subukan ulit mamaya
+    }
+}, 4000);

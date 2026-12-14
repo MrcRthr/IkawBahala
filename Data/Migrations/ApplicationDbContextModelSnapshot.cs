@@ -259,6 +259,10 @@ namespace IkawBahala.Data.Migrations
                     b.Property<int>("PriceTier")
                         .HasColumnType("int");
 
+                    b.Property<string>("Webpage")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Venues");

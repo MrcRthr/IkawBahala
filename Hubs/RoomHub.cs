@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
 namespace IkawBahala.Hubs;
@@ -5,6 +6,8 @@ namespace IkawBahala.Hubs;
 // LIVE UPDATES
 // ito yung sine-send ng server sa lahat ng nasa room:
 // "MemberJoined" (kasama display name), "SwipingStarted", "ResultReady"
+// naka-login lang pwede kumonekta, kapareho ng rooms
+[Authorize]
 public class RoomHub : Hub
 {
     // JOIN GROUP

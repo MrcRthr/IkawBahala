@@ -7,12 +7,14 @@ ASP.NET Core MVC (.NET 10) · EF Core code-first · SQL Server · SignalR · Raz
 - **Fixes & changes to the guide (these win when the two disagree):** `docs/GUIDE-FIXES.md`
 - **Team guide (who owns which files, code style, git routine): `docs/TEAM.md`. Read this first.**
 
-## This is a starter skeleton
-The foundation is complete; the rest are **stubs**. Search the project for `TASK` and `TODO`. Who owns which file is in `docs/TEAM.md`.
+## What works now
+Everything runs end to end: accounts (register with display name, profile page to change it), solo mode, and group rooms (create, invite link, join, live lobby, start, swipe, unanimous match, most-likes winner, tie comparison with vote again / no more voting, no match). Live updates use SignalR, with a 4-second backup check if a phone loses the connection.
 
-| Complete | Stub (you write it) |
+| Done | Still to do |
 |---|---|
-| Entity classes (`Models/`), `ApplicationDbContext` (Fluent API), migrations, `Program.cs`, Identity settings, `RoomHub`, `DbSeeder`, `DeckService`, solo mode (working, needs design), real `Data/venues.csv` (30 places) | Register display name, `MatchService`, every `RoomController` action, room views, `room.js`, CSS design values, venue photos |
+| Models, migrations, seeder, `DeckService`, `MatchService`, `RoomController`, `RoomHub`, `room.js`, `swipe.js`, every page (working, basic look), 58 real places | Design/styling of every page (search `TASK:`), venue photos, real Webpage links in the data |
+
+**After pulling new code:** run `dotnet ef database update`. If places look wrong or old, `dotnet ef database drop`, then `dotnet watch` (it rebuilds and reseeds).
 
 ## Setup
 
