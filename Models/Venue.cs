@@ -11,40 +11,40 @@ public class Venue
 
     // VALIDATION
     // itong mga [Required], [StringLength], [Range] din yung ginagamit ng admin form para sa error messages
-    [Required(ErrorMessage = "Lagay mo yung pangalan.")]
-    [StringLength(100, ErrorMessage = "Hanggang 100 characters lang.")]
+    [Required(ErrorMessage = "Please enter a name.")]
+    [StringLength(100, ErrorMessage = "Maximum of 100 characters.")]
     public string Name { get; set; } = "";
 
     public Category Category { get; set; }
 
     // 1 = ₱, 2 = ₱₱, 3 = ₱₱₱
-    [Range(1, 3, ErrorMessage = "1, 2 o 3 lang.")]
+    [Range(1, 3, ErrorMessage = "Price must be 1, 2 or 3.")]
     [Display(Name = "Price")]
     public int PriceTier { get; set; }
 
-    [Range(-90, 90, ErrorMessage = "Latitude dapat -90 hanggang 90.")]
+    [Range(-90, 90, ErrorMessage = "Latitude must be between -90 and 90.")]
     [Display(Name = "Latitude")]
     public double Lat { get; set; }
 
-    [Range(-180, 180, ErrorMessage = "Longitude dapat -180 hanggang 180.")]
+    [Range(-180, 180, ErrorMessage = "Longitude must be between -180 and 180.")]
     [Display(Name = "Longitude")]
     public double Lng { get; set; }
 
-    [Required(ErrorMessage = "Lagay mo yung address.")]
-    [StringLength(200, ErrorMessage = "Hanggang 200 characters lang.")]
+    [Required(ErrorMessage = "Please enter an address.")]
+    [StringLength(200, ErrorMessage = "Maximum of 200 characters.")]
     public string Address { get; set; } = "";
 
     // maikling kwento tungkol sa place, lumalabas sa solo list
-    [Required(ErrorMessage = "Lagay mo yung description.")]
-    [StringLength(500, ErrorMessage = "Hanggang 500 characters lang.")]
+    [Required(ErrorMessage = "Please enter a description.")]
+    [StringLength(500, ErrorMessage = "Maximum of 500 characters.")]
     public string Description { get; set; } = "";
 
-    [StringLength(300, ErrorMessage = "Hanggang 300 characters lang.")]
+    [StringLength(300, ErrorMessage = "Maximum of 300 characters.")]
     [Display(Name = "Photo (path or link)")]
     public string? ImageUrl { get; set; }
 
     // website o facebook page, ito yung binubuksan ng "Webpage" button
-    [StringLength(300, ErrorMessage = "Hanggang 300 characters lang.")]
+    [StringLength(300, ErrorMessage = "Maximum of 300 characters.")]
     [Display(Name = "Webpage link")]
     public string? Webpage { get; set; }
 
