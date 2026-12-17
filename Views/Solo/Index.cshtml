@@ -4,21 +4,6 @@
     // SOLO LIST
     // KEEP itong mga id: filters, lat, lng, location-status, pick, picked
     ViewData["Title"] = "Solo mode";
-
-    var catItems = Html.GetEnumSelectList<Category>().ToList();
-    var catValue = ((int?)Model.Category)?.ToString() ?? "";
-    var catLabel = catItems.FirstOrDefault(i => i.Value == catValue)?.Text ?? "Any";
-
-    var budgetItems = new List<(string Value, string Label)>
-    {
-        ("1", "₱ (under ₱150)"),
-        ("2", "₱₱ (up to ₱350)"),
-        ("3", "₱₱₱ (any price)")
-    };
-    var budgetValue = Model.MaxPriceTier.ToString();
-    var budgetLabel = budgetItems.Any(b => b.Value == budgetValue)
-        ? budgetItems.First(b => b.Value == budgetValue).Label
-        : budgetItems[2].Label;
 }
 
 <style>
@@ -32,77 +17,6 @@
     }
     .solo-header h1 {
         margin: 0;
-    }
-
-    .cat-dropdown { position: relative; width: 100%; }
-
-    .cat-selected {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.55rem 0.9rem;
-        background: #fff;
-        border: 2px solid rgba(105, 21, 21, 0.22);
-        border-radius: 14px;
-        color: #691515;
-        font: inherit;
-        font-size: 1.05rem;
-        cursor: pointer;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .cat-selected:hover {
-        border-color: #b23948;
-    }
-    .cat-selected:focus { outline: none; }
-    .cat-selected:focus-visible {
-        border-color: #b23948;
-        box-shadow: 0 0 0 0.2rem rgba(178, 57, 72, 0.2);
-    }
-
-    .cat-list {
-        position: absolute;
-        top: calc(100% + 6px);
-        left: 0;
-        right: 0;
-        z-index: 30;
-        margin: 0;
-        padding: 0.4rem;
-        list-style: none;
-        background: #fff9f5;
-        border: 2px solid rgba(105, 21, 21, 0.2);
-        border-radius: 16px;
-        box-shadow: 0 12px 28px rgba(105, 21, 21, 0.16);
-        display: grid;
-        gap: 0.2rem;
-    }
-    .cat-list[hidden] { display: none; }
-
-    .cat-list li {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.45rem 0.75rem;
-        background: transparent;
-        border: none;
-        border-radius: 10px;
-        color: #691515;
-        font-size: 0.98rem;
-        cursor: pointer;
-        transition: background-color 0.15s ease;
-    }
-    .cat-list li img {
-        width: 22px;
-        height: 22px;
-        object-fit: contain;
-    }
-    .cat-list li:hover {
-        background: #fcd9c4;
-    }
-    .cat-list li.active {
-        background: #f59797;
-        color: #fff;
-        font-weight: 600;
     }
 
     /* 2-column filters (wala nang Filter button) */
@@ -132,50 +46,19 @@
 
 <form id="filters" class="filters" asp-action="Index" method="get">
     <div>
-        <label class="form-label">Category</label>
-        <div class="cat-dropdown">
-            <button type="button" class="cat-selected" aria-haspopup="listbox" aria-expanded="false">
-                <span class="cat-selected-text">@catLabel</span>
-                <span class="cat-arrow">⌄</span>
-            </button>
-
-            <ul class="cat-list" role="listbox" hidden>
-                <li role="option" data-value="" class="@(catValue == "" ? "active" : "")">
-                    <span>Any</span>
-                </li>
-                @foreach (var item in catItems)
-                {
-                    var icon = item.Text.Replace(" ", "").ToLowerInvariant() + ".png";
-                    <li role="option" data-value="@item.Value" class="@(item.Value == catValue ? "active" : "")">
-                        <img src="~/images/icons/@icon" alt="">
-                        <span>@item.Text</span>
-                    </li>
-                }
-            </ul>
-
-            <input type="hidden" id="Category" name="Category" value="@catValue" />
-        </div>
+        <label asp-for="Category" class="form-label">Category</label>
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select" data-icons="category">
+            <option value="">Any</option>
+        </select>
     </div>
 
     <div>
-        <label class="form-label">Budget</label>
-        <div class="cat-dropdown">
-            <button type="button" class="cat-selected" aria-haspopup="listbox" aria-expanded="false">
-                <span class="cat-selected-text">@budgetLabel</span>
-                <span class="cat-arrow">⌄</span>
-            </button>
-
-            <ul class="cat-list" role="listbox" hidden>
-                @foreach (var b in budgetItems)
-                {
-                    <li role="option" data-value="@b.Value" class="@(b.Value == budgetValue ? "active" : "")">
-                        <span>@b.Label</span>
-                    </li>
-                }
-            </ul>
-
-            <input type="hidden" id="MaxPriceTier" name="MaxPriceTier" value="@budgetValue" />
-        </div>
+        <label asp-for="MaxPriceTier" class="form-label">Budget</label>
+        <select asp-for="MaxPriceTier" class="form-select">
+            <option value="1">₱ (under ₱150)</option>
+            <option value="2">₱₱ (up to ₱350)</option>
+            <option value="3">₱₱₱ (any price)</option>
+        </select>
     </div>
 
     <input type="hidden" name="Lat" id="lat" value="@Model.Lat.ToString(CultureInfo.InvariantCulture)" />
@@ -206,38 +89,6 @@ else
         const form = document.getElementById('filters');
         const status = document.getElementById('location-status');
         const params = new URLSearchParams(location.search);
-
-        const dropdowns = document.querySelectorAll('.cat-dropdown');
-
-        dropdowns.forEach(dd => {
-            const btn   = dd.querySelector('.cat-selected');
-            const list  = dd.querySelector('.cat-list');
-            const input = dd.querySelector('input[type="hidden"]');
-
-            btn.addEventListener('click', () => {
-                const opening = list.hidden;
-                dropdowns.forEach(o => o.querySelector('.cat-list').hidden = true);
-                list.hidden = !opening;
-                btn.setAttribute('aria-expanded', opening);
-            });
-
-            list.querySelectorAll('li').forEach(li => {
-                li.addEventListener('click', () => {
-                    list.querySelectorAll('li').forEach(x => x.classList.remove('active'));
-                    li.classList.add('active');
-                    dd.querySelector('.cat-selected-text').textContent = li.querySelector('span').textContent;
-                    input.value = li.dataset.value;
-                    list.hidden = true;
-                    input.dispatchEvent(new Event('change', { bubbles: true }));
-                });
-            });
-        });
-
-        document.addEventListener('click', e => {
-            dropdowns.forEach(dd => {
-                if (!dd.contains(e.target)) dd.querySelector('.cat-list').hidden = true;
-            });
-        });
 
         form.addEventListener('change', () => form.submit());
 

@@ -1,5 +1,8 @@
 @{
+    // JOIN ROOM
+    // galing sa invite link (?code=...) o sa error, naka-fill na agad yung 6 boxes
     ViewData["Title"] = "Join a Room";
+    var preCode = ((ViewBag.Code as string) ?? "").Trim().ToUpperInvariant();
 }
 
 <section class="join-room-wrapper">
@@ -15,16 +18,16 @@
                 
                 <!-- 6 Visible Individual Boxes -->
                 <div class="otp-inputs" id="otpInputs">
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 1" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 2" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 3" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 4" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 5" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 6" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 1" value="@(preCode.Length > 0 ? preCode[0].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 2" value="@(preCode.Length > 1 ? preCode[1].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 3" value="@(preCode.Length > 2 ? preCode[2].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 4" value="@(preCode.Length > 3 ? preCode[3].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 5" value="@(preCode.Length > 4 ? preCode[4].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 6" value="@(preCode.Length > 5 ? preCode[5].ToString() : "")" />
                 </div>
 
                 <!-- Hidden input na ipapasa sa RoomController (name="code") -->
-                <input type="hidden" name="code" id="fullRoomCode" />
+                <input type="hidden" name="code" id="fullRoomCode" value="@preCode" />
 
                 <p class="join-code-hint">Ask your group host for the code</p>
                 <div asp-validation-summary="All" class="text-danger small mt-1"></div>
