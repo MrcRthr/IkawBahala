@@ -1,0 +1,17 @@
+@model Venue
+@{
+    // MANAGE PLACES: EDIT
+    ViewData["Title"] = "Edit place";
+}
+
+<h1>Edit @Model.Name</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="venue-form">
+    <partial name="_VenueForm" model="Model" />
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

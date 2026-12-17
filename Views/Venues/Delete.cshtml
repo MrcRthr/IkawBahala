@@ -1,0 +1,23 @@
+@model Venue
+@{
+    // MANAGE PLACES: DELETE
+    // confirm muna, tapos warning kung may room na gumamit (matatanggal din sila)
+    ViewData["Title"] = "Delete place";
+    var rooms = (int)ViewBag.RoomCount;
+}
+
+<h1>Delete this place?</h1>
+
+@if (rooms > 0)
+{
+    <div class="alert alert-warning">
+        Ginamit 'to sa @rooms room(s). Pag tinanggal mo, matatanggal din yung mga room na 'yon.
+    </div>
+}
+
+<partial name="_VenueInfo" model="Model" />
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

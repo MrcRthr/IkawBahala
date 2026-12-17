@@ -8,13 +8,34 @@ ASP.NET Core MVC (.NET 10) · EF Core code-first · SQL Server · SignalR · Raz
 - **Team guide (who owns which files, code style, git routine): `docs/TEAM.md`. Read this first.**
 
 ## What works now
-Everything runs end to end: accounts (register with display name, profile page to change it), solo mode, and group rooms (create, invite link, join, live lobby, start, swipe, unanimous match, most-likes winner, tie comparison with vote again / no more voting, no match). Live updates use SignalR, with a 4-second backup check if a phone loses the connection.
+Everything runs end to end:
+- **Accounts:** register with a display name, log in/out, a profile page to change your name, and deleting your own account (your rooms and votes are cleaned up first).
+- **Solo mode:** filter by category and budget, nearest places first.
+- **Group rooms:** create, invite link, join, live lobby, start, swipe, unanimous match, most-likes winner, tie comparison with vote again / no more voting, no match. Live updates use SignalR, with a 4-second backup check if a phone loses the connection.
+- **My rooms:** every room you're in; the host can delete a room (people still inside are sent out).
+- **Manage places (admin only):** full CRUD for venues with search, category filter, validation and a delete confirmation.
 
 | Done | Still to do |
 |---|---|
-| Models, migrations, seeder, `DeckService`, `MatchService`, `RoomController`, `RoomHub`, `room.js`, `swipe.js`, every page (working, basic look), 58 real places | Design/styling of every page (search `TASK:`), venue photos, real Webpage links in the data |
+| Everything above, 58 real places, 37 NUnit tests | Venue photos, real Webpage links in the data |
 
-**After pulling new code:** just run `dotnet watch`. On every start the app applies new migrations and syncs the Venues table with `Data/venues.csv` (adds new places, updates changed ones, removes ones no longer in the file). No database drop needed.
+**After pulling new code:** just run `dotnet watch`. On every start the app applies new migrations. If `Data/venues.csv` changed since the last start, it syncs the Venues table with it (adds new places, updates changed ones, removes ones no longer in the file). No database drop needed.
+
+> If the CSV is unchanged, the sync is skipped, so edits made in **Manage places** stay. If the CSV *does* change, the CSV wins: put permanent changes in the CSV.
+
+### Admin account
+Created automatically on first start from the `Admin` section of `appsettings.json`:
+
+| Email | Password |
+|---|---|
+| `admin@ikawbahala.com` | `Admin123` |
+
+Log in with it and **Manage places** appears in the menu. This is a demo account for class; change the password in `appsettings.json` (or user-secrets) for anything real.
+
+### Tests
+NUnit project in `IkawBahala.Tests/` (37 tests, Arrange–Act–Assert, in-memory database, so SQL Server isn't needed).
+- **Visual Studio:** open `IkawBahala.sln`, then **Test → Test Explorer → Run All**.
+- **Terminal:** `dotnet test IkawBahala.sln`
 
 ## Setup
 
@@ -74,7 +95,8 @@ Then open a pull request on GitHub. Someone reviews it, then it gets merged.
 | Browser says the site isn't secure | `dotnet dev-certs https --trust`, then restart `dotnet watch` |
 | Every file shows as changed | Run `git config --global core.autocrlf false`, then reclone |
 | Build suddenly shows lots of Razor errors (RZ1021, "Markup in a code block…") in views that worked before | The background compiler got stuck: `dotnet build-server shutdown`, then build again |
-| Places look old or missing after pulling | Make sure you pulled `main` and restarted the app: the venues sync from `Data/venues.csv` on every start (look for "Venues synced" in the terminal) |
+| Places look old or missing after pulling | Make sure you pulled `main` and restarted the app: the venues sync from `Data/venues.csv` whenever the file changed (look for "Venues synced" in the terminal) |
+| Tests don't show in Test Explorer | Open `IkawBahala.sln` (not the folder), build once, then click Run All |
 
 **Mac (Lead):** SQL Server runs in Docker, with the connection string in user-secrets (see `docs/GUIDE-FIXES.md` #2–3).
 
@@ -82,10 +104,13 @@ The SignalR browser script downloads automatically into `wwwroot/lib/microsoft/s
 
 ## Folder map
 ```
-Controllers/   HomeController, SoloController, RoomController
-Models/        AppUser, Venue, Room, RoomMember, Swipe, Enums, view models, SwipeDto
+IkawBahala.sln  open this in Visual Studio (app + tests)
+Controllers/   HomeController, SoloController, RoomController, VenuesController (admin CRUD)
+Models/        AppUser, Venue, Room, RoomMember, Swipe, AppSetting, Enums, view models, SwipeDto
 Data/          ApplicationDbContext, DbSeeder, venues.csv, Migrations/ (Lead only)
-Services/      DeckService (filters + shuffle), MatchService (match / tie rules)
+Services/      interfaces (IDeckService, IMatchService, IVenueService) + their classes,
+               AppUserManager (safe account delete)
+IkawBahala.Tests/  NUnit tests
 Hubs/          RoomHub (SignalR)
 Views/         Home, Solo, Room, Shared (_Layout, _SwipeCard, _LoginPartial)
 wwwroot/       css/site.css, js/swipe.js, js/room.js, images/venues/

@@ -1,0 +1,77 @@
+@model List<Venue>
+@{
+    // MANAGE PLACES: LIST
+    // search + category filter, tapos table ng lahat ng place
+    ViewData["Title"] = "Manage places";
+    var cat = ViewBag.Category as Category?;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="mb-0">Manage places</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add place</a>
+</div>
+
+@if (TempData["Message"] is string msg)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @msg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-sm-6">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search name or address" />
+    </div>
+    <div class="col-sm-4">
+        <select name="category" class="form-select">
+            <option value="">All categories</option>
+            @foreach (var c in Enum.GetValues<Category>())
+            {
+                <option value="@c" selected="@(cat == c)">@c.DisplayName()</option>
+            }
+        </select>
+    </div>
+    <div class="col-sm-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+</form>
+
+<p class="text-muted small">@Model.Count place(s)</p>
+
+@if (Model.Count == 0)
+{
+    <p>Walang nahanap. Try another search.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle venue-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th class="d-none d-md-table-cell">Address</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model)
+                {
+                    <tr>
+                        <td>@v.Name</td>
+                        <td>@v.Category.DisplayName()</td>
+                        <td>@(new string('₱', v.PriceTier))</td>
+                        <td class="d-none d-md-table-cell small">@v.Address</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">View</a>
+                            <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

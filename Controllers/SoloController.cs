@@ -9,8 +9,8 @@ namespace IkawBahala.Controllers;
 // FLOW: pili ng filters -> list ng places (nearest first) -> "ikaw bahala" random pick
 public class SoloController : Controller
 {
-    private readonly DeckService _deck;
-    public SoloController(DeckService deck) => _deck = deck;
+    private readonly IDeckService _deck;
+    public SoloController(IDeckService deck) => _deck = deck;
 
     // LIST
     // GET /Solo?Category=Cafe&MaxPriceTier=2&Lat=..&Lng=..

@@ -9,7 +9,7 @@ namespace IkawBahala.Services;
 // RULES
 // pag pare-pareho ni-like ng lahat yung isang place = match agad
 // pag tapos na lahat: isang top place = match, may tie = tie (host bahala), walang like = no match
-public class MatchService
+public class MatchService : IMatchService
 {
     private readonly ApplicationDbContext _db;
     public MatchService(ApplicationDbContext db) => _db = db;

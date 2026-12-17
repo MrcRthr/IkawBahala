@@ -1,0 +1,69 @@
+@model List<MyRoomItem>
+@{
+    // MY ROOMS
+    // lahat ng room na kasali ka, pwedeng balikan o burahin (host lang)
+    ViewData["Title"] = "My rooms";
+}
+
+<h1>My rooms</h1>
+
+@if (TempData["Message"] is string msg)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @msg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <p>Wala ka pang room.</p>
+    <a asp-action="Create" class="btn btn-primary">Create room</a>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Status</th>
+                    <th class="d-none d-sm-table-cell">Members</th>
+                    <th class="d-none d-md-table-cell">Created</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var r = item.Room;
+                    var status = r.Status switch
+                    {
+                        RoomStatus.Lobby => "Waiting in lobby",
+                        RoomStatus.Swiping => "Swiping",
+                        RoomStatus.Matched => $"Match: {r.MatchedVenue?.Name}",
+                        RoomStatus.Tie => "Tie",
+                        RoomStatus.TieEnded => "Kayo na bahala!",
+                        _ => "No match"
+                    };
+                    <tr>
+                        <td><strong>@r.Code</strong>@if (item.IsHost) { <span class="badge bg-secondary ms-1">host</span> }</td>
+                        <td>@status</td>
+                        <td class="d-none d-sm-table-cell">@item.MemberCount / @r.MaxMembers</td>
+                        <td class="d-none d-md-table-cell small">@r.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Lobby" asp-route-code="@r.Code" class="btn btn-sm btn-outline-primary">Open</a>
+                            @if (item.IsHost)
+                            {
+                                <form asp-action="Delete" asp-route-code="@r.Code" method="post" class="d-inline"
+                                      onsubmit="return confirm('Burahin yung room @r.Code? Kasama lahat ng votes.');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
