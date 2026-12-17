@@ -1,0 +1,63 @@
+@model Room
+@{
+    // LOBBY
+    // TASK: i-style base sa design
+    // sino na yung nandito, invite link, tsaka start button (host lang)
+    // KEEP itong mga id: members, member-count, invite-link, copy-invite (live 'tong ina-update ng room.js)
+    ViewData["Title"] = "Lobby";
+    var isHost = (bool)ViewBag.IsHost;
+    var inviteUrl = Url.Action("Join", "Room", new { code = Model.Code }, Context.Request.Scheme);
+}
+
+<p class="text-muted mb-1">Room code</p>
+<h1 class="room-code">@Model.Code</h1>
+
+<div class="mb-3 room-form">
+    <input id="invite-link" class="form-control" value="@inviteUrl" readonly />
+    <button id="copy-invite" type="button" class="btn btn-outline-primary mt-2">Copy invite link</button>
+</div>
+
+<p><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</p>
+@if (TempData["Error"] != null) { <p class="text-danger">@TempData["Error"]</p> }
+
+<ul id="members" class="member-list">
+    @foreach (var m in Model.Members)
+    {
+        <li>@m.User.DisplayName@(m.UserId == Model.HostId ? " (host)" : "")</li>
+    }
+</ul>
+
+@if (isHost)
+{
+    <form asp-action="Start" method="post" class="lobby-start">
+        <input type="hidden" name="code" value="@Model.Code" />
+        <button type="submit" class="btn btn-primary">Start swiping</button>
+    </form>
+    <p class="text-muted mt-2">Pwede ka nang mag-start kahit hindi pa puno, basta at least 2 kayo.</p>
+}
+else
+{
+    <p>Waiting for the host to start…</p>
+}
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
+    <script src="~/js/room.js"></script>
+    <script>
+        // COPY INVITE LINK
+        // pag walang clipboard (hal. http sa phone), i-select na lang yung link para ma-copy ng kamay
+        const btn = document.getElementById('copy-invite');
+        const link = document.getElementById('invite-link');
+        btn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(link.value);
+                btn.textContent = 'Copied!';
+            } catch {
+                link.select();
+                btn.textContent = 'Press Ctrl+C / Copy';
+            }
+            setTimeout(() => btn.textContent = 'Copy invite link', 2000);
+        });
+    </script>
+}

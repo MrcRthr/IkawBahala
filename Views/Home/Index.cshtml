@@ -1,0 +1,19 @@
+@{
+    // HOME PAGE
+    // galing sa Figma: title, description, tapos 3 malaking buttons (Create A Room / Join A Room / Solo Date)
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center home-hero">
+    <h1>Ikaw Bahala</h1>
+    <p class="home-tagline">
+        Ikaw Bahala is a decision-making website perfect for you and your friends, or perfectly curated
+        for your solo dates, making it more efficient to find new spots and new food places to visit and try.
+    </p>
+
+    <div class="home-actions">
+        <a class="home-btn" asp-controller="Room" asp-action="Create">Create A Room</a>
+        <a class="home-btn" asp-controller="Room" asp-action="Join">Join A Room</a>
+        <a class="home-btn" asp-controller="Solo" asp-action="Index">Solo Date</a>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+/* LAYOUT STYLES */
+/* para lang sa _Layout.cshtml (header, nav, footer) */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* kulay ng links at buttons: nasa site.css na (design tokens), dito wala na para hindi mag-override */
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: var(--card-bg);
+  border-color: var(--card-bg);
+}
+
+.border-top {
+  border-top: 1px solid rgba(105, 21, 21, 0.25);
+}
+.border-bottom {
+  border-bottom: 1px solid rgba(105, 21, 21, 0.25);
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
