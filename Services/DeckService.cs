@@ -8,7 +8,7 @@ namespace IkawBahala.Services;
 // kumukuha ng places base sa filters
 // rooms: GetDeckAsync (shuffled deck na may distance limit)
 // solo: GetNearestAsync (list, nearest first, walang distance limit)
-public class DeckService
+public class DeckService : IDeckService
 {
     private readonly ApplicationDbContext _db;
     public DeckService(ApplicationDbContext db) => _db = db;

@@ -1,0 +1,14 @@
+@model Venue
+@{
+    // MANAGE PLACES: DETAILS
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>Place details</h1>
+
+<partial name="_VenueInfo" model="Model" />
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+</div>

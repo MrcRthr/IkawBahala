@@ -1,0 +1,23 @@
+@model Venue
+@{
+    // VENUE INFO
+    // gamit ng Details tsaka Delete page
+}
+<div class="card venue-info mb-3">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <img src="@Model.PhotoUrl" alt="@Model.Name" class="img-fluid venue-info-photo" />
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h2 class="h4 card-title">@Model.Name</h2>
+                <p class="mb-1"><strong>@Model.Category.DisplayName()</strong> · @(new string('₱', Model.PriceTier))</p>
+                <p class="mb-1">@Model.Address</p>
+                <p class="small text-muted mb-2">@Model.Lat, @Model.Lng</p>
+                <p>@Model.Description</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=@Model.Lat,@Model.Lng" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">Location</a>
+                <a href="@Model.WebpageUrl" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">Webpage</a>
+            </div>
+        </div>
+    </div>
+</div>

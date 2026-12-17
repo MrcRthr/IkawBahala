@@ -3,6 +3,7 @@ using IkawBahala.Data;
 using IkawBahala.Hubs;
 using IkawBahala.Models;
 using IkawBahala.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,11 +32,17 @@ builder.Services.AddDefaultIdentity<AppUser>(options =>
     options.Password.RequireUppercase = false;
     options.Password.RequiredLength = 6;
 })
+// Admin role para sa "Manage places" (CRUD ng venues)
+.AddRoles<IdentityRole>()
+// sariling UserManager: nililinis muna yung rooms ng user bago burahin yung account
+.AddUserManager<AppUserManager>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // OUR SERVICES
-builder.Services.AddScoped<DeckService>();
-builder.Services.AddScoped<MatchService>();
+// naka-register by interface: yung controllers humihingi ng IDeckService, tapos dito sinasabi kung anong class
+builder.Services.AddScoped<IDeckService, DeckService>();
+builder.Services.AddScoped<IMatchService, MatchService>();
+builder.Services.AddScoped<IVenueService, VenueService>();
 builder.Services.AddSignalR();
 builder.Services.AddControllersWithViews();
 

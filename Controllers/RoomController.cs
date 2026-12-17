@@ -19,12 +19,12 @@ public class RoomController : Controller
 {
     private readonly ApplicationDbContext _db;
     private readonly UserManager<AppUser> _users;
-    private readonly DeckService _deck;
-    private readonly MatchService _match;
+    private readonly IDeckService _deck;
+    private readonly IMatchService _match;
     private readonly IHubContext<RoomHub> _hub;
 
     public RoomController(ApplicationDbContext db, UserManager<AppUser> users,
-        DeckService deck, MatchService match, IHubContext<RoomHub> hub)
+        IDeckService deck, IMatchService match, IHubContext<RoomHub> hub)
     { _db = db; _users = users; _deck = deck; _match = match; _hub = hub; }
 
     // CREATE
@@ -333,6 +333,38 @@ public class RoomController : Controller
             await _hub.Clients.Group(code).SendAsync("ResultReady");
         }
         return GoToRoom(room);
+    }
+
+    // MY ROOMS
+    // GET /Room/Mine, lahat ng room na kasali ka, pinakabago una
+    public async Task<IActionResult> Mine()
+    {
+        var userId = _users.GetUserId(User)!;
+        var rooms = await _db.Rooms
+            .Where(r => r.Members.Any(m => m.UserId == userId))
+            .Include(r => r.MatchedVenue)
+            .OrderByDescending(r => r.CreatedAt)
+            .Select(r => new MyRoomItem(r, r.Members.Count, r.HostId == userId))
+            .ToListAsync();
+        return View(rooms);
+    }
+
+    // DELETE ROOM (host lang)
+    // POST /Room/Delete, tanggal yung room kasama members tsaka votes (cascade)
+    // yung mga nasa loob pa, sasabihan para makaalis sila
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(string code)
+    {
+        var room = await _db.Rooms.FirstOrDefaultAsync(r => r.Code == code);
+        if (room == null) return NotFound();
+        if (room.HostId != _users.GetUserId(User)) return Forbid();
+
+        _db.Rooms.Remove(room);
+        await _db.SaveChangesAsync();
+        await _hub.Clients.Group(code).SendAsync("RoomDeleted");
+
+        TempData["Message"] = $"Natanggal na yung room {code}.";
+        return RedirectToAction(nameof(Mine));
     }
 
     // HELPERS

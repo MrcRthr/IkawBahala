@@ -1,0 +1,64 @@
+@model Venue
+@{
+    // VENUE FORM
+    // pareho 'to ng Create tsaka Edit, yung errors galing sa [Required] etc. sa Models/Venue.cs
+}
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Category" class="form-label"></label>
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select"></select>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="PriceTier" class="form-label"></label>
+        <select asp-for="PriceTier" class="form-select">
+            <option value="1">₱ (under ₱150)</option>
+            <option value="2">₱₱ (up to ₱350)</option>
+            <option value="3">₱₱₱ (above ₱350)</option>
+        </select>
+        <span asp-validation-for="PriceTier" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-4">
+        <label asp-for="Lat" class="form-label"></label>
+        <input asp-for="Lat" class="form-control" step="any" />
+        <span asp-validation-for="Lat" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-4">
+        <label asp-for="Lng" class="form-label"></label>
+        <input asp-for="Lng" class="form-control" step="any" />
+        <span asp-validation-for="Lng" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-text">Tip: sa Google Maps, right-click sa place tapos i-click yung numbers para ma-copy yung lat, lng.</div>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ImageUrl" class="form-label"></label>
+        <input asp-for="ImageUrl" class="form-control" placeholder="/images/venues/jollibee.jpg o https://..." />
+        <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Webpage" class="form-label"></label>
+        <input asp-for="Webpage" class="form-control" placeholder="https://..." />
+        <span asp-validation-for="Webpage" class="text-danger small"></span>
+    </div>
+</div>

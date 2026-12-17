@@ -35,6 +35,13 @@ connection.on('SwipingStarted', () => go('Swiping'));
 // may result na: match, no match, tie, o tapos na yung tie
 connection.on('ResultReady', () => go('Result'));
 
+// binura ng host yung room, balik sa My rooms
+const roomGone = () => {
+    alert('Binura na ng host yung room na ’to.');
+    location.href = '/Room/Mine';
+};
+connection.on('RoomDeleted', roomGone);
+
 // START
 // sumali sa group ng room, ulitin pag nag-reconnect kasi nawawala yung groups
 const joinGroup = () => connection.invoke('JoinRoomGroup', ROOM_CODE);
@@ -45,9 +52,11 @@ connection.start().then(joinGroup).catch(() => {
 
 // BACKUP CHECK
 // pag may na-miss na live message, iba na yung state ng room kaysa sa page na 'to
-setInterval(async () => {
+const backup = setInterval(async () => {
     try {
         const res = await fetch(`/Room/Status?code=${encodeURIComponent(ROOM_CODE)}`);
+        // wala na yung room (na-miss yung live message)
+        if (res.status === 404) { clearInterval(backup); roomGone(); return; }
         if (!res.ok) return;
         const { status, state } = await res.json();
         if (state !== ROOM_STATE) go(status);
