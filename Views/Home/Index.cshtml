@@ -1,19 +1,109 @@
 @{
-    // HOME PAGE
-    // galing sa Figma: title, description, tapos 3 malaking buttons (Create A Room / Join A Room / Solo Date)
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Ikaw Bahala";
 }
 
-<div class="text-center home-hero">
-    <h1>Ikaw Bahala</h1>
-    <p class="home-tagline">
-        Ikaw Bahala is a decision-making website perfect for you and your friends, or perfectly curated
-        for your solo dates, making it more efficient to find new spots and new food places to visit and try.
-    </p>
+<section class="ikb-merged-home">
+    <div class="imh-canvas">
+        <div class="imh-hero">
+            <div class="lh-center-logo">
+                <img src="~/images/doodles/logo.png" alt="Ikaw Bahala Logo" />
+            </div>
 
-    <div class="home-actions">
-        <a class="home-btn" asp-controller="Room" asp-action="Create">Create A Room</a>
-        <a class="home-btn" asp-controller="Room" asp-action="Join">Join A Room</a>
-        <a class="home-btn" asp-controller="Solo" asp-action="Index">Solo Date</a>
+            <div class="lh-doodles" aria-hidden="true">
+                <div class="lh-node n-camera">
+                    <img src="~/images/doodles/Camera.png" alt="" />
+                    <span>Café</span>
+                </div>
+                <div class="lh-node n-strawberry">
+                    <img src="~/images/doodles/Strawberry.png" alt="" />
+                    <span>Food</span>
+                </div>
+                <div class="lh-node n-book">
+                    <img src="~/images/doodles/Book.png" alt="" />
+                    <span>Adventure</span>
+                </div>
+                <div class="lh-node n-cake">
+                    <img src="~/images/doodles/Cake.png" alt="" />
+                    <span>Sweets</span>
+                </div>
+                <div class="lh-node n-earth">
+                    <img src="~/images/doodles/Earth.png" alt="" />
+                    <span>Solo</span>
+                </div>
+                <div class="lh-node n-cards">
+                    <img src="~/images/doodles/cards.png" alt="" />
+                    <span>Hangout</span>
+                </div>
+            </div>
+
+            <!-- headline -->
+            <div class="lh-copy">
+                <span class="imh-eyebrow">For barkadas and solo dates</span>
+                <h1>
+                    Tapos na ang <span>“ikaw bahala”</span>.<br />
+                    Decide your next hangout in seconds.
+                </h1>
+                <p>
+                    Quickly find the best restaurants, cafés, study hubs, or hangout spots that fit your budget and preferences—whether you're going solo or with friends.
+                </p>
+                <div class="lh-ctas">
+                    <a asp-controller="Room" asp-action="Create" class="lh-btn-yellow">Create a Room</a>
+                    <a asp-controller="Solo" asp-action="Index" class="lh-btn-cream">Solo Date</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM MAROON WAVE + MATCHED PREVIEW CARD -->
+        <div class="imh-wave">
+            <div class="imh-preview-wrap">
+                <div class="imh-preview-card">
+                    <span class="imh-preview-badge">Group Blind Swipe</span>
+                    <h3>Matched at a Café! ☕</h3>
+                    <p>Everyone in the room swiped right on the same spot that fits your budget.</p>
+                    <div class="imh-preview-pills">
+                        <span>₱ Under ₱150</span>
+                        <span>0.3 km away</span>
+                        <span>Study Hub</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="imh-wave-text">
+                <h2>Ready to find your next spot?</h2>
+                <p>Swipe together with your barkada or let the random picker choose your next solo date spot in seconds.</p>
+            </div>
+        </div>
     </div>
-</div>
+
+    <!-- BOTTOM 3-STEP SECTION (How it works) -->
+    <div class="imh-features">
+        <h2>How it works:</h2>
+        <p class="imh-features-sub">From “ikaw bahala” to a confirmed hangout in 3 easy steps.</p>
+
+        <div class="imh-feature-grid">
+            <div class="imh-feature-card">
+                <div class="imh-icon-wrap">
+                    <img src="~/images/icons/create.png" alt="Set your vibe" class="imh-feature-img" />
+                </div>
+                <h3>1. Set the vibe</h3>
+                <p>Pick your budget, category, or create a private room for your barkada.</p>
+            </div>
+
+            <div class="imh-feature-card">
+                <div class="imh-icon-wrap">
+                    <img src="~/images/icons/join.png" alt="Blind swipe" class="imh-feature-img" />
+                </div>
+                <h3>2. Swipe together</h3>
+                <p>Share the room code so everyone can blind-swipe without influencing each other.</p>
+            </div>
+
+            <div class="imh-feature-card">
+                <div class="imh-icon-wrap">
+                    <img src="~/images/icons/solo.png" alt="Instant match" class="imh-feature-img" />
+                </div>
+                <h3>3. Instant match!</h3>
+                <p>See the top spot everyone agrees on—or let Solo Mode pick one for you.</p>
+            </div>
+        </div>
+    </div>
+</section>

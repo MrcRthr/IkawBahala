@@ -1,20 +1,115 @@
 @{
     // JOIN ROOM
-    // TASK: i-style yung join form base sa design
-    // automatic na may laman yung code box pag galing sa invite link
-    // KEEP: name="code" sa input
-    ViewData["Title"] = "Join a room";
+    // galing sa invite link (?code=...) o sa error, naka-fill na agad yung 6 boxes
+    ViewData["Title"] = "Join a Room";
+    var preCode = ((ViewBag.Code as string) ?? "").Trim().ToUpperInvariant();
 }
 
-<h1>Join a room</h1>
+<section class="join-room-wrapper">
+    <div class="join-room-card">
+        <h1>Join a room</h1>
+        <p class="join-sub">Enter a 6-character room code to join your friends and start swiping!</p>
 
-<form asp-action="Join" method="post" class="room-form">
-    <div asp-validation-summary="All" class="text-danger"></div>
+        <form asp-controller="Room" asp-action="Join" method="post" id="joinRoomForm">
+            @Html.AntiForgeryToken()
 
-    <div class="mb-3">
-        <label for="code" class="form-label">Room code</label>
-        <input id="code" name="code" value="@ViewBag.Code" maxlength="6" placeholder="K7PQ2M"
-               autocomplete="off" autocapitalize="characters" class="form-control room-code-input" required />
+            <div class="join-code-box">
+                <label class="join-code-label">Room code</label>
+                
+                <!-- 6 Visible Individual Boxes -->
+                <div class="otp-inputs" id="otpInputs">
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 1" value="@(preCode.Length > 0 ? preCode[0].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 2" value="@(preCode.Length > 1 ? preCode[1].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 3" value="@(preCode.Length > 2 ? preCode[2].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 4" value="@(preCode.Length > 3 ? preCode[3].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 5" value="@(preCode.Length > 4 ? preCode[4].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 6" value="@(preCode.Length > 5 ? preCode[5].ToString() : "")" />
+                </div>
+
+                <!-- Hidden input na ipapasa sa RoomController (name="code") -->
+                <input type="hidden" name="code" id="fullRoomCode" value="@preCode" />
+
+                <p class="join-code-hint">Ask your group host for the code</p>
+                <div asp-validation-summary="All" class="text-danger small mt-1"></div>
+            </div>
+
+            <button type="submit" class="join-submit-btn">
+                Join Room <span aria-hidden="true">&rarr;</span>
+            </button>
+        </form>
+
+        <div class="join-how">
+            <p class="join-how-title">How it works:</p>
+            <div class="join-how-grid">
+                <div class="join-how-item">
+                    <div class="join-how-icon">🔑</div>
+                    <span>Enter Code</span>
+                </div>
+                <div class="join-how-item">
+                    <div class="join-how-icon">🃏</div>
+                    <span>Swipe Together</span>
+                </div>
+                <div class="join-how-item">
+                    <div class="join-how-icon">🎉</div>
+                    <span>Instant Match!</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="join-footer">
+            Don't have a code? <a asp-controller="Room" asp-action="Create">Create a room instead</a>
+        </p>
     </div>
-    <button type="submit" class="btn btn-primary">Join</button>
-</form>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const inputs = Array.from(document.querySelectorAll('.otp-char'));
+            const hiddenInput = document.getElementById('fullRoomCode');
+            const form = document.getElementById('joinRoomForm');
+
+            function updateHidden() {
+                hiddenInput.value = inputs.map(i => i.value.toUpperCase()).join('');
+            }
+
+            inputs.forEach((input, idx) => {
+                // Auto uppercase & move to next box
+                input.addEventListener('input', (e) => {
+                    const val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                    e.target.value = val.slice(0, 1);
+                    updateHidden();
+                    if (e.target.value && idx < inputs.length - 1) {
+                        inputs[idx + 1].focus();
+                    }
+                });
+
+                // Backspace goes to previous box
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !input.value && idx > 0) {
+                        inputs[idx - 1].focus();
+                    }
+                });
+
+                // Support pasting a full 6-character code
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData)
+                        .getData('text')
+                        .replace(/[^a-zA-Z0-9]/g, '')
+                        .toUpperCase()
+                        .slice(0, 6);
+
+                    pasted.split('').forEach((ch, i) => {
+                        if (inputs[i]) inputs[i].value = ch;
+                    });
+                    updateHidden();
+                    const nextIdx = Math.min(pasted.length, inputs.length - 1);
+                    inputs[nextIdx].focus();
+                });
+            });
+
+            form.addEventListener('submit', () => updateHidden());
+        })();
+    </script>
+}

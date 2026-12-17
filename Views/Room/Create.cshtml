@@ -1,55 +1,98 @@
 @model CreateRoomViewModel
 @{
     // CREATE ROOM
-    // TASK: i-style base sa design
     // parehong filters sa solo plus distance tsaka group size
+    // desktop: 2 card (intro + settings), phone: isang card lang (nasa site.css "CREATE ROOM")
     // KEEP itong mga id: lat, lng, location-status
     ViewData["Title"] = "Create a room";
 }
 
-<h1>Create a room</h1>
+<section class="join-room-wrapper create-room-wrapper">
+    <div class="create-room">
+        <div class="join-room-card create-intro">
+            <h1>Create a room</h1>
+            <p class="join-sub">Set up a hangout room, share the code with your friends, and start swiping!</p>
 
-<form asp-action="Create" method="post" class="room-form">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="join-how">
+                <p class="join-how-title">How it works:</p>
+                <ol class="create-steps">
+                    <li>
+                        <div class="join-how-icon">✨</div>
+                        <div><strong>Create Room</strong><small>Pick what you're in the mood for.</small></div>
+                    </li>
+                    <li>
+                        <div class="join-how-icon">🔗</div>
+                        <div><strong>Share Code</strong><small>Send the code or link to your friends.</small></div>
+                    </li>
+                    <li>
+                        <div class="join-how-icon">🎉</div>
+                        <div><strong>Instant Match!</strong><small>Everyone swipes, the app finds the place.</small></div>
+                    </li>
+                </ol>
+            </div>
 
-    <div class="mb-3">
-        <label asp-for="Category" class="form-label">Category</label>
-        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select">
-            <option value="">Any</option>
-        </select>
+            <p class="join-footer">
+                Already have a code? <a asp-controller="Room" asp-action="Join">Join a room instead</a>
+            </p>
+        </div>
+
+        <form asp-controller="Room" asp-action="Create" method="post" id="createRoomForm" class="join-room-card create-form">
+            <h2>Room settings</h2>
+
+            <div class="join-code-box">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                <div class="create-fields">
+                    <div>
+                        <label asp-for="Category" class="join-code-label">Category</label>
+                        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select" data-icons="category">
+                            <option value="">Any</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label asp-for="MaxPriceTier" class="join-code-label">Budget</label>
+                        <select asp-for="MaxPriceTier" class="form-select">
+                            <option value="1">₱ (under ₱150)</option>
+                            <option value="2">₱₱ (up to ₱350)</option>
+                            <option value="3">₱₱₱ (any price)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label asp-for="RadiusKm" class="join-code-label">Distance</label>
+                        <select asp-for="RadiusKm" class="form-select">
+                            <option value="1">Within 1 km</option>
+                            <option value="3">Within 3 km</option>
+                            <option value="5">Within 5 km</option>
+                            <option value="10">Within 10 km</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label asp-for="MaxMembers" class="join-code-label">Group size</label>
+                        <select asp-for="MaxMembers" class="form-select">
+                            @for (var n = 2; n <= 10; n++)
+                            {
+                                <option value="@n">@n people</option>
+                            }
+                        </select>
+                        <span asp-validation-for="MaxMembers" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <input type="hidden" asp-for="Lat" id="lat" />
+                <input type="hidden" asp-for="Lng" id="lng" />
+                <p id="location-status" class="join-code-hint">Using PUP Sta. Mesa as the meeting point.</p>
+                <p class="join-code-hint">Group size includes you. A 6-character code will be generated automatically.</p>
+            </div>
+
+            <button type="submit" class="join-submit-btn">
+                Create Room <span aria-hidden="true">&rarr;</span>
+            </button>
+        </form>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="MaxPriceTier" class="form-label">Budget</label>
-        <select asp-for="MaxPriceTier" class="form-select">
-            <option value="1">₱ (under ₱150)</option>
-            <option value="2">₱₱ (up to ₱350)</option>
-            <option value="3">₱₱₱ (any price)</option>
-        </select>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="RadiusKm" class="form-label">Distance</label>
-        <select asp-for="RadiusKm" class="form-select">
-            <option value="1">Within 1 km</option>
-            <option value="3">Within 3 km</option>
-            <option value="5">Within 5 km</option>
-            <option value="10">Within 10 km</option>
-        </select>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="MaxMembers" class="form-label"></label>
-        <select asp-for="MaxMembers" asp-items="@(new SelectList(Enumerable.Range(2, 9)))" class="form-select"></select>
-        <span asp-validation-for="MaxMembers" class="text-danger"></span>
-    </div>
-
-    <input type="hidden" asp-for="Lat" id="lat" />
-    <input type="hidden" asp-for="Lng" id="lng" />
-    <p id="location-status" class="text-muted">Using PUP Sta. Mesa as the meeting point.</p>
-
-    <button type="submit" class="btn btn-primary">Create room</button>
-</form>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
