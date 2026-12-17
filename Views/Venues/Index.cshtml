@@ -19,40 +19,33 @@
     </div>
 }
 
-<form asp-action="Index" method="get" class="row g-2 mb-3">
-    <div class="col-sm-6">
-        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search name or address" />
-    </div>
-    <div class="col-sm-4">
-        <select name="category" class="form-select">
-            <option value="">All categories</option>
-            @foreach (var c in Enum.GetValues<Category>())
-            {
-                <option value="@c" selected="@(cat == c)">@c.DisplayName()</option>
-            }
-        </select>
-    </div>
-    <div class="col-sm-2 d-grid">
-        <button type="submit" class="btn btn-outline-primary">Search</button>
-    </div>
+<form asp-action="Index" method="get" class="venue-toolbar">
+    <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search name or address" aria-label="Search" />
+    <select name="category" class="form-select" data-icons="category" aria-label="Category">
+        <option value="">All categories</option>
+        @foreach (var c in Enum.GetValues<Category>())
+        {
+            <option value="@c" selected="@(cat == c)">@c.DisplayName()</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
 </form>
 
-<p class="text-muted small">@Model.Count place(s)</p>
+<p class="venue-count">@Model.Count place(s)</p>
 
 @if (Model.Count == 0)
 {
-    <p>Walang nahanap. Try another search.</p>
+    <p>No places found. Try another search.</p>
 }
 else
 {
     <div class="table-responsive">
-        <table class="table table-hover align-middle venue-table">
+        <table class="table align-middle venue-table">
             <thead>
                 <tr>
-                    <th>Name</th>
+                    <th>Place</th>
                     <th>Category</th>
                     <th>Price</th>
-                    <th class="d-none d-md-table-cell">Address</th>
                     <th class="text-end">Actions</th>
                 </tr>
             </thead>
@@ -60,14 +53,27 @@ else
                 @foreach (var v in Model)
                 {
                     <tr>
-                        <td>@v.Name</td>
-                        <td>@v.Category.DisplayName()</td>
-                        <td>@(new string('₱', v.PriceTier))</td>
-                        <td class="d-none d-md-table-cell small">@v.Address</td>
-                        <td class="text-end text-nowrap">
-                            <a asp-action="Details" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">View</a>
-                            <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                            <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        <td class="venue-col-place">
+                            <div class="venue-place">
+                                <img class="venue-thumb" src="@v.PhotoUrl" alt="" loading="lazy" />
+                                <div>
+                                    <div class="venue-name">@v.Name</div>
+                                    <div class="venue-address">@v.Address</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="venue-cat">
+                                <img src="~/images/icons/@(v.Category.DisplayName().Replace(" ", "").ToLowerInvariant()).png" alt="" />@v.Category.DisplayName()
+                            </span>
+                        </td>
+                        <td><span class="venue-price">@(new string('₱', v.PriceTier))</span></td>
+                        <td class="venue-col-actions">
+                            <div class="venue-actions">
+                                <a asp-action="Details" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">View</a>
+                                <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div>
                         </td>
                     </tr>
                 }
