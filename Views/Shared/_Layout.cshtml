@@ -1,4 +1,15 @@
-﻿<!DOCTYPE html>
+﻿@{
+    // ACTIVE LINK
+    // tinitingnan yung URL ngayon para malaman kung aling menu ang i-hi-highlight
+    var path = Context.Request.Path.Value?.ToLowerInvariant().TrimEnd('/') ?? "";
+
+    string Active(params string[] prefixes) =>
+        prefixes.Any(p => path == p || path.StartsWith(p + "/")) ? "active" : "";
+
+    // Home ay nasa "/" at "/home"
+    var homeActive = (path == "" || path == "/home" || path == "/home/index") ? "active" : "";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -24,28 +35,28 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @homeActive" asp-area="" asp-controller="Home" asp-action="Index"><img class="nav-icon" src="~/images/icons/home.png" alt="" />Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Solo" asp-action="Index">Solo</a>
+                            <a class="nav-link @Active("/solo")" asp-area="" asp-controller="Solo" asp-action="Index"><img class="nav-icon" src="~/images/icons/solo.png" alt="" />Solo</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Room" asp-action="Create">Create room</a>
+                            <a class="nav-link @Active("/room/create")" asp-area="" asp-controller="Room" asp-action="Create"><img class="nav-icon" src="~/images/icons/create.png" alt="" />Create room</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Room" asp-action="Join">Join room</a>
+                            <a class="nav-link @Active("/room/join")" asp-area="" asp-controller="Room" asp-action="Join"><img class="nav-icon" src="~/images/icons/join.png" alt="" />Join room</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Room" asp-action="Mine">My rooms</a>
+                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine">My rooms</a>
                             </li>
                         }
                         @if (User.IsInRole(IkawBahala.Data.DbSeeder.AdminRole))
                         {
                             // admin lang nakakakita nito
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Venues" asp-action="Index">Manage places</a>
+                                <a class="nav-link @Active("/venues")" asp-area="" asp-controller="Venues" asp-action="Index">Manage places</a>
                             </li>
                         }
                     </ul>

@@ -376,7 +376,41 @@ body:has(.swipe-area) {
   background: var(--primary);
 }
 .place-card.picked {
-  outline: 4px solid var(--accent);
+  outline: 6px solid var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+}
+
+/* ICONS GALING SA FIGMA (Solo list) */
+.place-card .cat-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.35rem;
+  vertical-align: -0.3em;
+}
+.place-card .place-actions {
+  justify-content: center;
+}
+.place-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 2.25rem;
+  border: 2px solid var(--outline);
+  border-radius: 6px;
+  background: var(--card-btn);
+}
+.place-btn:hover,
+.place-btn:focus-visible {
+  filter: brightness(1.15);
+}
+.place-btn img {
+  width: 1.6rem;
+  height: 1.6rem;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
 }
 
 /* ROOM */
@@ -490,6 +524,14 @@ body:has(.swipe-area) {
   border: 2px solid var(--outline);
 }
 
+/* NAV ICONS GALING SA FIGMA */
+.nav-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.4em;
+}
+
 /* HOME */
 .home-hero h1 {
   font-family: var(--font-title);
@@ -523,4 +565,14 @@ body:has(.swipe-area) {
 .home-btn:hover {
   color: var(--card-text);
   background: var(--card-btn);
+}
+/* highlight ng current page sa menu */
+.ikb-nav .navbar-nav .nav-link.active {
+    background: #6b1a1a;
+    color: #fff;
+}
+
+#filters .form-select {
+    border: 0 !important;
+    border-bottom: 2px solid #6b1a1a !important;
 }
