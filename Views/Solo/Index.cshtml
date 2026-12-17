@@ -109,7 +109,8 @@ else
             const c = cards[Math.floor(Math.random() * cards.length)];
             c.classList.add('picked');
             c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            document.getElementById('picked').textContent = `Punta tayo sa ${c.dataset.name}!`;
+            // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
+            document.getElementById('picked').textContent = `Let's go to ${c.dataset.name}!`;
         });
     </script>
 }

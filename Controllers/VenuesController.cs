@@ -48,11 +48,11 @@ public class VenuesController : Controller
     public async Task<IActionResult> Create(Venue venue)
     {
         if (ModelState.IsValid && await _venues.ExistsAsync(venue.Name, venue.Category))
-            ModelState.AddModelError(nameof(Venue.Name), "May ganitong place na sa category na 'to.");
+            ModelState.AddModelError(nameof(Venue.Name), "A place with this name already exists in this category.");
         if (!ModelState.IsValid) return View(venue);
 
         await _venues.CreateAsync(venue);
-        TempData["Message"] = $"Na-add na si {venue.Name}.";
+        TempData["Message"] = $"{venue.Name} was added.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -71,11 +71,11 @@ public class VenuesController : Controller
     {
         if (id != venue.Id) return BadRequest();
         if (ModelState.IsValid && await _venues.ExistsAsync(venue.Name, venue.Category, venue.Id))
-            ModelState.AddModelError(nameof(Venue.Name), "May ganitong place na sa category na 'to.");
+            ModelState.AddModelError(nameof(Venue.Name), "A place with this name already exists in this category.");
         if (!ModelState.IsValid) return View(venue);
 
         if (!await _venues.UpdateAsync(venue)) return NotFound();
-        TempData["Message"] = $"Na-save na yung changes kay {venue.Name}.";
+        TempData["Message"] = $"Changes to {venue.Name} were saved.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -96,7 +96,7 @@ public class VenuesController : Controller
     {
         var venue = await _venues.GetAsync(id);
         if (venue == null || !await _venues.DeleteAsync(id)) return NotFound();
-        TempData["Message"] = $"Natanggal na si {venue.Name}.";
+        TempData["Message"] = $"{venue.Name} was deleted.";
         return RedirectToAction(nameof(Index));
     }
 }

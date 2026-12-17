@@ -32,8 +32,8 @@ public class IndexModel : PageModel
 
     public class InputModel
     {
-        [Required(ErrorMessage = "Lagay mo yung pangalan mo.")]
-        [StringLength(50, ErrorMessage = "Hanggang 50 characters lang.")]
+        [Required(ErrorMessage = "Please enter your name.")]
+        [StringLength(50, ErrorMessage = "Maximum of 50 characters.")]
         [Display(Name = "Display name")]
         public string DisplayName { get; set; } = "";
     }
@@ -65,7 +65,7 @@ public class IndexModel : PageModel
         await _users.UpdateAsync(user);
         await _signIn.RefreshSignInAsync(user);
 
-        StatusMessage = "Na-save na yung pangalan mo.";
+        StatusMessage = "Your name was saved.";
         return RedirectToPage();
     }
 }

@@ -41,7 +41,7 @@ public class RoomController : Controller
         // walang place na pasok sa filters? sabihan na agad bago pa mag-invite
         if ((await _deck.GetDeckAsync(f, 0)).Count == 0)
         {
-            ModelState.AddModelError("", "Walang place na pasok sa filters na 'to. Try a bigger distance or a higher budget.");
+            ModelState.AddModelError("", "No places match these filters. Try a bigger distance or a higher budget.");
             return View(f);
         }
 
@@ -79,17 +79,17 @@ public class RoomController : Controller
     public async Task<IActionResult> JoinPost(string code)
     {
         code = (code ?? "").Trim().ToUpperInvariant();
-        if (code.Length == 0) return JoinError(code, "Lagay mo yung room code.");
+        if (code.Length == 0) return JoinError(code, "Please enter a room code.");
 
         var room = await _db.Rooms.Include(r => r.Members).FirstOrDefaultAsync(r => r.Code == code);
-        if (room == null) return JoinError(code, "Walang room na ganyan yung code.");
+        if (room == null) return JoinError(code, "No room found with that code.");
 
         var userId = _users.GetUserId(User)!;
 
         // member na? diretso na lang sa kung nasaan na yung room
         if (room.Members.Any(m => m.UserId == userId)) return GoToRoom(room);
 
-        if (room.Status != RoomStatus.Lobby) return JoinError(code, "Nag-start na yung room na 'to.");
+        if (room.Status != RoomStatus.Lobby) return JoinError(code, "This room has already started.");
         if (room.Members.Count >= room.MaxMembers)
             return JoinError(code, $"This room is full ({room.MaxMembers} people).");
 
@@ -363,7 +363,7 @@ public class RoomController : Controller
         await _db.SaveChangesAsync();
         await _hub.Clients.Group(code).SendAsync("RoomDeleted");
 
-        TempData["Message"] = $"Natanggal na yung room {code}.";
+        TempData["Message"] = $"Room {code} was deleted.";
         return RedirectToAction(nameof(Mine));
     }
 

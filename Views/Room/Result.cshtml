@@ -32,7 +32,7 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     var minPrice = Model.Tied.Min(t => t.Venue.PriceTier);
 
     <h1>It's a tie!</h1>
-    <p>Pare-pareho ang dami ng likes nito. Compare them:</p>
+    <p>These places got the same number of likes. Compare them:</p>
 
     <div class="table-responsive">
     <table id="compare" class="table">
@@ -60,7 +60,7 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     @if (room.Status == RoomStatus.TieEnded)
     {
         <h2>Kayo na bahala!</h2>
-        <p>Tapos na ang botohan. Kayo na pumili sa mga 'to.</p>
+        <p>Voting is over. Choose together from these places.</p>
     }
     else if (Model.IsHost)
     {
@@ -83,7 +83,7 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
 else
 {
     <h1>No match</h1>
-    <p>Walang nagkasundo. Try a new room with wider filters.</p>
+    <p>No one agreed on a place. Try a new room with wider filters.</p>
 }
 
 <p class="mt-4"><a asp-action="Create">New room</a> · <a asp-controller="Home" asp-action="Index">Home</a></p>

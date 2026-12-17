@@ -26,11 +26,11 @@ public class LoginModel : PageModel
     // FORM FIELDS
     public class InputModel
     {
-        [Required(ErrorMessage = "Lagay mo yung email mo.")]
+        [Required(ErrorMessage = "Please enter your email.")]
         [EmailAddress]
         public string Email { get; set; } = "";
 
-        [Required(ErrorMessage = "Lagay mo yung password mo.")]
+        [Required(ErrorMessage = "Please enter your password.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = "";
 
@@ -52,7 +52,7 @@ public class LoginModel : PageModel
         if (!result.Succeeded)
         {
             // iisang message lang para di malaman ng iba kung may account ba yung email
-            ModelState.AddModelError(string.Empty, "Mali yung email o password.");
+            ModelState.AddModelError(string.Empty, "Incorrect email or password.");
             return Page();
         }
 
