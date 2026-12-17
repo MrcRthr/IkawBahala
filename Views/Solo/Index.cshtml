@@ -61,15 +61,11 @@
         </select>
     </div>
 
+    <partial name="_LocationPicker" />
+
     <input type="hidden" name="Lat" id="lat" value="@Model.Lat.ToString(CultureInfo.InvariantCulture)" />
     <input type="hidden" name="Lng" id="lng" value="@Model.Lng.ToString(CultureInfo.InvariantCulture)" />
 </form>
-
-<p id="location-status" class="text-muted small mt-2">
-    @(Model.Lat == FilterViewModel.DefaultLat && Model.Lng == FilterViewModel.DefaultLng
-        ? "Using PUP Sta. Mesa as your location."
-        : "Using your current location.")
-</p>
 
 @if (!Model.Places.Any())
 {
@@ -87,21 +83,11 @@ else
 @section Scripts {
     <script>
         const form = document.getElementById('filters');
-        const status = document.getElementById('location-status');
-        const params = new URLSearchParams(location.search);
 
         form.addEventListener('change', () => form.submit());
 
-        if (!params.has('Lat')) {
-            navigator.geolocation?.getCurrentPosition(
-                pos => {
-                    document.getElementById('lat').value = pos.coords.latitude;
-                    document.getElementById('lng').value = pos.coords.longitude;
-                    form.submit();
-                },
-                () => status.textContent = 'Location blocked, using PUP Sta. Mesa instead.'
-            );
-        }
+        // LOCATION: pag nagbago (PUP o device), i-refresh yung list
+        initLocationPicker(() => form.submit());
 
         document.getElementById('pick')?.addEventListener('click', () => {
             const cards = [...document.querySelectorAll('.place-card')];

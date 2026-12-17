@@ -167,3 +167,190 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// POP-UP NOTIFICATIONS (toast)
+// ikbToast("Saved!")  o  ikbToast("May mali", "error")
+// type: success, error, info. kusang nawawala after 4.5 seconds
+function ikbToast(message, type = "success") {
+  const box = document.getElementById("toasts");
+  if (!box) return;
+  const t = document.createElement("div");
+  t.className = `ikb-toast ikb-toast-${type}`;
+  t.setAttribute("role", type === "error" ? "alert" : "status");
+  const icon = document.createElement("span");
+  icon.className = "ikb-toast-icon";
+  icon.textContent = type === "error" ? "!" : type === "info" ? "i" : "✓";
+  const text = document.createElement("span");
+  text.className = "ikb-toast-text";
+  text.textContent = message;
+  t.append(icon, text);
+  box.append(t);
+  showToast(t);
+}
+
+// lagyan ng close button, tapos i-animate papasok at palabas
+function showToast(t) {
+  const x = document.createElement("button");
+  x.type = "button";
+  x.className = "ikb-toast-close";
+  x.setAttribute("aria-label", "Close");
+  x.textContent = "×";
+  t.append(x);
+
+  const hide = () => {
+    t.classList.add("ikb-toast-out");
+    setTimeout(() => t.remove(), 250);
+  };
+  x.addEventListener("click", hide);
+  requestAnimationFrame(() => t.classList.add("ikb-toast-in"));
+  setTimeout(hide, 4500);
+}
+
+// toast na lalabas sa SUSUNOD na page (hal. bago mag-redirect)
+function ikbToastNext(message, type = "info") {
+  sessionStorage.setItem("ikb-toast", JSON.stringify({ message, type }));
+}
+
+// CONFIRM POP-UP
+// kapalit ng confirm() ng browser. ikbConfirm("Sure?").then(ok => ...)
+// sa forms, lagyan lang ng data-confirm="Tanong?" tapos ito na bahala
+function ikbConfirm(message, okText = "Delete") {
+  return new Promise((resolve) => {
+    const back = document.createElement("div");
+    back.className = "ikb-modal-back";
+    back.innerHTML = `
+      <div class="ikb-modal" role="dialog" aria-modal="true">
+        <div class="ikb-modal-icon">?</div>
+        <p class="ikb-modal-text"></p>
+        <div class="ikb-modal-actions">
+          <button type="button" class="btn btn-outline-secondary" data-ok="0">Cancel</button>
+          <button type="button" class="btn btn-primary" data-ok="1"></button>
+        </div>
+      </div>`;
+    back.querySelector(".ikb-modal-text").textContent = message;
+    back.querySelector('[data-ok="1"]').textContent = okText;
+    document.body.append(back);
+    requestAnimationFrame(() => back.classList.add("show"));
+
+    const done = (ok) => {
+      back.classList.remove("show");
+      setTimeout(() => back.remove(), 200);
+      document.removeEventListener("keydown", esc);
+      resolve(ok);
+    };
+    const esc = (e) => e.key === "Escape" && done(false);
+    document.addEventListener("keydown", esc);
+    back.addEventListener("click", (e) => {
+      if (e.target === back) done(false);
+      else if (e.target.dataset.ok) done(e.target.dataset.ok === "1");
+    });
+    back.querySelector('[data-ok="0"]').focus();
+  });
+}
+
+// LOCATION PICKER
+// dalawang choice: PUP Sta. Mesa (default) o yung location ng device
+// natatandaan yung pinili (localStorage), pwedeng palitan kahit kailan
+// pag na-block yung location, balik sa PUP tapos may toast
+// onChange(isNew): tinatawag pag nagbago yung lat/lng (hal. para i-submit ulit yung solo filters)
+const PUP = { lat: 14.5986, lng: 121.0108 };
+
+function initLocationPicker(onChange) {
+  const picker = document.querySelector(".loc-picker");
+  if (!picker) return;
+  const lat = document.getElementById("lat");
+  const lng = document.getElementById("lng");
+  const status = document.getElementById("location-status");
+  const buttons = picker.querySelectorAll("[data-loc]");
+
+  const mark = (which, text) => {
+    buttons.forEach((b) => {
+      const on = b.dataset.loc === which;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    if (status) status.textContent = text;
+  };
+
+  const setCoords = (la, ln) => {
+    const changed = Math.abs(Number(lat.value) - la) > 0.0001 || Math.abs(Number(lng.value) - ln) > 0.0001;
+    lat.value = la;
+    lng.value = ln;
+    if (changed) onChange?.();
+  };
+
+  const usePup = (text = "Using PUP Sta. Mesa as the meeting point.") => {
+    localStorage.setItem("ikb-loc", "pup");
+    mark("pup", text);
+    setCoords(PUP.lat, PUP.lng);
+  };
+
+  const useMine = (fromClick) => {
+    if (!navigator.geolocation) {
+      usePup("Your browser can't share location, using PUP Sta. Mesa.");
+      return;
+    }
+    mark("me", "Getting your location…");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        localStorage.setItem("ikb-loc", "me");
+        mark("me", "Using your current location.");
+        setCoords(pos.coords.latitude, pos.coords.longitude);
+      },
+      () => {
+        usePup("Location blocked, using PUP Sta. Mesa instead.");
+        // pag pinindot mismo ng user, sabihan kung paano i-allow
+        if (fromClick) ikbToast("Location is blocked. Allow it in your browser's site settings, then try again.", "error");
+      },
+      { timeout: 10000 }
+    );
+  };
+
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => (b.dataset.loc === "me" ? useMine(true) : usePup()))
+  );
+
+  // SIMULA: yung huling pinili; first time, susubukan muna yung location ng device
+  const saved = localStorage.getItem("ikb-loc") || "me";
+  const atPup = Math.abs(Number(lat.value) - PUP.lat) < 0.0001 && Math.abs(Number(lng.value) - PUP.lng) < 0.0001;
+  if (saved === "pup") usePup();
+  else if (!atPup) mark("me", "Using your current location.");
+  else useMine(false);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // toasts galing sa server (TempData), kahit saan naka-render, ilipat sa taas
+  const box = document.getElementById("toasts");
+  document.querySelectorAll(".ikb-toast").forEach((t) => {
+    if (box && t.parentElement !== box) box.append(t);
+    showToast(t);
+  });
+
+  // toast na iniwan ng nakaraang page
+  const next = sessionStorage.getItem("ikb-toast");
+  if (next) {
+    sessionStorage.removeItem("ikb-toast");
+    const { message, type } = JSON.parse(next);
+    ikbToast(message, type);
+  }
+
+  // forms na may data-confirm, tanungin muna
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!form.dataset.confirm || form.dataset.confirmed) return;
+    e.preventDefault();
+    ikbConfirm(form.dataset.confirm, form.dataset.confirmOk || "Delete").then((ok) => {
+      if (!ok) return;
+      form.dataset.confirmed = "1";
+      form.requestSubmit ? form.requestSubmit() : form.submit();
+    });
+  });
+
+  // pag pumindot ng link sa mobile menu, isara na yung menu
+  document.querySelectorAll(".ikb-nav .navbar-collapse .nav-link").forEach((a) =>
+    a.addEventListener("click", () => {
+      const menu = document.querySelector(".ikb-nav .navbar-collapse.show");
+      if (menu && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    })
+  );
+});

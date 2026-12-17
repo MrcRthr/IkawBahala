@@ -37,7 +37,8 @@ connection.on('ResultReady', () => go('Result'));
 
 // binura ng host yung room, balik sa My rooms
 const roomGone = () => {
-    alert('The host deleted this room.');
+    // toast sa My rooms page (kapalit ng lumang alert box)
+    ikbToastNext('The host deleted this room.', 'error');
     location.href = '/Room/Mine';
 };
 connection.on('RoomDeleted', roomGone);

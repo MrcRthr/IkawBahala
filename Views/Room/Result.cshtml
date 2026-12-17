@@ -9,30 +9,47 @@
     string MapsUrl(Venue v) => $"https://www.google.com/maps/search/?api=1&query={v.Lat},{v.Lng}";
 }
 
+<section class="result-page">
 @if (room.Status == RoomStatus.Matched && room.MatchedVenue != null)
 {
     var v = room.MatchedVenue;
 
-    <h1>It's a match!</h1>
-    <div class="place-card match-card">
+    <div class="result-hero">
+        <div class="result-burst" aria-hidden="true">🎉</div>
+        <h1>It's a match!</h1>
+        <p>Everyone in room <strong>@room.Code</strong> liked this place. See you there!</p>
+    </div>
+
+    <article class="place-card match-card">
         <img src="@v.PhotoUrl" alt="@v.Name" />
         <div class="place-body">
             <h2>@v.Name</h2>
-            <p class="place-meta">@v.Category.DisplayName() · @(new string('₱', v.PriceTier))</p>
-            @if (!string.IsNullOrWhiteSpace(v.Description)) { <p>@v.Description</p> }
+            <p class="place-meta">
+                <img class="cat-icon" src="~/images/icons/@(v.Category.DisplayName().Replace(" ", "").ToLowerInvariant()).png" alt="" />@v.Category.DisplayName() · @(new string('₱', v.PriceTier))
+            </p>
+            @if (!string.IsNullOrWhiteSpace(v.Description)) { <p class="match-desc">@v.Description</p> }
             <p class="place-address">@v.Address</p>
-            <a class="btn btn-primary" href="@MapsUrl(v)" target="_blank" rel="noopener">Open in Google Maps</a>
-            <a class="btn btn-outline-secondary" href="@v.WebpageUrl" target="_blank" rel="noopener">Webpage</a>
+            <div class="match-links">
+                <a class="match-link" href="@MapsUrl(v)" target="_blank" rel="noopener">
+                    <img src="~/images/icons/see-location.png" alt="" /> Directions
+                </a>
+                <a class="match-link" href="@v.WebpageUrl" target="_blank" rel="noopener">
+                    <img src="~/images/icons/see-website.png" alt="" /> Webpage
+                </a>
+            </div>
         </div>
-    </div>
+    </article>
 }
 else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) && Model.Tied.Any())
 {
     var minKm = Model.Tied.Min(t => t.DistanceKm);
     var minPrice = Model.Tied.Min(t => t.Venue.PriceTier);
 
-    <h1>It's a tie!</h1>
-    <p>These places got the same number of likes. Compare them:</p>
+    <div class="result-hero">
+        <div class="result-burst" aria-hidden="true">⚖️</div>
+        <h1>It's a tie!</h1>
+        <p>These places got the same number of likes. Compare them:</p>
+    </div>
 
     <div class="table-responsive">
     <table id="compare" class="table">
@@ -59,8 +76,10 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
 
     @if (room.Status == RoomStatus.TieEnded)
     {
-        <h2>Kayo na bahala!</h2>
-        <p>Voting is over. Choose together from these places.</p>
+        <div class="result-hero result-hero-small">
+            <h2>Kayo na bahala!</h2>
+            <p>Voting is over. Choose together from these places.</p>
+        </div>
     }
     else if (Model.IsHost)
     {
@@ -77,16 +96,23 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     }
     else
     {
-        <p>Waiting for the host to choose: vote again or stop here…</p>
+        <p class="result-wait">Waiting for the host to choose: vote again or stop here…</p>
     }
 }
 else
 {
-    <h1>No match</h1>
-    <p>No one agreed on a place. Try a new room with wider filters.</p>
+    <div class="result-hero">
+        <div class="result-burst" aria-hidden="true">🤷</div>
+        <h1>No match</h1>
+        <p>No one agreed on a place. Try a new room with wider filters.</p>
+    </div>
 }
 
-<p class="mt-4"><a asp-action="Create">New room</a> · <a asp-controller="Home" asp-action="Index">Home</a></p>
+<div class="result-nav">
+    <a asp-action="Create" class="btn btn-primary"><img src="~/images/icons/create.png" alt="" /> New room</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary"><img src="~/images/icons/home.png" alt="" /> Home</a>
+</div>
+</section>
 
 @section Scripts {
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
