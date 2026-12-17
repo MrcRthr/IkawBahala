@@ -2,18 +2,13 @@
 @model SoloViewModel
 @{
     // SOLO LIST
-    // filters sa taas, tapos lahat ng pasok na place, pinakamalapit una
     // KEEP itong mga id: filters, lat, lng, location-status, pick, picked
     ViewData["Title"] = "Solo mode";
 
-    // CATEGORY DROPDOWN (may icons)
-    // galing pa rin sa Category enum, "Any" = walang value
     var catItems = Html.GetEnumSelectList<Category>().ToList();
     var catValue = ((int?)Model.Category)?.ToString() ?? "";
     var catLabel = catItems.FirstOrDefault(i => i.Value == catValue)?.Text ?? "Any";
 
-    // BUDGET DROPDOWN
-    // (value, label) - palitan dito kung magbabago yung presyo
     var budgetItems = new List<(string Value, string Label)>
     {
         ("1", "₱ (under ₱150)"),
@@ -27,49 +22,113 @@
 }
 
 <style>
+    .solo-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    .solo-header h1 {
+        margin: 0;
+    }
+
     .cat-dropdown { position: relative; width: 100%; }
 
     .cat-selected {
         width: 100%;
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 10px 14px;
-        background: #fdd5c2;
-        border: 0;
-        border-bottom: 2px solid #6b1a1a;
-        color: #7a0f0f;
-        font: inherit; font-size: 1.4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.55rem 0.9rem;
+        background: #fff;
+        border: 2px solid rgba(105, 21, 21, 0.22);
+        border-radius: 14px;
+        color: #691515;
+        font: inherit;
+        font-size: 1.05rem;
         cursor: pointer;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cat-selected:hover {
+        border-color: #b23948;
     }
     .cat-selected:focus { outline: none; }
-    .cat-selected:focus-visible { outline: 2px solid #8b0000; outline-offset: 2px; }
+    .cat-selected:focus-visible {
+        border-color: #b23948;
+        box-shadow: 0 0 0 0.2rem rgba(178, 57, 72, 0.2);
+    }
 
     .cat-list {
-        position: absolute; top: 105%; left: 0; right: 0; z-index: 20;
-        margin: 0; padding: 10px;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        z-index: 30;
+        margin: 0;
+        padding: 0.4rem;
         list-style: none;
-        background: #d9d9d9;
-        border: 3px solid #8b0000;
-        border-radius: 18px;
-        display: grid; gap: 8px;
+        background: #fff9f5;
+        border: 2px solid rgba(105, 21, 21, 0.2);
+        border-radius: 16px;
+        box-shadow: 0 12px 28px rgba(105, 21, 21, 0.16);
+        display: grid;
+        gap: 0.2rem;
     }
     .cat-list[hidden] { display: none; }
 
     .cat-list li {
-        display: flex; align-items: center; gap: 14px;
-        padding: 6px 12px;
-        background: #d4b5b5;
-        border: 2px solid #777;
-        border-radius: 8px;
-        color: #7a0f0f;
-        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 0.75rem;
+        background: transparent;
+        border: none;
+        border-radius: 10px;
+        color: #691515;
+        font-size: 0.98rem;
         cursor: pointer;
+        transition: background-color 0.15s ease;
     }
-    .cat-list li img { width: 44px; height: 44px; object-fit: contain; }
-    .cat-list li:hover,
-    .cat-list li.active { background: #d98c8c; border-color: #000; }
+    .cat-list li img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+    }
+    .cat-list li:hover {
+        background: #fcd9c4;
+    }
+    .cat-list li.active {
+        background: #f59797;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    /* 2-column filters (wala nang Filter button) */
+    .filters {
+        grid-template-columns: 1fr 1fr !important;
+    }
+    @@media (max-width: 575.98px) {
+        .filters {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    #picked {
+        margin: 0.5rem 0 0;
+        font-weight: 600;
+        color: #b23948;
+    }
 </style>
 
-<h1>Solo mode</h1>
+<div class="solo-header">
+    <h1>Solo mode</h1>
+    @if (Model.Places.Any())
+    {
+        <button id="pick" type="button" class="btn btn-primary pick-btn">Ikaw Bahala!</button>
+    }
+</div>
 
 <form id="filters" class="filters" asp-action="Index" method="get">
     <div>
@@ -86,7 +145,6 @@
                 </li>
                 @foreach (var item in catItems)
                 {
-                    // filename galing sa enum name: FastFood -> fastfood.png
                     var icon = item.Text.Replace(" ", "").ToLowerInvariant() + ".png";
                     <li role="option" data-value="@item.Value" class="@(item.Value == catValue ? "active" : "")">
                         <img src="~/images/icons/@icon" alt="">
@@ -120,15 +178,11 @@
         </div>
     </div>
 
-    @{
-        // invariant culture para tuldok lagi yung decimal, ganun kasi binabasa ng query string
-    }
     <input type="hidden" name="Lat" id="lat" value="@Model.Lat.ToString(CultureInfo.InvariantCulture)" />
     <input type="hidden" name="Lng" id="lng" value="@Model.Lng.ToString(CultureInfo.InvariantCulture)" />
-
-    <button type="submit" class="btn btn-outline-primary">Filter</button>
 </form>
-<p id="location-status" class="text-muted small">
+
+<p id="location-status" class="text-muted small mt-2">
     @(Model.Lat == FilterViewModel.DefaultLat && Model.Lng == FilterViewModel.DefaultLng
         ? "Using PUP Sta. Mesa as your location."
         : "Using your current location.")
@@ -140,10 +194,7 @@
 }
 else
 {
-    <div>
-        <button id="pick" type="button" class="btn btn-primary pick-btn">Ikaw Bahala!</button>
-        <p id="picked"></p>
-    </div>
+    <p id="picked"></p>
 
     <div class="place-list">
         @foreach (var p in Model.Places) { <partial name="_PlaceCard" model="p" /> }
@@ -156,8 +207,6 @@ else
         const status = document.getElementById('location-status');
         const params = new URLSearchParams(location.search);
 
-        // CUSTOM DROPDOWNS (Category at Budget)
-        // bukas/sara ng list, pili ng item, tapos update ng hidden input
         const dropdowns = document.querySelectorAll('.cat-dropdown');
 
         dropdowns.forEach(dd => {
@@ -167,7 +216,6 @@ else
 
             btn.addEventListener('click', () => {
                 const opening = list.hidden;
-                // isara muna lahat ng iba
                 dropdowns.forEach(o => o.querySelector('.cat-list').hidden = true);
                 list.hidden = !opening;
                 btn.setAttribute('aria-expanded', opening);
@@ -180,26 +228,19 @@ else
                     dd.querySelector('.cat-selected-text').textContent = li.querySelector('span').textContent;
                     input.value = li.dataset.value;
                     list.hidden = true;
-                    // para ma-trigger yung auto-reload sa FILTERS sa baba
                     input.dispatchEvent(new Event('change', { bubbles: true }));
                 });
             });
         });
 
-        // sara lahat pag nag-click sa labas
         document.addEventListener('click', e => {
             dropdowns.forEach(dd => {
                 if (!dd.contains(e.target)) dd.querySelector('.cat-list').hidden = true;
             });
         });
 
-        // FILTERS
-        // pag pinalitan yung category o budget, i-reload agad yung list
         form.addEventListener('change', () => form.submit());
 
-        // LOCATION
-        // unang bukas lang (wala pang Lat sa url) hihingin yung location, tapos i-reload para ma-sort by layo
-        // pag na-block, PUP pa rin (default sa model)
         if (!params.has('Lat')) {
             navigator.geolocation?.getCurrentPosition(
                 pos => {
@@ -211,15 +252,12 @@ else
             );
         }
 
-        // IKAW BAHALA
-        // random na pipili sa mga place na nasa list ngayon, tapos i-scroll papunta doon
         document.getElementById('pick')?.addEventListener('click', () => {
             const cards = [...document.querySelectorAll('.place-card')];
             cards.forEach(c => c.classList.remove('picked'));
             const c = cards[Math.floor(Math.random() * cards.length)];
             c.classList.add('picked');
             c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
             document.getElementById('picked').textContent = `Punta tayo sa ${c.dataset.name}!`;
         });
     </script>
