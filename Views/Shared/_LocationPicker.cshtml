@@ -1,0 +1,18 @@
+@{
+    // LOCATION PICKER
+    // PUP Sta. Mesa o yung location ng device, pwedeng palitan kahit kailan
+    // yung JS nasa site.js (initLocationPicker), yung lat/lng hidden inputs nasa form mismo
+    // KEEP itong id: location-status
+}
+<div class="loc-picker-wrap">
+    <span class="loc-label">Starting point</span>
+    <div class="loc-picker" role="group" aria-label="Starting point">
+        <button type="button" class="loc-btn" data-loc="pup" aria-pressed="false">
+            <img src="~/images/icons/location-sta-mesa.png" alt="" /> PUP Sta. Mesa
+        </button>
+        <button type="button" class="loc-btn" data-loc="me" aria-pressed="false">
+            <span aria-hidden="true">🧭</span> My location
+        </button>
+    </div>
+    <p id="location-status" class="loc-status" aria-live="polite">Using PUP Sta. Mesa as the meeting point.</p>
+</div>

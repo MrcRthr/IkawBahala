@@ -83,7 +83,7 @@
 
                 <input type="hidden" asp-for="Lat" id="lat" />
                 <input type="hidden" asp-for="Lng" id="lng" />
-                <p id="location-status" class="join-code-hint">Using PUP Sta. Mesa as the meeting point.</p>
+                <partial name="_LocationPicker" />
                 <p class="join-code-hint">Group size includes you. A 6-character code will be generated automatically.</p>
             </div>
 
@@ -98,15 +98,7 @@
     <partial name="_ValidationScriptsPartial" />
     <script>
         // LOCATION
-        // location ng host yung gagamitin ng buong room, pag na-block, PUP pa rin (default sa model)
-        const status = document.getElementById('location-status');
-        navigator.geolocation?.getCurrentPosition(
-            pos => {
-                document.getElementById('lat').value = pos.coords.latitude;
-                document.getElementById('lng').value = pos.coords.longitude;
-                status.textContent = 'Using your current location as the meeting point.';
-            },
-            () => status.textContent = 'Location blocked, using PUP Sta. Mesa instead.'
-        );
+        // location ng host yung gagamitin ng buong room (PUP o device, pwedeng palitan)
+        initLocationPicker();
     </script>
 }

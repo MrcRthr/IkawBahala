@@ -11,14 +11,6 @@
     <a asp-action="Create" class="btn btn-primary">+ Add place</a>
 </div>
 
-@if (TempData["Message"] is string msg)
-{
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        @msg
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
-
 <form asp-action="Index" method="get" class="venue-toolbar">
     <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search name or address" aria-label="Search" />
     <select name="category" class="form-select" data-icons="category" aria-label="Category">

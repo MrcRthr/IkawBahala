@@ -9,7 +9,12 @@
 }
 
 <h3>@ViewData["Title"]</h3>
-<partial name="_StatusMessage" for="StatusMessage" />
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    // lalabas 'to bilang toast (inililipat ng site.js sa taas)
+    var isError = Model.StatusMessage.StartsWith("Error");
+    <div class="ikb-toast @(isError ? "ikb-toast-error" : "ikb-toast-success")" role="status"><span class="ikb-toast-icon">@(isError ? "!" : "✓")</span><span class="ikb-toast-text">@Model.StatusMessage</span></div>
+}
 
 <form method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>

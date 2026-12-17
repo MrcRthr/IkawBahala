@@ -18,7 +18,6 @@
 </div>
 
 <p><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</p>
-@if (TempData["Error"] != null) { <p class="text-danger">@TempData["Error"]</p> }
 
 <ul id="members" class="member-list">
     @foreach (var m in Model.Members)
