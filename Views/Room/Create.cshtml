@@ -1,5 +1,9 @@
+@model CreateRoomViewModel
 @{
-    ViewData["Title"] = "Create a Room";
+    // CREATE ROOM
+    // parehong filters sa solo plus distance tsaka group size
+    // KEEP itong mga id: lat, lng, location-status
+    ViewData["Title"] = "Create a room";
 }
 
 <section class="join-room-wrapper">
@@ -8,19 +12,45 @@
         <p class="join-sub">Set up a hangout room, share the code with your friends, and start swiping!</p>
 
         <form asp-controller="Room" asp-action="Create" method="post" id="createRoomForm">
-            @Html.AntiForgeryToken()
+            <div class="join-code-box room-filters">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
 
-            <div class="join-code-box">
-                <label class="join-code-label" for="roomName">Room name</label>
-                <input type="text"
-                       id="roomName"
-                       name="name"
-                       class="form-control mb-2"
-                       placeholder="e.g. Friday Barkada Dinner"
-                       autocomplete="off" />
+                <div class="mb-3">
+                    <label asp-for="Category" class="join-code-label">Category</label>
+                    <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select">
+                        <option value="">Any</option>
+                    </select>
+                </div>
 
-                <p class="join-code-hint">A 6-character code will be generated automatically</p>
-                <div asp-validation-summary="All" class="text-danger small mt-1"></div>
+                <div class="mb-3">
+                    <label asp-for="MaxPriceTier" class="join-code-label">Budget</label>
+                    <select asp-for="MaxPriceTier" class="form-select">
+                        <option value="1">₱ (under ₱150)</option>
+                        <option value="2">₱₱ (up to ₱350)</option>
+                        <option value="3">₱₱₱ (any price)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RadiusKm" class="join-code-label">Distance</label>
+                    <select asp-for="RadiusKm" class="form-select">
+                        <option value="1">Within 1 km</option>
+                        <option value="3">Within 3 km</option>
+                        <option value="5">Within 5 km</option>
+                        <option value="10">Within 10 km</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label asp-for="MaxMembers" class="join-code-label"></label>
+                    <select asp-for="MaxMembers" asp-items="@(new SelectList(Enumerable.Range(2, 9)))" class="form-select"></select>
+                    <span asp-validation-for="MaxMembers" class="text-danger small"></span>
+                </div>
+
+                <input type="hidden" asp-for="Lat" id="lat" />
+                <input type="hidden" asp-for="Lng" id="lng" />
+                <p id="location-status" class="join-code-hint">Using PUP Sta. Mesa as the meeting point.</p>
+                <p class="join-code-hint">A 6-character code will be generated automatically.</p>
             </div>
 
             <button type="submit" class="join-submit-btn">
@@ -51,3 +81,20 @@
         </p>
     </div>
 </section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // LOCATION
+        // location ng host yung gagamitin ng buong room, pag na-block, PUP pa rin (default sa model)
+        const status = document.getElementById('location-status');
+        navigator.geolocation?.getCurrentPosition(
+            pos => {
+                document.getElementById('lat').value = pos.coords.latitude;
+                document.getElementById('lng').value = pos.coords.longitude;
+                status.textContent = 'Using your current location as the meeting point.';
+            },
+            () => status.textContent = 'Location blocked, using PUP Sta. Mesa instead.'
+        );
+    </script>
+}
