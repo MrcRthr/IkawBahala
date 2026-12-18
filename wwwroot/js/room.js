@@ -62,11 +62,25 @@ connection.on('ResultReady', () => go('Result'));
 
 // nawala yung room: binura ng host, o nag-expire (walang nag-join sa loob ng 5 minutes)
 // toast sa susunod na page (kapalit ng lumang alert box)
+// pag ikaw mismo yung pumindot ng Leave (na-confirm na), huwag nang pansinin yung messages ng room
+// kasi aalis ka na rin, baka ma-reload pa yung lobby tapos ma-join ka ulit
+const leaving = () => !!document.querySelector('.lobby-leave[data-confirmed]');
+
 const roomGone = (message = 'This room is no longer available.') => {
+    if (leaving()) return;
     ikbToastNext(message, 'error');
     location.href = '/Room/Mine';
 };
-connection.on('RoomDeleted', () => roomGone('The host deleted this room.'));
+// may kasamang message pag umalis yung host sa lobby (Leave), wala pag dinelete sa My rooms
+connection.on('RoomDeleted', message => roomGone(message || 'The host deleted this room.'));
+
+// MAY UMALIS SA LOBBY
+// i-reload yung lobby para tama ulit yung listahan, bilang, tsaka countdown (pag mag-isa na ulit)
+connection.on('MemberLeft', name => {
+    if (!document.getElementById('members') || leaving()) return;
+    ikbToastNext(`${name || 'Someone'} left the room.`, 'info');
+    location.reload();
+});
 const EXPIRED_MSG = 'Room closed: nobody joined within 5 minutes.';
 connection.on('RoomExpired', () => roomGone(EXPIRED_MSG));
 

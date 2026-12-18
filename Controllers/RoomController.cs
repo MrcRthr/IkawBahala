@@ -401,7 +401,7 @@ public class RoomController : Controller
         {
             _db.Rooms.Remove(room);
             await _db.SaveChangesAsync();
-            await _hub.Clients.Group(code).SendAsync("RoomDeleted");
+            await _hub.Clients.Group(code).SendAsync("RoomDeleted", "The host left, so the room was closed.");
             TempData["Message"] = "You left, so the room was closed.";
         }
         else if (room.Status == RoomStatus.Lobby)
@@ -411,7 +411,9 @@ public class RoomController : Controller
             {
                 _db.RoomMembers.Remove(me);
                 await _db.SaveChangesAsync();
-                await _hub.Clients.Group(code).SendAsync("MemberLeft");
+                // pangalan para masabi sa iba kung sino yung umalis
+                var name = (await _users.GetUserAsync(User))?.DisplayName ?? "Someone";
+                await _hub.Clients.Group(code).SendAsync("MemberLeft", name);
             }
         }
 
