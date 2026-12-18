@@ -15,7 +15,11 @@
     var v = room.MatchedVenue;
 
     <div class="result-hero">
-        <div class="result-burst" aria-hidden="true">🎉</div>
+        <div class="match-doodle" aria-hidden="true">
+            <img src="~/images/doodles/instantmatch.jpg" alt="" />
+            <img class="md-spark md-left" src="~/images/doodles/Strawberry.png" alt="" />
+            <img class="md-spark md-right" src="~/images/doodles/Cake.png" alt="" />
+        </div>
         <h1>It's a match!</h1>
         <p>Everyone in room <strong>@room.Code</strong> liked this place. See you there!</p>
     </div>
@@ -31,10 +35,12 @@
             <p class="place-address">@v.Address</p>
             <div class="match-links">
                 <a class="match-link" href="@MapsUrl(v)" target="_blank" rel="noopener">
-                    <img src="~/images/icons/see-location.png" alt="" /> Directions
+                    <span>Location:</span>
+                    <img src="~/images/icons/see-location.png" alt="" />
                 </a>
                 <a class="match-link" href="@v.WebpageUrl" target="_blank" rel="noopener">
-                    <img src="~/images/icons/see-website.png" alt="" /> Webpage
+                    <span>Webpage:</span>
+                    <img src="~/images/doodles/webpage.png" alt="" data-fallback-src="/images/icons/see-website.png" />
                 </a>
             </div>
         </div>
@@ -46,7 +52,11 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     var minPrice = Model.Tied.Min(t => t.Venue.PriceTier);
 
     <div class="result-hero">
-        <div class="result-burst" aria-hidden="true">⚖️</div>
+        <div class="match-doodle" aria-hidden="true">
+            <img src="~/images/doodles/cards.png" alt="" />
+            <img class="md-spark md-left" src="~/images/doodles/Strawberry.png" alt="" />
+            <img class="md-spark md-right" src="~/images/doodles/Cake.png" alt="" />
+        </div>
         <h1>It's a tie!</h1>
         <p>These places got the same number of likes. Compare them:</p>
     </div>
@@ -111,16 +121,16 @@ else
         <h1>No match this time</h1>
         <p class="nomatch-sub">Nobody liked the same place this round. It happens! Here are some ideas:</p>
         <ul class="nomatch-tips">
-            <li>📍 Try a bigger distance</li>
-            <li>💸 Raise the budget</li>
-            <li>🔀 Pick another category</li>
+            <li><img class="nm-tip-icon" src="~/images/doodles/mylocation.png" alt="" />Try a bigger distance</li>
+            <li><img class="nm-tip-icon" src="~/images/icons/price-50-100.png" alt="" />Raise the budget</li>
+            <li><span class="nm-tip-pair"><img src="~/images/icons/cafe.png" alt="" /><img src="~/images/icons/activities.png" alt="" /></span>Pick another category</li>
         </ul>
 
         @if (Model.IsHost)
         {
             <form asp-action="TryAgain" method="post" class="nomatch-try">
                 <input type="hidden" name="code" value="@room.Code" />
-                <button type="submit" class="pick-btn">🔄 Try again</button>
+                <button type="submit" class="pick-btn"><img class="btn-dice nm-try-dice" src="~/images/doodles/dice.png" alt="" /> Try again</button>
             </form>
             <p class="result-wait mt-2">Everyone swipes again on all the places, in a new order.</p>
         }
