@@ -1,16 +1,14 @@
 @model List<Venue>
 @{
     // GROUP SWIPE
-    // TASK: i-style base sa design
     // bawat swipe sine-send sa server, pag ubos na yung deck maghihintay sa iba
     // KEEP itong mga id: deck, like, pass, waiting, revote-banner
     ViewData["Title"] = "Swipe";
     var round = (int)ViewBag.Round;
-}
-
-@if (round > 1)
-{
-    <p id="revote-banner" class="alert alert-warning">Tie-breaker round @round: swipe again on the tied places.</p>
+    var tieBreaker = (bool)ViewBag.TieBreaker;
+    var total = (int)ViewBag.Total;
+    var done = (int)ViewBag.Done;
+    var people = (List<RoomPerson>)ViewBag.People;
 }
 
 @{
@@ -19,20 +17,66 @@
 @Html.AntiForgeryToken()
 
 <div class="swipe-area">
+    <div class="swipe-top">
+        <span class="swipe-chip">Room <strong>@ViewBag.Code</strong></span>
+        <span class="swipe-chip @(round > 1 ? "swipe-chip-hot" : "")">
+            @(round == 1 ? "Round 1" : tieBreaker ? $"Tie-breaker · round {round}" : $"Try again · round {round}")
+        </span>
+    </div>
+
+    @if (round > 1)
+    {
+        <p id="revote-banner" class="swipe-banner">
+            @(tieBreaker ? "Swipe again on the tied places only." : "New round! Swipe again on all the places.")
+        </p>
+    }
+
+    <div class="swipe-progress" aria-hidden="true">
+        <div class="swipe-progress-bar"><span id="progress-fill" style="width: @(total == 0 ? 0 : done * 100 / total)%"></span></div>
+        <span class="swipe-progress-text"><span id="progress-count">@done</span> / @total</span>
+    </div>
+
     <div id="deck">
         @foreach (var v in Model) { <partial name="_SwipeCard" model="v" /> }
     </div>
+
     <div class="swipe-actions">
-        <button id="pass" type="button" class="swipe-btn swipe-btn-pass" aria-label="Pass">✕</button>
-        <button id="like" type="button" class="swipe-btn swipe-btn-like" aria-label="Like">♥</button>
+        <div class="swipe-action">
+            <button id="pass" type="button" class="swipe-btn swipe-btn-pass" aria-label="Pass">✕</button>
+            <span>Pass</span>
+        </div>
+        <div class="swipe-action">
+            <button id="like" type="button" class="swipe-btn swipe-btn-like" aria-label="Like">♥</button>
+            <span>Like</span>
+        </div>
     </div>
-    <p id="waiting" class="swipe-waiting" hidden>You're done! Waiting for the others…</p>
+    <p class="swipe-hint">Drag the card, tap the buttons, or use the ← → keys.</p>
+
+    <div id="waiting" class="swipe-waiting" hidden>
+        <div class="waiting-icon" aria-hidden="true">⏳</div>
+        <h2>You're done!</h2>
+        <p>Waiting for the others… <span id="waiting-count"></span></p>
+        <ul class="avatar-list waiting-people">
+            @foreach (var p in people)
+            {
+                <li class="person member @(p.Finished ? "person-done" : "")" data-member="@p.Id">
+                    <span class="avatar avatar-c@(Avatar.ColorIndex(p.Name))">
+                        @Avatar.Initials(p.Name)
+                        @if (p.IsHost) { <span class="avatar-crown" title="Host">👑</span> }
+                        <span class="avatar-check" aria-label="Done">✓</span>
+                    </span>
+                    <span class="member-name">@p.Name</span>
+                    <span class="person-state"></span>
+                </li>
+            }
+        </ul>
+    </div>
 </div>
 
 @section Scripts {
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
     <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
-    <script src="~/js/room.js"></script>
+    <script src="~/js/room.js" asp-append-version="true"></script>
     <script src="~/js/swipe.js" asp-append-version="true"></script>
     <script>
         const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
@@ -65,16 +109,43 @@
 
         // VOTE
         // bawat swipe, sine-send agad, pag may match na punta sa result
-        window.onVote = (venueId, liked) => send(async () => {
-            const data = await post('/Room/Vote', { code: ROOM_CODE, venueId: Number(venueId), liked });
-            if (data?.ready) go('Result');
+        // PROGRESS BAR
+        const total = @total;
+        let swiped = @done;
+        const progress = () => {
+            document.getElementById('progress-count').textContent = swiped;
+            document.getElementById('progress-fill').style.width = (total ? swiped * 100 / total : 0) + '%';
+        };
+
+        // KEYBOARD: kaliwa = pass, kanan = like
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') document.getElementById('pass')?.click();
+            if (e.key === 'ArrowRight') document.getElementById('like')?.click();
         });
+
+        // WAITING SCREEN: ilan pa yung nagswi-swipe
+        window.onMemberFinished = () => {
+            const left = document.querySelectorAll('.person:not(.person-done)').length;
+            document.getElementById('waiting-count').textContent = left ? `(${left} still swiping)` : '';
+        };
+
+        window.onVote = (venueId, liked) => {
+            swiped = Math.min(total, swiped + 1);
+            progress();
+            send(async () => {
+                const data = await post('/Room/Vote', { code: ROOM_CODE, venueId: Number(venueId), liked });
+                if (data?.ready) go('Result');
+            });
+        };
 
         // END OF DECK
         // tapos na 'tong tao, hintayin yung iba (room.js na ang maglilipat pag ready na)
         window.onDeckEnd = () => {
             document.getElementById('deck').hidden = true;
             document.getElementById('waiting').hidden = false;
+            document.querySelector('.swipe-actions').hidden = true;
+            document.querySelector('.swipe-hint').hidden = true;
+            window.onMemberFinished();
             send(async () => {
                 const data = await post(`/Room/Finish?code=${encodeURIComponent(ROOM_CODE)}`);
                 if (data?.ready) go('Result');

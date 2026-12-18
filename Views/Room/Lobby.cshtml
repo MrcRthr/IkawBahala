@@ -1,48 +1,76 @@
 @model Room
 @{
     // LOBBY
-    // TASK: i-style base sa design
-    // sino na yung nandito, invite link, tsaka start button (host lang)
+    // room code + share link, profile ng bawat pumasok (may bakanteng slot habang hinihintay yung iba)
     // KEEP itong mga id: members, member-count, invite-link, copy-invite (live 'tong ina-update ng room.js)
     ViewData["Title"] = "Lobby";
     var isHost = (bool)ViewBag.IsHost;
     var inviteUrl = Url.Action("Join", "Room", new { code = Model.Code }, Context.Request.Scheme);
+    var empty = Math.Max(0, Model.MaxMembers - Model.Members.Count);
 }
 
-<p class="text-muted mb-1">Room code</p>
-<h1 class="room-code">@Model.Code</h1>
+<section class="lobby">
+    <div class="lobby-card lobby-share">
+        <p class="lobby-label">Room code</p>
+        <div class="room-code-tiles" aria-label="Room code @Model.Code">
+            @foreach (var ch in Model.Code) { <span>@ch</span> }
+        </div>
 
-<div class="mb-3 room-form">
-    <input id="invite-link" class="form-control" value="@inviteUrl" readonly />
-    <button id="copy-invite" type="button" class="btn btn-outline-primary mt-2">Copy invite link</button>
-</div>
+        <p class="lobby-label mt-3">Invite link</p>
+        <p class="lobby-hint">Anyone who opens this link joins the room right away.</p>
+        <div class="invite-row">
+            <input id="invite-link" class="form-control" value="@inviteUrl" readonly aria-label="Invite link" />
+            <button id="copy-invite" type="button" class="btn btn-primary">Copy link</button>
+            <button id="share-invite" type="button" class="btn btn-outline-secondary" hidden>Share</button>
+        </div>
+    </div>
 
-<p><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</p>
+    <div class="lobby-card">
+        <div class="lobby-head">
+            <h2>Who's here</h2>
+            <span class="lobby-count"><span id="member-count">@Model.Members.Count</span> / @Model.MaxMembers joined</span>
+        </div>
 
-<ul id="members" class="member-list">
-    @foreach (var m in Model.Members)
-    {
-        <li>@m.User.DisplayName@(m.UserId == Model.HostId ? " (host)" : "")</li>
-    }
-</ul>
+        <ul id="members" class="avatar-list">
+            @foreach (var m in Model.Members)
+            {
+                var name = m.User.DisplayName;
+                <li class="member">
+                    <span class="avatar avatar-c@(Avatar.ColorIndex(name))">
+                        @Avatar.Initials(name)
+                        @if (m.UserId == Model.HostId) { <span class="avatar-crown" title="Host">👑</span> }
+                    </span>
+                    <span class="member-name">@name</span>
+                </li>
+            }
+            @for (var i = 0; i < empty; i++)
+            {
+                <li class="member member-empty" aria-hidden="true">
+                    <span class="avatar avatar-waiting"><span class="dots"><i></i><i></i><i></i></span></span>
+                    <span class="member-name">Waiting…</span>
+                </li>
+            }
+        </ul>
 
-@if (isHost)
-{
-    <form asp-action="Start" method="post" class="lobby-start">
-        <input type="hidden" name="code" value="@Model.Code" />
-        <button type="submit" class="btn btn-primary">Start swiping</button>
-    </form>
-    <p class="text-muted mt-2">You can start even if the room isn't full, as long as there are at least 2 of you.</p>
-}
-else
-{
-    <p>Waiting for the host to start…</p>
-}
+        @if (isHost)
+        {
+            <form asp-action="Start" method="post" class="lobby-start">
+                <input type="hidden" name="code" value="@Model.Code" />
+                <button type="submit" class="btn btn-primary btn-lg">Start swiping →</button>
+            </form>
+            <p class="lobby-hint text-center mt-2">You can start even if the room isn't full, as long as there are at least 2 of you.</p>
+        }
+        else
+        {
+            <p class="lobby-wait">Waiting for the host to start<span class="dots"><i></i><i></i><i></i></span></p>
+        }
+    </div>
+</section>
 
 @section Scripts {
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
     <script>const ROOM_CODE = '@ViewBag.Code'; const ROOM_STATE = '@ViewBag.State';</script>
-    <script src="~/js/room.js"></script>
+    <script src="~/js/room.js" asp-append-version="true"></script>
     <script>
         // COPY INVITE LINK
         // pag walang clipboard (hal. http sa phone), i-select na lang yung link para ma-copy ng kamay
@@ -51,12 +79,19 @@ else
         btn.addEventListener('click', async () => {
             try {
                 await navigator.clipboard.writeText(link.value);
-                btn.textContent = 'Copied!';
+                ikbToast('Invite link copied!');
             } catch {
                 link.select();
-                btn.textContent = 'Press Ctrl+C / Copy';
+                ikbToast('Link selected. Press Copy (or Ctrl+C) to copy it.', 'info');
             }
-            setTimeout(() => btn.textContent = 'Copy invite link', 2000);
         });
+
+        // SHARE (phones): bubukas yung share menu (Messenger, Viber, etc.)
+        const share = document.getElementById('share-invite');
+        if (navigator.share) {
+            share.hidden = false;
+            share.addEventListener('click', () =>
+                navigator.share({ title: 'Ikaw Bahala room', text: `Join my Ikaw Bahala room! Code: ${ROOM_CODE}`, url: link.value }).catch(() => {}));
+        }
     </script>
 }

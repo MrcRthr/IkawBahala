@@ -179,8 +179,12 @@ public class RoomController : Controller
         if (!await IsMemberAsync(room.Id, userId)) return RedirectToAction(nameof(Join), new { code });
         if (room.Status != RoomStatus.Swiping) return GoToRoom(room);
 
+        // TRY AGAIN round (walang tie na pinanggalingan) = buong deck ulit, iba lang yung order
+        var tiedIds = room.Round == 1 ? [] : await _match.GetTiedVenueIdsAsync(room.Id, room.Round - 1);
+        bool fullDeck = tiedIds.Count == 0;
+
         List<Venue> deck;
-        if (room.Round == 1)
+        if (fullDeck)
         {
             // seed = room id, kaya pare-pareho yung order ng deck ng lahat
             var filters = new FilterViewModel
@@ -191,11 +195,10 @@ public class RoomController : Controller
                 Lat = room.Lat,
                 Lng = room.Lng
             };
-            deck = await _deck.GetDeckAsync(filters, room.Id);
+            deck = await _deck.GetDeckAsync(filters, room.Round == 1 ? room.Id : room.Id * 31 + room.Round);
         }
         else
         {
-            var tiedIds = await _match.GetTiedVenueIdsAsync(room.Id, room.Round - 1);
             deck = await _db.Venues.Where(v => tiedIds.Contains(v.Id)).OrderBy(v => v.Id).ToListAsync();
             DeckService.Shuffle(deck, room.Id * 31 + room.Round);
         }
@@ -205,7 +208,16 @@ public class RoomController : Controller
             .Where(s => s.RoomId == room.Id && s.Round == room.Round && s.UserId == userId)
             .Select(s => s.VenueId).ToListAsync();
 
+        // para sa progress bar tsaka waiting screen (profile ng bawat isa)
         ViewBag.Round = room.Round;
+        ViewBag.TieBreaker = !fullDeck;
+        ViewBag.Total = deck.Count;
+        ViewBag.Done = done.Count;
+        ViewBag.People = await _db.RoomMembers
+            .Where(m => m.RoomId == room.Id)
+            .OrderBy(m => m.Id)
+            .Select(m => new RoomPerson(m.Id, m.User.DisplayName, m.UserId == room.HostId, m.Finished))
+            .ToListAsync();
         SetRoomState(room);
         return View(deck.Where(v => !done.Contains(v.Id)).ToList());
     }
@@ -248,6 +260,11 @@ public class RoomController : Controller
 
         bool wasSwiping = room.Status == RoomStatus.Swiping;
         await _match.FinishAsync(room, userId);
+
+        // para ma-check yung profile niya sa waiting screen ng iba
+        var memberId = await _db.RoomMembers.Where(m => m.RoomId == room.Id && m.UserId == userId)
+            .Select(m => m.Id).FirstOrDefaultAsync();
+        await _hub.Clients.Group(code).SendAsync("MemberFinished", memberId);
 
         if (wasSwiping && room.Status != RoomStatus.Swiping)
             await _hub.Clients.Group(code).SendAsync("ResultReady");
@@ -307,6 +324,26 @@ public class RoomController : Controller
         if (room.HostId != _users.GetUserId(User)) return Forbid();
 
         if (room.Status == RoomStatus.Tie)
+        {
+            room.Round++;
+            room.Status = RoomStatus.Swiping;
+            room.Members.ForEach(m => m.Finished = false);
+            await _db.SaveChangesAsync();
+            await _hub.Clients.Group(code).SendAsync("SwipingStarted");
+        }
+        return GoToRoom(room);
+    }
+
+    // NO MATCH: TRY AGAIN (host lang)
+    // bagong round, buong deck ulit, parehong mga tao
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> TryAgain(string code)
+    {
+        var room = await _db.Rooms.Include(r => r.Members).FirstOrDefaultAsync(r => r.Code == code);
+        if (room == null) return NotFound();
+        if (room.HostId != _users.GetUserId(User)) return Forbid();
+
+        if (room.Status == RoomStatus.NoMatch)
         {
             room.Round++;
             room.Status = RoomStatus.Swiping;

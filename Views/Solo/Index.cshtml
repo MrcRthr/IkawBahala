@@ -37,10 +37,10 @@
 </style>
 
 <div class="solo-header">
-    <h1>Solo mode</h1>
+    <h1 class="page-title"><img src="~/images/icons/solo.png" alt="" />Solo mode</h1>
     @if (Model.Places.Any())
     {
-        <button id="pick" type="button" class="btn btn-primary pick-btn">Ikaw Bahala!</button>
+        <button id="pick" type="button" class="pick-btn"><span class="pick-dice" aria-hidden="true">🎲</span> Ikaw Bahala!</button>
     }
 </div>
 
@@ -89,14 +89,77 @@ else
         // LOCATION: pag nagbago (PUP o device), i-refresh yung list
         initLocationPicker(() => form.submit());
 
-        document.getElementById('pick')?.addEventListener('click', () => {
+        // IKAW BAHALA!
+        // pop-up na nagro-roll sa mga pangalan (parang slot machine), tapos lalabas yung napili
+        // pwedeng "Pick again" o "Show me" (iscroll sa card niya)
+        const pickBtn = document.getElementById('pick');
+        pickBtn?.addEventListener('click', () => {
             const cards = [...document.querySelectorAll('.place-card')];
+            if (!cards.length) return;
             cards.forEach(c => c.classList.remove('picked'));
-            const c = cards[Math.floor(Math.random() * cards.length)];
-            c.classList.add('picked');
-            c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
-            document.getElementById('picked').textContent = `Let's go to ${c.dataset.name}!`;
+
+            const back = document.createElement('div');
+            back.className = 'ikb-modal-back pick-modal';
+            back.innerHTML = `
+                <div class="ikb-modal pick-box" role="dialog" aria-modal="true" aria-live="polite">
+                    <p class="pick-kicker">Ikaw Bahala picked…</p>
+                    <div class="pick-photo"><img alt="" /></div>
+                    <h2 class="pick-name"></h2>
+                    <p class="pick-meta"></p>
+                    <div class="ikb-modal-actions">
+                        <button type="button" class="btn btn-outline-secondary" data-act="again">🎲 Pick again</button>
+                        <button type="button" class="btn btn-primary" data-act="show">Show me</button>
+                    </div>
+                </div>`;
+            document.body.append(back);
+            requestAnimationFrame(() => back.classList.add('show'));
+
+            const box = back.querySelector('.pick-box');
+            const nameEl = back.querySelector('.pick-name');
+            const metaEl = back.querySelector('.pick-meta');
+            const img = back.querySelector('.pick-photo img');
+            let chosen;
+
+            // ROLL: pabilis nang pabilis na palit ng pangalan, tapos hihinto
+            const roll = () => {
+                box.classList.remove('pick-done');
+                box.classList.add('pick-rolling');
+                let i = 0;
+                const steps = 14;
+                const tick = () => {
+                    const c = cards[Math.floor(Math.random() * cards.length)];
+                    nameEl.textContent = c.dataset.name;
+                    if (++i < steps) return setTimeout(tick, 50 + i * 12);
+                    chosen = c;
+                    nameEl.textContent = c.dataset.name;
+                    metaEl.textContent = c.querySelector('.place-meta')?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+                    img.src = c.querySelector('img')?.src ?? '';
+                    box.classList.remove('pick-rolling');
+                    box.classList.add('pick-done');
+                    // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
+                    document.getElementById('picked').textContent = `Let's go to ${c.dataset.name}!`;
+                };
+                tick();
+            };
+
+            const close = () => {
+                back.classList.remove('show');
+                setTimeout(() => back.remove(), 200);
+            };
+            back.addEventListener('click', e => {
+                const act = e.target.closest('[data-act]')?.dataset.act;
+                if (e.target === back) close();
+                else if (act === 'again') roll();
+                else if (act === 'show' && chosen) {
+                    close();
+                    chosen.classList.add('picked');
+                    chosen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+            document.addEventListener('keydown', function esc(e) {
+                if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+            });
+            roll();
         });
     </script>
 }
