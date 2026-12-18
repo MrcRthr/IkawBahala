@@ -828,14 +828,6 @@ body.page-leaving .join-room-wrapper {
     transition: none !important;
   }
 }
-<<<<<<< HEAD
-
-.nav-link .nav-icon.nav-icon-wide {
-    width: 44px;
-    height: auto;
-    max-height: none;
-}
-=======
 /* DROPDOWNS
    lahat ng select.form-select ginagawang ganito ng site.js
    nakatago lang yung totoong select (cat-native) */
@@ -1437,4 +1429,12 @@ body.page-leaving .join-room-wrapper {
 }
 /* mababang screen (hal. laptop): paliitin yung photo para kita pa rin yung buttons */
 @media (max-height: 820px) and (min-width: 576px) { .swipe-photo > img { max-height: 34vh; } }
->>>>>>> 2fbb75959eb21dcf9e258ac11ba416c9fd0103bd
+/* MY ROOMS icon: malapad yung image, kaya mas malapad din yung lugar niya */
+.ikb-nav .nav-link .nav-icon.nav-icon-wide {
+    width: 2.2rem !important;
+    height: 1.2rem !important;
+    max-height: none;
+}
+@media (max-width: 575.98px) {
+  .ikb-nav .navbar-collapse .nav-link .nav-icon.nav-icon-wide { width: 2.6rem !important; height: 1.4rem !important; }
+}

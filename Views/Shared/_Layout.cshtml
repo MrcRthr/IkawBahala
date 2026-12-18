@@ -56,11 +56,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-<<<<<<< HEAD
-                               <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon nav-icon-wide" src="~/images/icons/mine.png" alt="" />My rooms</a>
-=======
-                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon" src="~/images/icons/group.png" alt="" />My rooms</a>
->>>>>>> 2fbb75959eb21dcf9e258ac11ba416c9fd0103bd
+                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon nav-icon-wide" src="~/images/icons/mine.png" alt="" />My rooms</a>
                             </li>
                         }
                         @if (User.IsInRole(IkawBahala.Data.DbSeeder.AdminRole))
