@@ -1,53 +1,111 @@
+@model CreateRoomViewModel
 @{
-    ViewData["Title"] = "Create a Room";
+    // CREATE ROOM
+    // parehong filters sa solo plus distance tsaka group size
+    // desktop: 2 card (intro + settings), phone: isang card lang (nasa site.css "CREATE ROOM")
+    // KEEP itong mga id: lat, lng, location-status
+    ViewData["Title"] = "Create a room";
 }
 
-<section class="join-room-wrapper">
-    <div class="join-room-card">
-        <h1>Create a room</h1>
-        <p class="join-sub">Set up a hangout room, share the code with your friends, and start swiping!</p>
+<section class="join-room-wrapper create-room-wrapper">
+    <div class="create-room">
+        <div class="join-room-card create-intro">
+            <h1 class="page-title"><img src="~/images/icons/create.png" alt="" />Create a room</h1>
+            <p class="join-sub">Set up a hangout room, share the code with your friends, and start swiping!</p>
 
-        <form asp-controller="Room" asp-action="Create" method="post" id="createRoomForm">
-            @Html.AntiForgeryToken()
+            <div class="join-how">
+                <p class="join-how-title">How it works:</p>
+                <ol class="create-steps">
+    <li>
+        <div class="join-how-icon">
+            <img src="~/images/doodles/createroom.png" alt="Create Room" class="how-icon-img" />
+        </div>
+        <div><strong>Create Room</strong><small>Pick what you're in the mood for.</small></div>
+    </li>
+    <li>
+        <div class="join-how-icon">
+            <img src="~/images/doodles/sharecode.png" alt="Share Code" class="how-icon-img" />
+        </div>
+        <div><strong>Share Code</strong><small>Send the code or link to your friends.</small></div>
+    </li>
+    <li>
+        <div class="join-how-icon">
+            <img src="~/images/doodles/instantmatch.jpg" alt="Instant Match" class="how-icon-img" />
+        </div>
+        <div><strong>Instant Match!</strong><small>Everyone swipes, the app finds the place.</small></div>
+    </li>
+</ol>
+
+            </div>
+
+            <p class="join-footer">
+                Already have a code? <a asp-controller="Room" asp-action="Join">Join a room instead</a>
+            </p>
+        </div>
+
+        <form asp-controller="Room" asp-action="Create" method="post" id="createRoomForm" class="join-room-card create-form">
+            <h2>Room settings</h2>
 
             <div class="join-code-box">
-                <label class="join-code-label" for="roomName">Room name</label>
-                <input type="text"
-                       id="roomName"
-                       name="name"
-                       class="form-control mb-2"
-                       placeholder="e.g. Friday Barkada Dinner"
-                       autocomplete="off" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
 
-                <p class="join-code-hint">A 6-character code will be generated automatically</p>
-                <div asp-validation-summary="All" class="text-danger small mt-1"></div>
+                <div class="create-fields">
+                    <div>
+                        <label asp-for="Category" class="join-code-label">Category</label>
+                        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select" data-icons="category">
+                            <option value="">Any</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label asp-for="MaxPriceTier" class="join-code-label">Budget</label>
+                        <select asp-for="MaxPriceTier" class="form-select">
+                            <option value="1">₱ (under ₱150)</option>
+                            <option value="2">₱₱ (up to ₱350)</option>
+                            <option value="3">₱₱₱ (any price)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label asp-for="RadiusKm" class="join-code-label">Distance</label>
+                        <select asp-for="RadiusKm" class="form-select">
+                            <option value="1">Within 1 km</option>
+                            <option value="3">Within 3 km</option>
+                            <option value="5">Within 5 km</option>
+                            <option value="10">Within 10 km</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label asp-for="MaxMembers" class="join-code-label">Group size</label>
+                        <select asp-for="MaxMembers" class="form-select">
+                            @for (var n = 2; n <= 10; n++)
+                            {
+                                <option value="@n">@n people</option>
+                            }
+                        </select>
+                        <span asp-validation-for="MaxMembers" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <input type="hidden" asp-for="Lat" id="lat" />
+                <input type="hidden" asp-for="Lng" id="lng" />
+                <partial name="_LocationPicker" />
+                <p class="join-code-hint">Group size includes you. A 6-character code will be generated automatically.</p>
             </div>
 
             <button type="submit" class="join-submit-btn">
                 Create Room <span aria-hidden="true">&rarr;</span>
             </button>
         </form>
-
-        <div class="join-how">
-            <p class="join-how-title">How it works:</p>
-            <div class="join-how-grid">
-                <div class="join-how-item">
-                    <div class="join-how-icon">✨</div>
-                    <span>Create Room</span>
-                </div>
-                <div class="join-how-item">
-                    <div class="join-how-icon">🔗</div>
-                    <span>Share Code</span>
-                </div>
-                <div class="join-how-item">
-                    <div class="join-how-icon">🎉</div>
-                    <span>Instant Match!</span>
-                </div>
-            </div>
-        </div>
-
-        <p class="join-footer">
-            Already have a code? <a asp-controller="Room" asp-action="Join">Join a room instead</a>
-        </p>
     </div>
 </section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // LOCATION
+        // location ng host yung gagamitin ng buong room (PUP o device, pwedeng palitan)
+        initLocationPicker();
+    </script>
+}

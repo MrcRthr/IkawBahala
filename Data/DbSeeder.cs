@@ -119,7 +119,7 @@ public static class DbSeeder
             var result = await users.CreateAsync(admin, password);
             if (!result.Succeeded)
             {
-                log.LogWarning("Hindi nagawa yung admin account: {Errors}",
+                log.LogWarning("Could not create the admin account: {Errors}",
                     string.Join(", ", result.Errors.Select(e => e.Description)));
                 return;
             }

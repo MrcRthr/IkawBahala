@@ -13,8 +13,11 @@
         <span class="stamp stamp-like">LIKE</span>
         <span class="stamp stamp-nope">NOPE</span>
         <div class="swipe-title">
+            <span class="swipe-badges">
+                <span class="swipe-badge"><img src="~/images/icons/@(Model.Category.DisplayName().Replace(" ", "").ToLowerInvariant()).png" alt="" draggable="false" />@Model.Category.DisplayName()</span>
+                <span class="swipe-badge">@(new string('₱', Model.PriceTier))</span>
+            </span>
             <h2>@Model.Name</h2>
-            <p>@Model.Category.DisplayName() · @(new string('₱', Model.PriceTier))</p>
         </div>
     </div>
     <div class="swipe-body">
@@ -22,6 +25,6 @@
         {
             <p class="swipe-desc">@Model.Description</p>
         }
-        <p class="swipe-address">@Model.Address</p>
+        <p class="swipe-address">📍 @Model.Address</p>
     </div>
 </div>

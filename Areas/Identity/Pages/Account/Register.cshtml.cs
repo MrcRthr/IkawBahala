@@ -31,8 +31,8 @@ public class RegisterModel : PageModel
     // FORM FIELDS
     public class InputModel
     {
-        [Required(ErrorMessage = "Lagay mo yung pangalan mo.")]
-        [StringLength(50, ErrorMessage = "Hanggang 50 characters lang.")]
+        [Required(ErrorMessage = "Please enter your name.")]
+        [StringLength(50, ErrorMessage = "Maximum of 50 characters.")]
         [Display(Name = "Display name")]
         public string DisplayName { get; set; } = "";
 
@@ -41,14 +41,14 @@ public class RegisterModel : PageModel
         public string Email { get; set; } = "";
 
         [Required]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "At least 6 characters yung password.")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters.")]
         [DataType(DataType.Password)]
         [Display(Name = "Password")]
         public string Password { get; set; } = "";
 
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
-        [Compare(nameof(Password), ErrorMessage = "Hindi pareho yung password.")]
+        [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; } = "";
     }
 

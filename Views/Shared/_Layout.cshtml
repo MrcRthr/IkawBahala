@@ -8,6 +8,7 @@
 
     // Home ay nasa "/" at "/home"
     var homeActive = (path == "" || path == "/home" || path == "/home/index") ? "active" : "";
+    var isHomePage = homeActive == "active";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +28,13 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light ikb-nav">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">IkawBahala</a>
+                <a class="navbar-brand d-inline-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+                    @if (!isHomePage)
+                    {
+                        <img src="~/images/doodles/Logo.png" alt="IkawBahala Logo" class="ikb-nav-logo" />
+                    }
+                    <span>IkawBahala</span>
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -49,14 +56,18 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
+<<<<<<< HEAD
                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon nav-icon-wide" src="~/images/icons/mine.png" alt="" />My rooms</a>
+=======
+                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon" src="~/images/icons/group.png" alt="" />My rooms</a>
+>>>>>>> 2fbb75959eb21dcf9e258ac11ba416c9fd0103bd
                             </li>
                         }
                         @if (User.IsInRole(IkawBahala.Data.DbSeeder.AdminRole))
                         {
                             // admin lang nakakakita nito
                             <li class="nav-item">
-                                <a class="nav-link @Active("/venues")" asp-area="" asp-controller="Venues" asp-action="Index">Manage places</a>
+                                <a class="nav-link @Active("/venues")" asp-area="" asp-controller="Venues" asp-action="Index"><img class="nav-icon" src="~/images/icons/location-sta-mesa.png" alt="" />Manage places</a>
                             </li>
                         }
                     </ul>
@@ -65,6 +76,22 @@
             </div>
         </nav>
     </header>
+    @{
+        // POP-UP NOTIFICATIONS
+        // yung TempData["Message"] (success) tsaka TempData["Error"] lalabas dito bilang toast
+        // yung JS sa site.js na bahala sa animation tsaka pag-close
+    }
+    <div id="toasts" class="ikb-toasts" aria-live="polite">
+        @if (TempData["Message"] is string okMsg)
+        {
+            <div class="ikb-toast ikb-toast-success" role="status"><span class="ikb-toast-icon">✓</span><span class="ikb-toast-text">@okMsg</span></div>
+        }
+        @if (TempData["Error"] is string errMsg)
+        {
+            <div class="ikb-toast ikb-toast-error" role="alert"><span class="ikb-toast-icon">!</span><span class="ikb-toast-text">@errMsg</span></div>
+        }
+    </div>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
@@ -73,7 +100,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - IkawBahala
+            © 2026 - IkawBahala
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

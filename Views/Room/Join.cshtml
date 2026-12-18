@@ -1,10 +1,13 @@
 @{
+    // JOIN ROOM
+    // galing sa invite link (?code=...) o sa error, naka-fill na agad yung 6 boxes
     ViewData["Title"] = "Join a Room";
+    var preCode = ((ViewBag.Code as string) ?? "").Trim().ToUpperInvariant();
 }
 
 <section class="join-room-wrapper">
     <div class="join-room-card">
-        <h1>Join a room</h1>
+        <h1 class="page-title"><img src="~/images/icons/join.png" alt="" />Join a room</h1>
         <p class="join-sub">Enter a 6-character room code to join your friends and start swiping!</p>
 
         <form asp-controller="Room" asp-action="Join" method="post" id="joinRoomForm">
@@ -15,16 +18,16 @@
                 
                 <!-- 6 Visible Individual Boxes -->
                 <div class="otp-inputs" id="otpInputs">
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 1" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 2" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 3" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 4" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 5" />
-                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 6" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 1" value="@(preCode.Length > 0 ? preCode[0].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 2" value="@(preCode.Length > 1 ? preCode[1].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 3" value="@(preCode.Length > 2 ? preCode[2].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 4" value="@(preCode.Length > 3 ? preCode[3].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 5" value="@(preCode.Length > 4 ? preCode[4].ToString() : "")" />
+                    <input type="text" maxlength="1" class="otp-char" autocomplete="off" inputmode="text" aria-label="Character 6" value="@(preCode.Length > 5 ? preCode[5].ToString() : "")" />
                 </div>
 
                 <!-- Hidden input na ipapasa sa RoomController (name="code") -->
-                <input type="hidden" name="code" id="fullRoomCode" />
+                <input type="hidden" name="code" id="fullRoomCode" value="@preCode" />
 
                 <p class="join-code-hint">Ask your group host for the code</p>
                 <div asp-validation-summary="All" class="text-danger small mt-1"></div>
@@ -38,19 +41,26 @@
         <div class="join-how">
             <p class="join-how-title">How it works:</p>
             <div class="join-how-grid">
-                <div class="join-how-item">
-                    <div class="join-how-icon">🔑</div>
-                    <span>Enter Code</span>
-                </div>
-                <div class="join-how-item">
-                    <div class="join-how-icon">🃏</div>
-                    <span>Swipe Together</span>
-                </div>
-                <div class="join-how-item">
-                    <div class="join-how-icon">🎉</div>
-                    <span>Instant Match!</span>
-                </div>
-            </div>
+    <div class="join-how-item">
+        <div class="join-how-icon">
+            <img src="~/images/doodles/joincode.png" alt="Enter Code" class="how-icon-img" />
+        </div>
+        <span>Enter Code</span>
+    </div>
+    <div class="join-how-item">
+        <div class="join-how-icon">
+            <img src="~/images/doodles/swipe.png" alt="Swipe Together" class="how-icon-img" />
+        </div>
+        <span>Swipe Together</span>
+    </div>
+    <div class="join-how-item">
+        <div class="join-how-icon">
+            <img src="~/images/doodles/instantmatch.jpg" alt="Instant Match!" class="how-icon-img" />
+        </div>
+        <span>Instant Match!</span>
+    </div>
+</div>
+
         </div>
 
         <p class="join-footer">
@@ -107,6 +117,14 @@
             });
 
             form.addEventListener('submit', () => updateHidden());
+
+            // INVITE LINK (/Room/Join?code=ABC123): diretso na sa room, di na kailangan pindutin yung Join
+            const fromLink = new URLSearchParams(location.search).get('code');
+            if (fromLink && /^[A-Za-z0-9]{6}$/.test(fromLink.trim()) && !document.querySelector('.validation-summary-errors')) {
+                ikbToast(`Joining room ${fromLink.trim().toUpperCase()}…`, 'info');
+                updateHidden();
+                form.submit();
+            }
         })();
     </script>
 }

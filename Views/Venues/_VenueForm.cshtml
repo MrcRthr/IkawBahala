@@ -14,7 +14,7 @@
     </div>
     <div class="col-md-4">
         <label asp-for="Category" class="form-label"></label>
-        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select"></select>
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<Category>()" class="form-select" data-icons="category"></select>
     </div>
 
     <div class="col-md-4">
@@ -37,7 +37,7 @@
         <span asp-validation-for="Lng" class="text-danger small"></span>
     </div>
     <div class="col-12">
-        <div class="form-text">Tip: sa Google Maps, right-click sa place tapos i-click yung numbers para ma-copy yung lat, lng.</div>
+        <div class="form-text">Tip: in Google Maps, right-click the place, then click the numbers to copy the latitude and longitude.</div>
     </div>
 
     <div class="col-12">

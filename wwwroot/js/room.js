@@ -16,17 +16,42 @@ const connection = new signalR.HubConnectionBuilder()
     .withAutomaticReconnect()
     .build();
 
+// PROFILE BUBBLE
+// pareho 'to ng Models/Avatar.cs (initials tsaka kulay)
+function avatar(name) {
+    const parts = (name || '?').split(' ').filter(Boolean);
+    const initials = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] || '?')[0];
+    let sum = 0;
+    for (let i = 0; i < (name || '').length; i++) sum += name.charCodeAt(i);
+    const color = sum % 6;
+    const span = document.createElement('span');
+    span.className = `avatar avatar-c${color}`;
+    span.textContent = initials.toUpperCase();
+    return span;
+}
+
 // MESSAGES
-// may bagong pumasok sa lobby, idagdag sa list tapos i-update yung "3 / 5 joined"
+// may bagong pumasok sa lobby: ilagay yung profile niya sa unang bakanteng slot, tapos i-update yung "3 / 5 joined"
 connection.on('MemberJoined', name => {
     const list = document.getElementById('members');
     if (!list) return;
     const li = document.createElement('li');
+    li.className = 'member member-new';
+    const label = document.createElement('span');
+    label.className = 'member-name';
     // textContent, hindi innerHTML, para di ma-inject ng html yung pangalan
-    li.textContent = name;
-    list.append(li);
+    label.textContent = name;
+    li.append(avatar(name), label);
+    const slot = list.querySelector('.member-empty');
+    slot ? slot.replaceWith(li) : list.append(li);
     const count = document.getElementById('member-count');
-    if (count) count.textContent = list.children.length;
+    if (count) count.textContent = list.querySelectorAll('.member:not(.member-empty)').length;
+});
+
+// tapos na yung isang tao sa swipe: i-check yung profile niya sa waiting screen
+connection.on('MemberFinished', id => {
+    document.querySelector(`.person[data-member="${id}"]`)?.classList.add('person-done');
+    window.onMemberFinished?.();
 });
 
 // nag-start yung swiping (o nag-revote yung host)
@@ -37,7 +62,8 @@ connection.on('ResultReady', () => go('Result'));
 
 // binura ng host yung room, balik sa My rooms
 const roomGone = () => {
-    alert('Binura na ng host yung room na ’to.');
+    // toast sa My rooms page (kapalit ng lumang alert box)
+    ikbToastNext('The host deleted this room.', 'error');
     location.href = '/Room/Mine';
 };
 connection.on('RoomDeleted', roomGone);
