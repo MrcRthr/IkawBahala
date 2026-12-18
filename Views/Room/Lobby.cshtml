@@ -7,6 +7,8 @@
     var isHost = (bool)ViewBag.IsHost;
     var inviteUrl = Url.Action("Join", "Room", new { code = Model.Code }, Context.Request.Scheme);
     var empty = Math.Max(0, Model.MaxMembers - Model.Members.Count);
+    // kailan mabubura pag wala pa ring nag-join (RoomCleanup)
+    var closesAt = DateTime.SpecifyKind(Model.CreatedAt, DateTimeKind.Utc).Add(IkawBahala.Services.RoomCleanup.LobbyTimeout).ToString("o");
 }
 
 <section class="lobby">
@@ -38,7 +40,7 @@
                 <li class="member">
                     <span class="avatar avatar-c@(Avatar.ColorIndex(name))">
                         @Avatar.Initials(name)
-                        @if (m.UserId == Model.HostId) { <span class="avatar-crown" title="Host">👑</span> }
+                        @if (m.UserId == Model.HostId) { <img class="avatar-crown" src="~/images/doodles/crown.png" alt="Host" title="Host" data-fallback="👑" /> }
                     </span>
                     <span class="member-name">@name</span>
                 </li>
@@ -51,6 +53,11 @@
                 </li>
             }
         </ul>
+
+        @if (Model.Members.Count <= 1)
+        {
+            <p id="room-timer" class="room-timer" data-closes="@closesAt">⏳ This room closes in <strong>5:00</strong> if nobody joins.</p>
+        }
 
         @if (isHost)
         {
@@ -85,6 +92,20 @@
                 ikbToast('Link selected. Press Copy (or Ctrl+C) to copy it.', 'info');
             }
         });
+
+        // COUNTDOWN: ilang minuto pa bago mabura yung room kung walang mag-join
+        const timer = document.getElementById('room-timer');
+        if (timer) {
+            const closes = new Date(timer.dataset.closes);
+            const tick = () => {
+                if (document.querySelectorAll('.member:not(.member-empty)').length > 1) { timer.remove(); return; }
+                const left = Math.max(0, Math.round((closes - Date.now()) / 1000));
+                timer.querySelector('strong').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+                timer.classList.toggle('room-timer-low', left <= 60);
+                if (left > 0) setTimeout(tick, 1000);
+            };
+            tick();
+        }
 
         // SHARE (phones): bubukas yung share menu (Messenger, Viber, etc.)
         const share = document.getElementById('share-invite');

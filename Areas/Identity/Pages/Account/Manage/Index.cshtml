@@ -1,36 +1,32 @@
 @page
 @model IndexModel
 @{
-    // PROFILE PAGE
-    // TASK: i-style base sa design
+    // PROFILE TAB
+    // username (email, hindi napapalitan) tsaka display name (yung lumalabas sa rooms)
     // KEEP: asp-for="Input.DisplayName"
     ViewData["Title"] = "Profile";
     ViewData["ActivePage"] = "Index";
 }
 
-<h3>@ViewData["Title"]</h3>
-@if (!string.IsNullOrEmpty(Model.StatusMessage))
-{
-    // lalabas 'to bilang toast (inililipat ng site.js sa taas)
-    var isError = Model.StatusMessage.StartsWith("Error");
-    <div class="ikb-toast @(isError ? "ikb-toast-error" : "ikb-toast-success")" role="status"><span class="ikb-toast-icon">@(isError ? "!" : "✓")</span><span class="ikb-toast-text">@Model.StatusMessage</span></div>
-}
+<partial name="_StatusMessage" model="Model.StatusMessage" />
 
 <form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
 
     <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input value="@Model.Email" class="form-control" disabled />
+        <label class="join-code-label" for="username">Username</label>
+        <input id="username" value="@Model.Email" class="form-control" disabled />
+        <p class="join-code-hint">This is the email you log in with.</p>
     </div>
 
     <div class="mb-3">
-        <label asp-for="Input.DisplayName" class="form-label"></label>
-        <input asp-for="Input.DisplayName" class="form-control" autocomplete="nickname" />
-        <span asp-validation-for="Input.DisplayName" class="text-danger"></span>
+        <label asp-for="Input.DisplayName" class="join-code-label">Name</label>
+        <input asp-for="Input.DisplayName" class="form-control" autocomplete="nickname" placeholder="e.g. Juan Dela Cruz" />
+        <span asp-validation-for="Input.DisplayName" class="text-danger small"></span>
+        <p class="join-code-hint">This is the name your friends see in rooms.</p>
     </div>
 
-    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="submit" class="join-submit-btn">Save changes</button>
 </form>
 
 @section Scripts {

@@ -46,9 +46,11 @@
         <p class="place-address">@v.Address</p>
         <div class="place-actions">
             <a class="place-btn" href="@v.WebpageUrl" target="_blank" rel="noopener" title="Webpage" aria-label="Webpage of @v.Name">
-                <img src="~/images/icons/see-website.png" alt="" />
+                <span>Webpage:</span>
+                <img src="~/images/doodles/webpage.png" alt="" data-fallback-src="/images/icons/see-website.png" />
             </a>
             <a class="place-btn" href="@mapsUrl" target="_blank" rel="noopener" title="Location" aria-label="Location of @v.Name">
+                <span>Location:</span>
                 <img src="~/images/icons/see-location.png" alt="" />
             </a>
         </div>

@@ -43,6 +43,9 @@ builder.Services.AddDefaultIdentity<AppUser>(options =>
 builder.Services.AddScoped<IDeckService, DeckService>();
 builder.Services.AddScoped<IMatchService, MatchService>();
 builder.Services.AddScoped<IVenueService, VenueService>();
+// lumang lobby na walang nag-join (5 minutes), kusang binubura
+builder.Services.AddScoped<RoomCleanup>();
+builder.Services.AddHostedService<RoomCleanupWorker>();
 builder.Services.AddSignalR();
 builder.Services.AddControllersWithViews();
 

@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("click", (e) => {
+    // may View Transitions na yung browser, siya na bahala sa animation
+    if (document.documentElement.classList.contains("vt")) return;
     const link = e.target.closest("a");
     if (!link) return;
 
@@ -354,3 +356,25 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   );
 });
+
+// IMAGE FALLBACK
+// pag wala pa yung image (hal. di pa na-upload sa doodles), may pamalit muna
+// data-fallback="👑" -> text/emoji;  data-fallback-src="/images/..." -> ibang image
+function useFallback(img) {
+  if (img.dataset.fallbackSrc && img.src.indexOf(img.dataset.fallbackSrc) === -1) {
+    img.src = img.dataset.fallbackSrc;
+  } else if (img.dataset.fallback) {
+    const span = document.createElement("span");
+    span.className = img.className + " img-fallback";
+    span.textContent = img.dataset.fallback;
+    span.title = img.title;
+    img.replaceWith(span);
+  }
+}
+function watchFallbacks(root = document) {
+  root.querySelectorAll("img[data-fallback], img[data-fallback-src]").forEach((img) => {
+    if (img.complete && img.naturalWidth === 0) useFallback(img);
+    else img.addEventListener("error", () => useFallback(img), { once: true });
+  });
+}
+document.addEventListener("DOMContentLoaded", () => watchFallbacks());

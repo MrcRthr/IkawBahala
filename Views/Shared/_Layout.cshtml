@@ -15,8 +15,26 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @{
+        // PAGE TRANSITIONS: dito naka-inline yung opt-in para alam agad ng browser kahit di pa tapos mag-load yung site.css
+    }
+    <style>@@view-transition { navigation: auto; }</style>
     <title>@ViewData["Title"] - IkawBahala</title>
     <script type="importmap"></script>
+    <script>
+        // PAGE TRANSITIONS: kung kaya ng browser yung View Transitions, yun na gagamitin (site.css "PAGE TRANSITIONS")
+        if ('onpagereveal' in window) document.documentElement.classList.add('vt');
+        // pag nasa background yung tab (hal. live update habang nasa ibang tab), skip na yung transition
+        // kasi walang nakakakita at nakakansela lang siya. yung cancel normal lang, huwag nang i-report na error
+        const quiet = e => {
+            const t = e.viewTransition;
+            if (!t) return;
+            [t.ready, t.finished, t.updateCallbackDone].forEach(pr => pr && pr.catch(() => {}));
+            if (document.visibilityState !== 'visible' || !document.hasFocus()) t.skipTransition();
+        };
+        addEventListener('pageswap', quiet);
+        addEventListener('pagereveal', quiet);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&family=Aubrey&display=swap" rel="stylesheet" />
@@ -56,11 +74,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-<<<<<<< HEAD
-                               <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon nav-icon-wide" src="~/images/icons/mine.png" alt="" />My rooms</a>
-=======
-                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon" src="~/images/icons/group.png" alt="" />My rooms</a>
->>>>>>> 2fbb75959eb21dcf9e258ac11ba416c9fd0103bd
+                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon nav-icon-wide" src="~/images/icons/mine.png" alt="" />My rooms</a>
                             </li>
                         }
                         @if (User.IsInRole(IkawBahala.Data.DbSeeder.AdminRole))

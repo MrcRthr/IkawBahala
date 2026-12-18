@@ -60,13 +60,14 @@ connection.on('SwipingStarted', () => go('Swiping'));
 // may result na: match, no match, tie, o tapos na yung tie
 connection.on('ResultReady', () => go('Result'));
 
-// binura ng host yung room, balik sa My rooms
-const roomGone = () => {
-    // toast sa My rooms page (kapalit ng lumang alert box)
-    ikbToastNext('The host deleted this room.', 'error');
+// nawala yung room: binura ng host, o nag-expire (walang nag-join sa loob ng 5 minutes)
+// toast sa susunod na page (kapalit ng lumang alert box)
+const roomGone = (message = 'This room is no longer available.') => {
+    ikbToastNext(message, 'error');
     location.href = '/Room/Mine';
 };
-connection.on('RoomDeleted', roomGone);
+connection.on('RoomDeleted', () => roomGone('The host deleted this room.'));
+connection.on('RoomExpired', () => roomGone('Room closed: nobody joined within 5 minutes.'));
 
 // START
 // sumali sa group ng room, ulitin pag nag-reconnect kasi nawawala yung groups

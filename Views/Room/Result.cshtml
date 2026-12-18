@@ -101,26 +101,34 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
 }
 else
 {
-    <div class="result-hero">
-        <div class="result-burst" aria-hidden="true">🤷</div>
-        <h1>No match</h1>
-        <p>No one liked any place this round.</p>
-    </div>
-
-    @if (Model.IsHost)
-    {
-        <div class="result-actions">
-            <form asp-action="TryAgain" method="post">
-                <input type="hidden" name="code" value="@room.Code" />
-                <button type="submit" class="btn btn-primary btn-lg">🔄 Try again</button>
-            </form>
+    <div class="nomatch-card">
+        <div class="nomatch-art" aria-hidden="true">
+            <img class="nm-main" src="~/images/doodles/cards.png" alt="" />
+            <img class="nm-side nm-left" src="~/images/doodles/Strawberry.png" alt="" />
+            <img class="nm-side nm-right" src="~/images/doodles/Cake.png" alt="" />
+            <span class="nm-q">?</span>
         </div>
-        <p class="result-wait mt-2">Everyone swipes again on all the places. Or make a new room with wider filters.</p>
-    }
-    else
-    {
-        <p class="result-wait">Waiting for the host to try again<span class="dots"><i></i><i></i><i></i></span></p>
-    }
+        <h1>No match this time</h1>
+        <p class="nomatch-sub">Nobody liked the same place this round. It happens! Here are some ideas:</p>
+        <ul class="nomatch-tips">
+            <li>📍 Try a bigger distance</li>
+            <li>💸 Raise the budget</li>
+            <li>🔀 Pick another category</li>
+        </ul>
+
+        @if (Model.IsHost)
+        {
+            <form asp-action="TryAgain" method="post" class="nomatch-try">
+                <input type="hidden" name="code" value="@room.Code" />
+                <button type="submit" class="pick-btn">🔄 Try again</button>
+            </form>
+            <p class="result-wait mt-2">Everyone swipes again on all the places, in a new order.</p>
+        }
+        else
+        {
+            <p class="result-wait">Waiting for the host to try again<span class="dots"><i></i><i></i><i></i></span></p>
+        }
+    </div>
 }
 
 <div class="result-nav">

@@ -1,0 +1,11 @@
+@{
+    // MANAGE ACCOUNT TABS
+    // Profile (pangalan + username/email), Password, tsaka Delete account
+    var active = ViewData["ActivePage"] as string ?? "Index";
+    string Tab(string page) => active == page ? "active" : "";
+}
+<nav class="account-tabs" aria-label="Account settings">
+    <a class="account-tab @Tab("Index")" asp-page="./Index">Profile</a>
+    <a class="account-tab @Tab("ChangePassword")" asp-page="./ChangePassword">Password</a>
+    <a class="account-tab @Tab("PersonalData")" asp-page="./PersonalData">Delete account</a>
+</nav>

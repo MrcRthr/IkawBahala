@@ -10,7 +10,13 @@
     var me = await UserManager.GetUserAsync(User);
     var name = string.IsNullOrWhiteSpace(me?.DisplayName) ? User.Identity?.Name : me.DisplayName;
     <li class="nav-item">
-        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hi, @name!</a>
+        @{
+            // PROFILE BUTTON: bilog na may initials + pangalan, papunta sa Manage account
+        }
+        <a class="nav-link nav-profile @(Context.Request.Path.StartsWithSegments("/Identity/Account/Manage") ? "active" : "")" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage your account">
+            <span class="avatar avatar-sm avatar-c@(Avatar.ColorIndex(name))">@Avatar.Initials(name)</span>
+            <span class="nav-profile-name">@name</span>
+        </a>
     </li>
     <li class="nav-item">
         <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">

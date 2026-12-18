@@ -1,0 +1,10 @@
+@model string
+@{
+    // STATUS MESSAGE (hal. "Your password has been changed.")
+    // lalabas bilang toast imbes na alert box
+}
+@if (!string.IsNullOrEmpty(Model))
+{
+    var isError = Model.StartsWith("Error");
+    <div class="ikb-toast @(isError ? "ikb-toast-error" : "ikb-toast-success")" role="status"><span class="ikb-toast-icon">@(isError ? "!" : "✓")</span><span class="ikb-toast-text">@Model</span></div>
+}
