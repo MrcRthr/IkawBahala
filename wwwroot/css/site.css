@@ -1586,6 +1586,11 @@ img.pick-dice, .pick-dice.img-fallback { width: 1.6rem; height: 1.6rem; object-f
 @keyframes mdPop { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
 @media (max-width: 575.98px) { .match-doodle { width: 5rem; height: 5rem; } .md-spark { width: 1.9rem; height: 1.9rem; } }
 @media (prefers-reduced-motion: reduce) { .match-doodle > img, .md-spark { animation: none; } }
+/* DOODLES imbes na emoji: maliit na icon sa tabi ng text, tsaka Like/Pass buttons */
+.inline-doodle { width: 1.25em; height: 1.25em; object-fit: contain; vertical-align: -0.25em; }
+.swipe-btn img { width: 58%; height: 58%; object-fit: contain; pointer-events: none; transition: transform 0.15s ease; }
+.swipe-btn:hover img { transform: scale(1.12); }
+.swipe-btn-pass:hover, .swipe-btn-like:hover { background: #fff3cd; }
 /* NO MATCH icons: doodle na imbes na emoji */
 .nomatch-tips li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .nm-tip-icon { width: 1.35rem; height: 1.35rem; object-fit: contain; }

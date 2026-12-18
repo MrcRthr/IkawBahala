@@ -40,7 +40,7 @@
                 <li class="member">
                     <span class="avatar avatar-c@(Avatar.ColorIndex(name))">
                         @Avatar.Initials(name)
-                        @if (m.UserId == Model.HostId) { <img class="avatar-crown" src="~/images/doodles/crown.png" alt="Host" title="Host" data-fallback="👑" /> }
+                        @if (m.UserId == Model.HostId) { <img class="avatar-crown" src="~/images/doodles/crown.png" alt="Host" title="Host" /> }
                     </span>
                     <span class="member-name">@name</span>
                 </li>
@@ -56,7 +56,7 @@
 
         @if (Model.Members.Count <= 1)
         {
-            <p id="room-timer" class="room-timer" data-closes="@closesAt">⏳ This room closes in <strong>5:00</strong> if nobody joins.</p>
+            <p id="room-timer" class="room-timer" data-closes="@closesAt"><img class="inline-doodle" src="~/images/doodles/hourglass.png" alt="" /> This room closes in <strong>5:00</strong> if nobody joins.</p>
         }
 
         @if (isHost)

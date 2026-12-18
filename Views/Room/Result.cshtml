@@ -52,7 +52,11 @@ else if ((room.Status == RoomStatus.Tie || room.Status == RoomStatus.TieEnded) &
     var minPrice = Model.Tied.Min(t => t.Venue.PriceTier);
 
     <div class="result-hero">
-        <div class="result-burst" aria-hidden="true">⚖️</div>
+        <div class="match-doodle" aria-hidden="true">
+            <img src="~/images/doodles/cards.png" alt="" />
+            <img class="md-spark md-left" src="~/images/doodles/Strawberry.png" alt="" />
+            <img class="md-spark md-right" src="~/images/doodles/Cake.png" alt="" />
+        </div>
         <h1>It's a tie!</h1>
         <p>These places got the same number of likes. Compare them:</p>
     </div>
@@ -126,7 +130,7 @@ else
         {
             <form asp-action="TryAgain" method="post" class="nomatch-try">
                 <input type="hidden" name="code" value="@room.Code" />
-                <button type="submit" class="pick-btn"><img class="btn-dice nm-try-dice" src="~/images/doodles/dice.png" alt="" data-fallback="🎲" /> Try again</button>
+                <button type="submit" class="pick-btn"><img class="btn-dice nm-try-dice" src="~/images/doodles/dice.png" alt="" /> Try again</button>
             </form>
             <p class="result-wait mt-2">Everyone swipes again on all the places, in a new order.</p>
         }

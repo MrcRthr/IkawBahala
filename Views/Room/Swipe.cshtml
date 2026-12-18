@@ -51,11 +51,11 @@
 
     <div class="swipe-actions">
         <div class="swipe-action">
-            <button id="pass" type="button" class="swipe-btn swipe-btn-pass" aria-label="Pass">✕</button>
+            <button id="pass" type="button" class="swipe-btn swipe-btn-pass" aria-label="Pass"><img src="~/images/doodles/cross.png" alt="" /></button>
             <span>Pass</span>
         </div>
         <div class="swipe-action">
-            <button id="like" type="button" class="swipe-btn swipe-btn-like" aria-label="Like">♥</button>
+            <button id="like" type="button" class="swipe-btn swipe-btn-like" aria-label="Like"><img src="~/images/doodles/heart.png" alt="" /></button>
             <span>Like</span>
         </div>
     </div>
@@ -71,7 +71,7 @@
                 <li class="person member @(p.Finished ? "person-done" : "")" data-member="@p.Id">
                     <span class="avatar avatar-c@(Avatar.ColorIndex(p.Name))">
                         @Avatar.Initials(p.Name)
-                        @if (p.IsHost) { <img class="avatar-crown" src="~/images/doodles/crown.png" alt="Host" title="Host" data-fallback="👑" /> }
+                        @if (p.IsHost) { <img class="avatar-crown" src="~/images/doodles/crown.png" alt="Host" title="Host" /> }
                         <span class="avatar-check" aria-label="Done">✓</span>
                     </span>
                     <span class="member-name">@p.Name</span>
