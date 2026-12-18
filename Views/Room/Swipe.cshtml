@@ -16,9 +16,18 @@
 }
 @Html.AntiForgeryToken()
 
+<div class="scene-doodles" aria-hidden="true">
+    <img class="sd sd-1" src="~/images/doodles/Camera.png" alt="" />
+    <img class="sd sd-2" src="~/images/doodles/Strawberry.png" alt="" />
+    <img class="sd sd-3" src="~/images/doodles/Book.png" alt="" />
+    <img class="sd sd-4" src="~/images/doodles/Cake.png" alt="" />
+    <img class="sd sd-5" src="~/images/doodles/Earth.png" alt="" />
+    <img class="sd sd-6" src="~/images/doodles/cards.png" alt="" />
+</div>
+
 <div class="swipe-area">
     <div class="swipe-top">
-        <span class="swipe-chip">Room <strong>@ViewBag.Code</strong></span>
+        <span class="swipe-chip swipe-chip-room"><img src="~/images/doodles/swipe.png" alt="" /> Room <strong>@ViewBag.Code</strong></span>
         <span class="swipe-chip @(round > 1 ? "swipe-chip-hot" : "")">
             @(round == 1 ? "Round 1" : tieBreaker ? $"Tie-breaker · round {round}" : $"Try again · round {round}")
         </span>
@@ -53,7 +62,7 @@
     <p class="swipe-hint">Drag the card, tap the buttons, or use the ← → keys.</p>
 
     <div id="waiting" class="swipe-waiting" hidden>
-        <div class="waiting-icon" aria-hidden="true">⏳</div>
+        <img class="waiting-doodle" src="~/images/doodles/swipetogether.png" alt="" />
         <h2>You're done!</h2>
         <p>Waiting for the others… <span id="waiting-count"></span></p>
         <ul class="avatar-list waiting-people">
@@ -62,7 +71,7 @@
                 <li class="person member @(p.Finished ? "person-done" : "")" data-member="@p.Id">
                     <span class="avatar avatar-c@(Avatar.ColorIndex(p.Name))">
                         @Avatar.Initials(p.Name)
-                        @if (p.IsHost) { <span class="avatar-crown" title="Host">👑</span> }
+                        @if (p.IsHost) { <img class="avatar-crown" src="~/images/doodles/crown.png" alt="Host" title="Host" data-fallback="👑" /> }
                         <span class="avatar-check" aria-label="Done">✓</span>
                     </span>
                     <span class="member-name">@p.Name</span>

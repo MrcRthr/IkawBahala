@@ -1,0 +1,32 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<AppUser> UserManager
+@{
+    // MANAGE ACCOUNT LAYOUT
+    // pareho ng itsura ng "Create your account" (card), tapos tabs sa taas
+    // pinapalitan nito yung default na layout ng Identity (kaya wala na yung Two-factor tsaka Email sa menu)
+    Layout = "/Views/Shared/_Layout.cshtml";
+    var me = await UserManager.GetUserAsync(User);
+    var name = string.IsNullOrWhiteSpace(me?.DisplayName) ? me?.Email : me.DisplayName;
+}
+
+<section class="join-room-wrapper account-wrapper">
+    <div class="join-room-card account-card">
+        <div class="account-head">
+            <span class="avatar avatar-c@(Avatar.ColorIndex(name))">@Avatar.Initials(name)</span>
+            <div>
+                <h1>Manage your account</h1>
+                <p class="join-sub mb-0">@name · @me?.Email</p>
+            </div>
+        </div>
+
+        <partial name="_ManageNav" />
+
+        <div class="join-code-box account-body">
+            @RenderBody()
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}
