@@ -8,6 +8,7 @@
 
     // Home ay nasa "/" at "/home"
     var homeActive = (path == "" || path == "/home" || path == "/home/index") ? "active" : "";
+    var isHomePage = homeActive == "active";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +28,13 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light ikb-nav">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">IkawBahala</a>
+                <a class="navbar-brand d-inline-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+                    @if (!isHomePage)
+                    {
+                        <img src="~/images/doodles/Logo.png" alt="IkawBahala Logo" class="ikb-nav-logo" />
+                    }
+                    <span>IkawBahala</span>
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -89,7 +96,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - IkawBahala
+            © 2026 - IkawBahala
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
