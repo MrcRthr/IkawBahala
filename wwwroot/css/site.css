@@ -1576,9 +1576,18 @@ img.pick-dice, .pick-dice.img-fallback { width: 1.6rem; height: 1.6rem; object-f
 .nomatch-tips { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
 .nomatch-tips li { background: #fff; border: 2px solid rgba(105, 21, 21, 0.18); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.88rem; font-weight: 600; color: var(--text); }
 .nomatch-try { display: flex; justify-content: center; }
+/* NO MATCH icons: doodle na imbes na emoji */
+.nomatch-tips li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.nm-tip-icon { width: 1.35rem; height: 1.35rem; object-fit: contain; }
+.nm-tip-pair { display: inline-flex; }
+.nm-tip-pair img { width: 1.2rem; height: 1.2rem; object-fit: contain; }
+.nm-tip-pair img + img { margin-left: -0.35rem; transform: rotate(10deg); }
+.nomatch-try .pick-btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+.nm-try-dice { width: 1.6rem; height: 1.6rem; margin: 0; animation: diceSpin 2.4s linear infinite; }
+.nomatch-try .pick-btn:hover .nm-try-dice { animation-duration: 0.9s; }
 @media (max-width: 575.98px) { .nomatch-card { padding: 1.3rem 1rem 1.1rem; } .nomatch-card h1 { font-size: 1.7rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .scene-doodles .sd, .nm-main, .nm-side, .nm-q, .waiting-doodle, img.pick-dice { animation: none; }
+  .scene-doodles .sd, .nm-main, .nm-side, .nm-q, .waiting-doodle, img.pick-dice, .nm-try-dice { animation: none; }
 }
 /* MANAGE ACCOUNT: yung Password tsaka Delete pages (galing sa Identity) buong lapad, tago yung placeholder sa floating labels */
 .account-body .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }

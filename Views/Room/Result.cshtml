@@ -111,16 +111,16 @@ else
         <h1>No match this time</h1>
         <p class="nomatch-sub">Nobody liked the same place this round. It happens! Here are some ideas:</p>
         <ul class="nomatch-tips">
-            <li>📍 Try a bigger distance</li>
-            <li>💸 Raise the budget</li>
-            <li>🔀 Pick another category</li>
+            <li><img class="nm-tip-icon" src="~/images/doodles/mylocation.png" alt="" />Try a bigger distance</li>
+            <li><img class="nm-tip-icon" src="~/images/icons/price-50-100.png" alt="" />Raise the budget</li>
+            <li><span class="nm-tip-pair"><img src="~/images/icons/cafe.png" alt="" /><img src="~/images/icons/activities.png" alt="" /></span>Pick another category</li>
         </ul>
 
         @if (Model.IsHost)
         {
             <form asp-action="TryAgain" method="post" class="nomatch-try">
                 <input type="hidden" name="code" value="@room.Code" />
-                <button type="submit" class="pick-btn">🔄 Try again</button>
+                <button type="submit" class="pick-btn"><img class="btn-dice nm-try-dice" src="~/images/doodles/dice.png" alt="" data-fallback="🎲" /> Try again</button>
             </form>
             <p class="result-wait mt-2">Everyone swipes again on all the places, in a new order.</p>
         }

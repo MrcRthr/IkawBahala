@@ -67,7 +67,8 @@ const roomGone = (message = 'This room is no longer available.') => {
     location.href = '/Room/Mine';
 };
 connection.on('RoomDeleted', () => roomGone('The host deleted this room.'));
-connection.on('RoomExpired', () => roomGone('Room closed: nobody joined within 5 minutes.'));
+const EXPIRED_MSG = 'Room closed: nobody joined within 5 minutes.';
+connection.on('RoomExpired', () => roomGone(EXPIRED_MSG));
 
 // START
 // sumali sa group ng room, ulitin pag nag-reconnect kasi nawawala yung groups
@@ -83,7 +84,12 @@ const backup = setInterval(async () => {
     try {
         const res = await fetch(`/Room/Status?code=${encodeURIComponent(ROOM_CODE)}`);
         // wala na yung room (na-miss yung live message)
-        if (res.status === 404) { clearInterval(backup); roomGone(); return; }
+        // kung nandiyan pa yung countdown, ibig sabihin nag-expire siya kasi walang sumali
+        if (res.status === 404) {
+            clearInterval(backup);
+            roomGone(document.getElementById('room-timer') ? EXPIRED_MSG : undefined);
+            return;
+        }
         if (!res.ok) return;
         const { status, state } = await res.json();
         if (state !== ROOM_STATE) go(status);
