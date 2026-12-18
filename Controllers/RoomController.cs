@@ -385,7 +385,38 @@ public class RoomController : Controller
             .ToListAsync();
         return View(rooms);
     }
+    // LEAVE (lobby lang)
+    // POST /Room/Leave
+    // host umalis = burahin yung buong room (cascade sa members), sasabihan yung iba
+    // member umalis = tanggalin lang siya sa room
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Leave(string code)
+    {
+        var room = await _db.Rooms.Include(r => r.Members).FirstOrDefaultAsync(r => r.Code == code);
+        if (room == null) return RedirectToAction(nameof(Create));
 
+        var userId = _users.GetUserId(User)!;
+
+        if (room.HostId == userId)
+        {
+            _db.Rooms.Remove(room);
+            await _db.SaveChangesAsync();
+            await _hub.Clients.Group(code).SendAsync("RoomDeleted");
+            TempData["Message"] = "You left, so the room was closed.";
+        }
+        else if (room.Status == RoomStatus.Lobby)
+        {
+            var me = room.Members.FirstOrDefault(m => m.UserId == userId);
+            if (me != null)
+            {
+                _db.RoomMembers.Remove(me);
+                await _db.SaveChangesAsync();
+                await _hub.Clients.Group(code).SendAsync("MemberLeft");
+            }
+        }
+
+        return RedirectToAction(nameof(Create));
+    }
     // DELETE ROOM (host lang)
     // POST /Room/Delete, tanggal yung room kasama members tsaka votes (cascade)
     // yung mga nasa loob pa, sasabihan para makaalis sila
