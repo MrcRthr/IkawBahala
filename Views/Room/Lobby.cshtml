@@ -72,23 +72,18 @@
             <p class="lobby-wait">Waiting for the host to start<span class="dots"><i></i><i></i><i></i></span></p>
         }
 
-    @* LEAVE ROOM
-   host umalis = mabubura yung buong room, member umalis = tatanggalin lang siya *@
-@if (isHost)
-{
-    <form asp-action="Leave" method="post" class="lobby-leave mt-3"
-          onsubmit="return confirm('If you leave, the room will be closed for everyone. Leave anyway?');">
-        <input type="hidden" name="code" value="@Model.Code" />
-        <button type="submit" class="btn btn-outline-secondary w-100">Leave room</button>
-    </form>
-}
-else
-{
-    <form asp-action="Leave" method="post" class="lobby-leave mt-3">
-        <input type="hidden" name="code" value="@Model.Code" />
-        <button type="submit" class="btn btn-outline-secondary w-100">Leave room</button>
-    </form>
-}
+        @{
+            // LEAVE ROOM
+            // host umalis = mabubura yung buong room, member umalis = tatanggalin lang siya
+            // data-confirm = yung sariling confirm popup natin (site.js), hindi yung sa browser
+            var leaveAsk = isHost
+                ? "If you leave, the room will be closed for everyone. Leave anyway?"
+                : "Leave this room?";
+        }
+        <form asp-action="Leave" method="post" class="lobby-leave mt-3" data-confirm="@leaveAsk" data-confirm-ok="Leave">
+            <input type="hidden" name="code" value="@Model.Code" />
+            <button type="submit" class="btn btn-outline-secondary w-100">Leave room</button>
+        </form>
     </div>
 </section>
 
