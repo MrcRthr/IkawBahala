@@ -18,6 +18,7 @@ public class DeckService : IDeckService
     public async Task<List<Venue>> GetDeckAsync(FilterViewModel f, int seed)
     {
         // naka-OrderBy by Id para pare-pareho yung simula bago i-shuffle
+        // rooms: "hanggang" sa budget pa rin (exactTier = false)
         var venues = await ByPriceAndCategory(f).OrderBy(v => v.Id).ToListAsync();
 
         // FILTER SA DISTANCE
@@ -35,7 +36,8 @@ public class DeckService : IDeckService
     // price + category lang, tapos sort by layo (pinakamalapit sa taas)
     public async Task<List<SoloPlace>> GetNearestAsync(FilterViewModel f)
     {
-        var venues = await ByPriceAndCategory(f).ToListAsync();
+        // solo: exact na tier (exactTier = true), kaya ₱₱ ay hindi na kasama yung ₱
+        var venues = await ByPriceAndCategory(f, exactTier: true).ToListAsync();
 
         // pag pareho yung layo, by name na lang para di gumagalaw yung order
         return venues
@@ -47,9 +49,15 @@ public class DeckService : IDeckService
 
     // FILTER SA DATABASE
     // price tsaka category, sql server na ang gagawa nito (mas mabilis)
-    private IQueryable<Venue> ByPriceAndCategory(FilterViewModel f)
+    // exactTier = true: tier 1 at 2 ay eksaktong tier lang, tier 3 (any price) ay lahat pa rin
+    // exactTier = false: lahat ng tier hanggang sa budget (dating gawi, para sa rooms)
+    private IQueryable<Venue> ByPriceAndCategory(FilterViewModel f, bool exactTier = false)
     {
-        var query = _db.Venues.Where(v => v.PriceTier <= f.MaxPriceTier);
+        var tier = f.MaxPriceTier;
+        var query = (exactTier && tier < 3)
+            ? _db.Venues.Where(v => v.PriceTier == tier)
+            : _db.Venues.Where(v => v.PriceTier <= tier);
+
         if (f.Category.HasValue)
         {
             var category = f.Category.Value;
