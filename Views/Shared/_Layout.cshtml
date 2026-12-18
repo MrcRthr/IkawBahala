@@ -49,7 +49,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine">My rooms</a>
+                               <a class="nav-link @Active("/room/mine")" asp-area="" asp-controller="Room" asp-action="Mine"><img class="nav-icon nav-icon-wide" src="~/images/icons/mine.png" alt="" />My rooms</a>
                             </li>
                         }
                         @if (User.IsInRole(IkawBahala.Data.DbSeeder.AdminRole))

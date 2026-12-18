@@ -804,3 +804,9 @@ body.page-leaving .join-room-wrapper {
     transition: none !important;
   }
 }
+
+.nav-link .nav-icon.nav-icon-wide {
+    width: 44px;
+    height: auto;
+    max-height: none;
+}
