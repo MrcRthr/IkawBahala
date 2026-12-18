@@ -15,7 +15,11 @@
     var v = room.MatchedVenue;
 
     <div class="result-hero">
-        <div class="result-burst" aria-hidden="true">🎉</div>
+        <div class="match-doodle" aria-hidden="true">
+            <img src="~/images/doodles/instantmatch.jpg" alt="" />
+            <img class="md-spark md-left" src="~/images/doodles/Strawberry.png" alt="" />
+            <img class="md-spark md-right" src="~/images/doodles/Cake.png" alt="" />
+        </div>
         <h1>It's a match!</h1>
         <p>Everyone in room <strong>@room.Code</strong> liked this place. See you there!</p>
     </div>
@@ -31,10 +35,12 @@
             <p class="place-address">@v.Address</p>
             <div class="match-links">
                 <a class="match-link" href="@MapsUrl(v)" target="_blank" rel="noopener">
-                    <img src="~/images/icons/see-location.png" alt="" /> Directions
+                    <span>Location:</span>
+                    <img src="~/images/icons/see-location.png" alt="" />
                 </a>
                 <a class="match-link" href="@v.WebpageUrl" target="_blank" rel="noopener">
-                    <img src="~/images/icons/see-website.png" alt="" /> Webpage
+                    <span>Webpage:</span>
+                    <img src="~/images/doodles/webpage.png" alt="" data-fallback-src="/images/icons/see-website.png" />
                 </a>
             </div>
         </div>
