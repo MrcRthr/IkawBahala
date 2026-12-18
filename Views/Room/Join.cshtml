@@ -7,7 +7,7 @@
 
 <section class="join-room-wrapper">
     <div class="join-room-card">
-        <h1>Join a room</h1>
+        <h1 class="page-title"><img src="~/images/icons/join.png" alt="" />Join a room</h1>
         <p class="join-sub">Enter a 6-character room code to join your friends and start swiping!</p>
 
         <form asp-controller="Room" asp-action="Join" method="post" id="joinRoomForm">
@@ -117,6 +117,14 @@
             });
 
             form.addEventListener('submit', () => updateHidden());
+
+            // INVITE LINK (/Room/Join?code=ABC123): diretso na sa room, di na kailangan pindutin yung Join
+            const fromLink = new URLSearchParams(location.search).get('code');
+            if (fromLink && /^[A-Za-z0-9]{6}$/.test(fromLink.trim()) && !document.querySelector('.validation-summary-errors')) {
+                ikbToast(`Joining room ${fromLink.trim().toUpperCase()}…`, 'info');
+                updateHidden();
+                form.submit();
+            }
         })();
     </script>
 }

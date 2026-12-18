@@ -1283,3 +1283,149 @@ body.page-leaving .join-room-wrapper {
   }
 }
 
+
+/* PAGE TITLES na may icon sa kaliwa (Solo, Create room, Join) */
+.page-title { display: flex; align-items: center; gap: 0.6rem; }
+.page-title img { width: 1.15em; height: 1.15em; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 3px 4px rgba(105, 21, 21, 0.18)); }
+.solo-header .page-title { margin: 0; }
+
+/* PROFILE BUBBLES (lobby tsaka waiting screen) */
+.avatar-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 1rem 0.5rem; }
+.member { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; }
+.member-new { animation: cardPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.avatar { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.35rem; color: #fff; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(105, 21, 21, 0.18); }
+.avatar-c0 { background: #b23948; }
+.avatar-c1 { background: #e07a3f; }
+.avatar-c2 { background: #2f8f6b; }
+.avatar-c3 { background: #3d6fb6; }
+.avatar-c4 { background: #8a4fb5; }
+.avatar-c5 { background: #c9a227; }
+.avatar-crown { position: absolute; top: -14px; right: -6px; font-size: 1.05rem; transform: rotate(18deg); }
+.avatar-waiting { background: #fff6f0; border: 2.5px dashed rgba(105, 21, 21, 0.3); box-shadow: none; color: var(--muted); animation: slotPulse 1.6s ease-in-out infinite; }
+.member-name { font-size: 0.88rem; font-weight: 700; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.member-empty .member-name { color: var(--muted); font-weight: 400; }
+@keyframes slotPulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(0.94); opacity: 1; } }
+.dots { display: inline-flex; gap: 3px; margin-left: 4px; vertical-align: middle; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: dotBounce 1.2s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dotBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+/* LOBBY */
+.lobby { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; align-items: start; }
+.lobby-card { background: #fff6f0; border: 2px solid rgba(105, 21, 21, 0.12); border-radius: 28px; padding: 1.6rem; box-shadow: 0 18px 42px rgba(105, 21, 21, 0.1); }
+.lobby-label { font-weight: 800; color: var(--text); margin: 0 0 0.5rem; }
+.lobby-hint { color: var(--muted); font-size: 0.88rem; margin: -0.3rem 0 0.6rem; }
+.room-code-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.45rem; }
+.room-code-tiles span { aspect-ratio: 1 / 1.15; display: grid; place-items: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 800; color: var(--text); background: #fff; border: 2px solid rgba(105, 21, 21, 0.18); border-radius: 14px; box-shadow: 0 4px 0 rgba(105, 21, 21, 0.12); }
+.invite-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.invite-row .form-control { grid-column: 1 / -1; font-size: 0.9rem; background: #fff; border: 2px solid rgba(105, 21, 21, 0.2); }
+.invite-row .btn { padding: 0.55rem 1rem; }
+.invite-row:has(#share-invite[hidden]) #copy-invite { grid-column: 1 / -1; }
+.lobby-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 1.25rem; }
+.lobby-head h2 { font-weight: 800; font-size: 1.4rem; margin: 0; }
+.lobby-count { font-weight: 700; color: var(--primary); background: #fce2dc; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.9rem; }
+.lobby-start { margin-top: 1.5rem; }
+.lobby-start .btn { width: 100%; }
+.lobby-wait { margin: 1.5rem 0 0; text-align: center; color: var(--muted); font-weight: 600; }
+@media (max-width: 767.98px) {
+  .lobby { grid-template-columns: 1fr; gap: 1rem; }
+  .lobby-card { padding: 1.2rem; border-radius: 24px; }
+  .avatar-list { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+  .avatar { width: 56px; height: 56px; font-size: 1.2rem; }
+}
+
+/* SWIPE PAGE */
+.swipe-top { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.swipe-chip { background: #fff6f0; border: 1.5px solid rgba(105, 21, 21, 0.15); border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.85rem; color: var(--text); }
+.swipe-chip-hot { background: #ffde59; border-color: #e0b800; font-weight: 700; }
+.swipe-banner { text-align: center; margin: 0 0 0.6rem; padding: 0.45rem 0.8rem; background: #fff3cd; border: 2px solid #ffde59; border-radius: 14px; font-weight: 700; color: #6b4a00; font-size: 0.92rem; }
+.swipe-progress { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+.swipe-progress-bar { flex: 1; height: 10px; background: #fce2dc; border-radius: 999px; overflow: hidden; border: 1.5px solid rgba(105, 21, 21, 0.12); }
+.swipe-progress-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f59797, #b23948); border-radius: 999px; transition: width 0.3s ease; }
+.swipe-progress-text { font-weight: 700; font-size: 0.88rem; color: var(--text); min-width: 3.2rem; text-align: right; }
+.swipe-card { border-width: 3px; box-shadow: 0 14px 32px rgba(74, 18, 18, 0.22); }
+.swipe-photo > img { max-height: 46vh; }
+.swipe-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; }
+.swipe-badge { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(255, 255, 255, 0.92); color: var(--text); border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; }
+.swipe-photo .swipe-badge img { width: 16px; height: 16px; aspect-ratio: auto; max-height: none; object-fit: contain; }
+.swipe-title h2 { font-size: 1.55rem; font-weight: 800; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+.swipe-actions { gap: 2.5rem; margin-top: 0.75rem; }
+.swipe-action { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.swipe-btn { width: 70px; height: 70px; border: 3px solid currentColor; display: grid; place-items: center; box-shadow: 0 8px 18px rgba(74, 18, 18, 0.18); transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+.swipe-btn:hover { transform: translateY(-3px) scale(1.06); }
+.swipe-btn-pass:hover { background: var(--nope-color); color: #fff; }
+.swipe-btn-like:hover { background: var(--like-color); color: #fff; }
+.swipe-hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0 0; }
+@media (hover: none) { .swipe-hint { display: none; } }
+.swipe-waiting { margin-top: 0.5rem; padding: 1.6rem 1.2rem; background: #fff6f0; border: 2px solid rgba(105, 21, 21, 0.12); border-radius: 28px; box-shadow: 0 18px 42px rgba(105, 21, 21, 0.1); text-align: center; }
+.swipe-waiting h2 { font-weight: 800; margin-bottom: 0.2rem; }
+.swipe-waiting > p { color: var(--muted); margin-bottom: 1.25rem; }
+.waiting-icon { font-size: 2.4rem; animation: hourglass 2s ease-in-out infinite; }
+@keyframes hourglass { 0%, 40% { transform: rotate(0); } 50%, 90% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+.waiting-people { justify-content: center; grid-template-columns: repeat(auto-fit, minmax(76px, 96px)); }
+.person .avatar::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--primary); border-right-color: var(--primary); animation: spin 1s linear infinite; }
+.person-done .avatar::after { display: none; }
+.avatar-check { position: absolute; bottom: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: var(--like-color); color: #fff; font-size: 0.8rem; display: none; place-items: center; border: 2px solid #fff; }
+.person-done .avatar-check { display: grid; animation: cardPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.person-state::before { content: "Swiping…"; font-size: 0.75rem; color: var(--muted); }
+.person-done .person-state::before { content: "Done"; color: var(--like-color); font-weight: 700; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* IKAW BAHALA! button: dilaw, kumikinang tsaka pumipintig para mapansin */
+.pick-btn {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  font-family: var(--font); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em;
+  color: #4a1212; background: linear-gradient(135deg, #ffe680, #ffd23f);
+  border: 3px solid #4a1212; border-radius: 999px;
+  box-shadow: 0 5px 0 #4a1212, 0 0 0 0 rgba(255, 210, 63, 0.7);
+  cursor: pointer;
+  animation: pickPulse 2s ease-out infinite;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pick-btn::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-20deg); animation: pickShine 3s ease-in-out infinite; }
+.pick-btn:hover { transform: translateY(-2px) rotate(-2deg) scale(1.04); }
+.pick-btn:hover .pick-dice { animation: diceRoll 0.6s ease; }
+.pick-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4a1212; }
+.pick-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.pick-dice { display: inline-block; font-size: 1.3rem; }
+@keyframes pickPulse { 0% { box-shadow: 0 5px 0 #4a1212, 0 0 0 0 rgba(255, 210, 63, 0.7); } 70% { box-shadow: 0 5px 0 #4a1212, 0 0 0 16px rgba(255, 210, 63, 0); } 100% { box-shadow: 0 5px 0 #4a1212, 0 0 0 0 rgba(255, 210, 63, 0); } }
+@keyframes pickShine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+@keyframes diceRoll { to { transform: rotate(360deg) scale(1.2); } }
+
+/* pick pop-up */
+.pick-box { width: min(400px, 100%); padding: 1.3rem; }
+.pick-kicker { font-weight: 700; color: var(--muted); margin-bottom: 0.6rem; }
+.pick-photo { aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; border: 2.5px solid #4a1212; background: #fce2dc; margin-bottom: 0.8rem; }
+.pick-photo img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.08); transition: opacity 0.35s ease, transform 0.5s ease; }
+.pick-done .pick-photo img { opacity: 1; transform: none; }
+.pick-name { font-weight: 800; font-size: 1.6rem; color: var(--text); margin-bottom: 0.2rem; min-height: 2.2rem; }
+.pick-rolling .pick-name { color: var(--muted); filter: blur(0.5px); }
+.pick-done .pick-name { animation: cardPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.pick-meta { color: var(--muted); font-size: 0.9rem; min-height: 1.3rem; }
+.pick-rolling .ikb-modal-actions { visibility: hidden; }
+.place-card.picked { animation: pickedGlow 1.4s ease-in-out 3; }
+@keyframes pickedGlow { 0%, 100% { box-shadow: 0 0 0 6px var(--accent), 0 0 20px var(--accent); } 50% { box-shadow: 0 0 0 10px var(--accent), 0 0 40px var(--accent); } }
+
+/* LOCATION PICKER: image na yung My location */
+.loc-btn img { width: 22px; height: 22px; }
+
+/* HOME: floating doodles sa phone din (mas maliit, nasa paligid ng logo) */
+@media (max-width: 900px) {
+  .lh-doodles { display: block; }
+  .lh-node span { display: none; }
+  .lh-node img { width: 46px; height: 46px; padding: 5px; border-width: 2px; }
+  .n-camera     { top: 3%;  left: 5%; }
+  .n-strawberry { top: 15%; left: 17%; }
+  .n-book       { top: 27%; left: 2%; }
+  .n-cake       { top: 3%;  right: 5%; left: auto; }
+  .n-earth      { top: 15%; right: 17%; left: auto; }
+  .n-cards      { top: 27%; right: 2%; left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick-btn, .pick-btn::after, .avatar-waiting, .waiting-icon, .person .avatar::after, .dots i { animation: none; }
+}
+/* mababang screen (hal. laptop): paliitin yung photo para kita pa rin yung buttons */
+@media (max-height: 820px) and (min-width: 576px) { .swipe-photo > img { max-height: 34vh; } }
