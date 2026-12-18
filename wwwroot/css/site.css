@@ -1612,3 +1612,28 @@ img.pick-dice, .pick-dice.img-fallback { width: 1.6rem; height: 1.6rem; object-f
 .account-body .btn-danger:hover { background: var(--nope-color); color: #fff; }
 .account-body p { color: #6e4545; }
 @media (max-height: 820px) and (min-width: 576px) { .swipe-photo > img { max-height: 30vh; } }
+
+/* =========================================
+   HAND-DRAWN OUTER OUTLINE: Home hero card
+   ========================================= */
+.home-hero,
+.hero,
+.hero-card,
+.home-card {
+    position: relative;
+}
+
+.home-hero::after,
+.hero::after,
+.hero-card::after,
+.home-card::after {
+    content: "";
+    position: absolute;
+    inset: -10px;                       /* lumalabas sa labas ng card */
+    border: 9px solid #000;
+    /* hindi pantay na corners para mukhang drawing */
+    border-radius: 48px 22px 56px 26px / 24px 52px 20px 58px;
+    transform: rotate(-0.4deg);         /* bahagyang tabingi */
+    pointer-events: none;               /* hindi hinaharang ang clicks */
+    z-index: 5;
+}
